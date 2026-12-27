@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wraeclast Terminal WCTa1.0.3 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+  <title>Wraeclast Terminal WCTa1.0.4 — PoE 2 Market, Item Pricer &amp; Crafter</title>
   <style>
     :root {
       --bg: #070b14;
@@ -223,11 +223,47 @@
     @media (max-width: 1080px) { .workbench { grid-template-columns: 1fr; } }
     .col-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
-    /* Item Card */
-    .item-card { overflow: hidden; border-top: 3px solid var(--rare); }
-    .item-card.r-unique { border-top-color: var(--unique); }
-    .item-card.r-magic { border-top-color: var(--magic); }
-    .item-card.r-normal { border-top: 1px solid var(--border); }
+    /* Item Card — Animated Color-Changing Rarity Border (WCTa1.0.4) */
+    @keyframes rarity-border-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .item-card, .cr-item-box {
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      background-size: 100% 100%, 260% 260%;
+      animation: rarity-border-flow 6.5s ease-in-out infinite;
+    }
+    .item-card, .item-card.r-rare, .cr-item-box, .cr-item-box.r-rare {
+      background-image:
+        linear-gradient(var(--surf), var(--surf)),
+        linear-gradient(120deg, #b45309, #f59e0b, #fde047, #eab308, #b45309);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.14);
+    }
+    .item-card.r-unique, .cr-item-box.r-unique {
+      background-image:
+        linear-gradient(var(--surf), var(--surf)),
+        linear-gradient(120deg, #9a3412, #ea580c, #fb923c, #d97736, #9a3412);
+      box-shadow: 0 0 18px rgba(234, 88, 12, 0.18);
+    }
+    .item-card.r-magic, .cr-item-box.r-magic {
+      background-image:
+        linear-gradient(var(--surf), var(--surf)),
+        linear-gradient(120deg, #1d4ed8, #3b82f6, #22d3ee, #60a5fa, #1d4ed8);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.16);
+    }
+    .item-card.r-normal, .cr-item-box.r-normal {
+      background-image:
+        linear-gradient(var(--surf), var(--surf)),
+        linear-gradient(120deg, #334155, #94a3b8, #e2e8f0, #64748b, #334155);
+      box-shadow: 0 0 14px rgba(148, 163, 184, 0.12);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .item-card, .cr-item-box { animation: none; }
+    }
     .ic-head {
       padding: 11px 13px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
       background: linear-gradient(90deg, rgba(226, 184, 87, 0.09), transparent 62%);
@@ -640,9 +676,7 @@
     .cr-omen-chip.active .cr-omen-dot { background: #f43f5e; box-shadow: 0 0 6px #f43f5e; }
     .cr-omen-chip.abyss-omen.active .cr-omen-dot { background: #34d399; box-shadow: 0 0 6px #34d399; }
 
-    .cr-item-box { overflow: hidden; border-top: 3px solid var(--rare); }
-    .cr-item-box.r-magic { border-top-color: var(--magic); }
-    .cr-item-box.r-normal { border-top: 1px solid var(--border); }
+    /* .cr-item-box rarity borders handled above */
     .cr-item-head {
       padding: 12px 14px;
       background: linear-gradient(90deg, rgba(226, 184, 87, 0.1), transparent 65%);
@@ -956,6 +990,85 @@
     .cr-path-note { font-size: 10.2px; color: var(--muted); line-height: 1.35; }
     .cr-path-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
+    /* ==================== WCTa1.0.4: CURRENCY ICONS, MOD TYPE COLORS, TOP MODE BAR & PATH TRACKER ==================== */
+    .cur-tok { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+    .cur-ico {
+      width: 15px; height: 15px; object-fit: contain; display: inline-block; flex-shrink: 0;
+      vertical-align: -2.5px; border-radius: 3px;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+    }
+    .cur-ico.sm { width: 13px; height: 13px; vertical-align: -2px; }
+    .cur-ico.lg { width: 17px; height: 17px; vertical-align: -3px; }
+    .cur-ico-fb {
+      display: inline-grid; place-items: center; width: 15px; height: 15px; flex-shrink: 0;
+      border-radius: 50%; font-family: var(--mono); font-size: 7.5px; font-weight: 900; line-height: 1;
+      border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; text-transform: uppercase;
+    }
+    .cur-ico-fb.sm { width: 13px; height: 13px; font-size: 6.5px; }
+    .cur-ico-fb.lg { width: 17px; height: 17px; font-size: 8px; }
+
+    .cr-tb-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .cr-tool-ico {
+      width: 19px; height: 19px; object-fit: contain; flex-shrink: 0; border-radius: 4px;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+    }
+    .cr-omen-ico {
+      width: 14px; height: 14px; object-fit: contain; flex-shrink: 0; border-radius: 3px;
+    }
+
+    /* Pricer Manual Base Autocomplete + Mod Type Filter & Colors */
+    .pr-base-wrap { position: relative; flex: 1; min-width: 165px; }
+    .pr-base-drop {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+      max-height: 240px; overflow-y: auto; z-index: 84;
+      background: var(--surf); border: 1px solid rgba(34, 211, 238, 0.5);
+      border-radius: 8px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+      padding: 4px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pr-mod-type-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+    .pr-mt-pill {
+      appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; cursor: pointer;
+    }
+    .pr-mt-pill:hover { color: #fff; border-color: var(--border-hi); }
+    .pr-mt-pill.active { background: rgba(34, 211, 238, 0.18); border-color: var(--cyan); color: #a5f3fc; }
+    .b-mod-exp { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.55); color: #93c5fd; }
+    .b-mod-imp { background: rgba(245, 158, 11, 0.17); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+    .b-mod-pse { background: rgba(34, 211, 238, 0.16); border-color: rgba(34, 211, 238, 0.55); color: #67e8f9; }
+    .b-mod-fra { background: rgba(226, 184, 87, 0.22); border-color: rgba(250, 204, 21, 0.65); color: #fde047; }
+    .b-mod-des { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.6); color: #6ee7b7; }
+    .b-mod-enc { background: rgba(167, 139, 250, 0.18); border-color: rgba(167, 139, 250, 0.55); color: #ddd6fe; }
+
+    /* Crafter Top Workflow Mode Switch + Active Path Tracker */
+    .cr-mode-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 7px 11px; margin-bottom: 10px;
+    }
+    .cr-mode-seg .seg-btn { padding: 5px 12px; font-size: 11.5px; }
+    .cr-path-tracker {
+      padding: 8px 14px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.13), rgba(16, 185, 129, 0.08));
+      border-bottom: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cr-pt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cr-pt-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .cr-pt-step {
+      appearance: none; cursor: pointer;
+      font-family: var(--mono); font-size: 9.8px; font-weight: 700;
+      padding: 3px 7px; border-radius: 5px;
+      background: var(--bg); border: 1px solid var(--border-hi); color: var(--muted);
+    }
+    .cr-pt-step:hover { color: #fff; border-color: var(--cyan); }
+    .cr-pt-step.active { background: rgba(34, 211, 238, 0.2); border-color: var(--cyan); color: #e0f2fe; }
+    .cr-pt-step.done { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; opacity: 0.8; }
+
+    /* Store Queue Profit / ROI / FX Drift */
+    .q-profit-pos { color: #6ee7b7; font-weight: 800; }
+    .q-profit-neg { color: #fda4af; font-weight: 800; }
+    .q-drift-pill { display: inline-flex; align-items: center; gap: 4px; }
+
   </style>
 </head>
 <body class="has-ticker">
@@ -981,7 +1094,7 @@
         </div>
         <div>
           <h1 class="brand-title">Wraeclast Terminal</h1>
-          <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.3 &middot; Desktop</span></div>
+          <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.4 &middot; Desktop</span></div>
         </div>
       </div>
 
@@ -1124,8 +1237,11 @@
 
             <div class="pr-manual-bar">
               <div class="pr-manual-meta">
-                <label class="mono" style="font-size:10px;color:var(--muted);">Base:</label>
-                <input id="manualBaseIn" type="text" class="input" placeholder="Any base (e.g. Withered Wand)" style="flex:1;min-width:140px;padding:4px 8px;font-size:11.5px;" />
+                <label class="mono" style="font-size:10px;color:var(--muted);">Item / Base:</label>
+                <div class="pr-base-wrap">
+                  <input id="manualBaseIn" type="text" class="input" placeholder="Type first letter of base or unique..." autocomplete="off" style="width:100%;padding:4px 8px;font-size:11.5px;" />
+                  <div id="pr_baseDrop" class="pr-base-drop hidden" role="listbox"></div>
+                </div>
                 <label class="chk-pill" style="padding:3px 7px;font-size:10.5px;" title="Include base type filter in Trade2 search">
                   <input type="checkbox" id="manualBaseChk" checked /><span>Match Base</span>
                 </label>
@@ -1142,9 +1258,18 @@
                   <input type="checkbox" id="manualIlvlChk" checked /><span>Min iLvl</span>
                 </label>
               </div>
-              <div class="pr-mod-search-wrap">
-                <input id="pr_modSearchIn" type="text" class="input" placeholder="+ Add modifier filter manually (type e.g. spell skills, cast speed, life, resistance...)" autocomplete="off" style="width:100%;font-size:11.5px;" />
-                <div id="pr_modSearchDrop" class="pr-mod-search-drop hidden" role="listbox"></div>
+              <div>
+                <div class="pr-mod-type-pills" role="group" aria-label="Modifier Type Filter">
+                  <button type="button" class="pr-mt-pill active" data-mt="all">All (Explicit First)</button>
+                  <button type="button" class="pr-mt-pill" data-mt="explicit">Explicit</button>
+                  <button type="button" class="pr-mt-pill" data-mt="implicit">Implicit</button>
+                  <button type="button" class="pr-mt-pill" data-mt="pseudo">Pseudo</button>
+                  <button type="button" class="pr-mt-pill" data-mt="desecrated">Desecrated</button>
+                </div>
+                <div class="pr-mod-search-wrap">
+                  <input id="pr_modSearchIn" type="text" class="input" placeholder="+ Add modifier filter manually (type e.g. spell skills, cast speed, life, resistance...)" autocomplete="off" style="width:100%;font-size:11.5px;" />
+                  <div id="pr_modSearchDrop" class="pr-mod-search-drop hidden" role="listbox"></div>
+                </div>
               </div>
             </div>
 
@@ -1208,6 +1333,7 @@
             <div class="composer-row">
               <input id="compPriceIn" type="number" step="any" min="0.01" class="input num" style="width:94px;font-weight:800;color:#67e8f9;" />
               <select id="compCurSel" class="select mono"><option value="EX">EX</option><option value="C" selected>C</option><option value="DIV">DIV</option></select>
+              <span id="compCurIcon"></span>
               <button type="button" id="btnCopyPrice" class="btn btn-cyan btn-sm" style="margin-left:auto;">Copy Price</button>
               <button type="button" id="btnSendQueue" class="btn btn-primary btn-sm">Send to Store Queue</button>
             </div>
@@ -1334,24 +1460,25 @@
     <section id="view-queue" class="hidden">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-lbl">Total Stash Value (Active)</div><div id="kpiActiveEx" class="kpi-val num">0 EX</div><div id="kpiActiveAlt" class="mono" style="font-size:10px;color:var(--muted);">0 C &middot; 0.00 DIV</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Active Items</div><div id="kpiActiveCnt" class="kpi-val num">0</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Sold Items</div><div id="kpiSoldCnt" class="kpi-val num" style="color:var(--emerald);">0</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Sold Total</div><div id="kpiSoldVal" class="kpi-val num" style="color:var(--emerald);">0 C</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Active / Sold</div><div id="kpiActiveCnt" class="kpi-val num">0 / 0</div><div id="kpiDriftSummary" class="mono" style="font-size:10px;color:var(--muted);">0 FX drift alerts</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Sold Revenue</div><div id="kpiSoldVal" class="kpi-val num" style="color:var(--emerald);">0 C</div><div id="kpiSoldAlt" class="mono" style="font-size:10px;color:var(--muted);">0.00 DIV realized</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Craft Net Profit &amp; ROI</div><div id="kpiProfitVal" class="kpi-val num" style="color:var(--cyan);">0 C</div><div id="kpiRoiVal" class="mono" style="font-size:10px;color:var(--muted);">ROI: &mdash;</div></div>
       </div>
       <div class="panel pad">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
             <h2 style="margin:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Merchant Tab Store Queue</h2>
-            <div style="font-size:11px;color:var(--muted);">Persistent listing queue synced live to Market Terminal active rate (poe.ninja / MED / AVG).</div>
+            <div style="font-size:11px;color:var(--muted);">Craft-to-Sell Profit &amp; ROI tracker with Live FX Drift detection (flags &ge;5% exchange drift vs. listing time).</div>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btnSyncAllDrift" class="btn btn-amber btn-sm hidden" title="Adjust all drifted active listings back to their original DIV value">Sync All Drifted</button>
             <button type="button" id="btnClearSold" class="btn btn-rose btn-sm">Clear Sold</button>
             <button type="button" id="btnClearAllQ" class="btn btn-sm">Clear All</button>
           </div>
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Item</th><th>Tier</th><th>Price</th><th>Currency</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+            <thead><tr><th>Item</th><th>Craft Cost</th><th>List Price</th><th>Profit / ROI</th><th>FX Drift</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
             <tbody id="queueTbody"></tbody>
           </table>
         </div>
@@ -1391,40 +1518,89 @@
         </div>
       </div>
 
+      <!-- TOP-LEVEL WORKFLOW MODE SWITCH (WCTa1.0.4) -->
+      <div class="panel cr-mode-strip">
+        <div class="grp">
+          <div class="seg cr-mode-seg" role="tablist" aria-label="Crafter Workflow Mode">
+            <button type="button" class="seg-btn cr-rmode-btn active" data-rm="odds">Live Sandbox</button>
+            <button type="button" class="seg-btn cr-rmode-btn" data-rm="paths">Goal Path Planner</button>
+          </div>
+          <span id="cr_modeHint" class="mono" style="font-size:10.5px;color:var(--muted);">Pick currencies &amp; omens to simulate crafts with exact live odds.</span>
+        </div>
+        <div class="grp">
+          <button type="button" id="cr_btnListQueue" class="btn btn-xs btn-emerald" title="Send this crafted item &amp; total Spent cost to Store Queue for Profit &amp; ROI tracking">List in Store Queue &rarr;</button>
+        </div>
+      </div>
+
       <div class="cr-grid-3">
-        <!-- LEFT: TOOLBOX & OMENS -->
+        <!-- LEFT COLUMN: LIVE SANDBOX TOOLBOX OR GOAL TARGET BUILDER -->
         <div class="cr-stack">
-          <div class="panel pad">
-            <div class="cr-sec-h">
-              <span>1. Select Craft / Decraft Tool</span>
-              <label class="cr-showall-lbl" title="Show ineligible currencies &amp; omens dimmed with lock reasons">
-                <input type="checkbox" id="cr_showAllChk" />
-                <span>Show all</span>
-              </label>
+          <div id="cr_leftSandbox" class="cr-stack">
+            <div class="panel pad">
+              <div class="cr-sec-h">
+                <span>1. Select Craft / Decraft Tool</span>
+                <label class="cr-showall-lbl" title="Show ineligible currencies &amp; omens dimmed with lock reasons">
+                  <input type="checkbox" id="cr_showAllChk" />
+                  <span>Show all</span>
+                </label>
+              </div>
+              <div class="seg cr-tool-tabs" role="tablist">
+                <button type="button" class="seg-btn cr-tab-tool active" data-tt="orbs">Orbs</button>
+                <button type="button" class="seg-btn cr-tab-tool" data-tt="essences">Essences</button>
+                <button type="button" class="seg-btn cr-tab-tool t-abyss" data-tt="abyss">Abyss</button>
+                <button type="button" class="seg-btn cr-tab-tool t-forge" data-tt="forgemarks">Forgemarks</button>
+                <button type="button" class="seg-btn cr-tab-tool" data-tt="runes">Runes</button>
+              </div>
+              <div id="cr_toolGrid" class="cr-tool-grid"></div>
             </div>
-            <div class="seg cr-tool-tabs" role="tablist">
-              <button type="button" class="seg-btn cr-tab-tool active" data-tt="orbs">Orbs</button>
-              <button type="button" class="seg-btn cr-tab-tool" data-tt="essences">Essences</button>
-              <button type="button" class="seg-btn cr-tab-tool t-abyss" data-tt="abyss">Abyss</button>
-              <button type="button" class="seg-btn cr-tab-tool t-forge" data-tt="forgemarks">Forgemarks</button>
-              <button type="button" class="seg-btn cr-tab-tool" data-tt="runes">Runes</button>
+
+            <div class="panel pad">
+              <div class="cr-sec-h">
+                <span>2. Active Omens (Ritual &amp; Abyss)</span>
+                <button type="button" id="cr_btnClearOmens" class="btn btn-xs">Clear</button>
+              </div>
+              <div id="cr_omenHelpTxt" style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+                Showing eligible Omens for the selected tool &amp; item. Toggle Omens to recalculate exact odds and live cost.
+              </div>
+              <div id="cr_omenGrid" class="cr-omen-grid"></div>
             </div>
-            <div id="cr_toolGrid" class="cr-tool-grid"></div>
+
+            <div class="cr-note-banner">
+              <strong>Live FX &amp; Exact Odds:</strong> Currency costs sync live from your Market Terminal (<code>poe.ninja</code>) when connected. Well of Souls 3-choice reveals use exact weighted sampling without replacement (plus 2&times;3 reroll math for <em>Abyssal Echoes</em>). Edit or paste <code>poe2db</code> weights anytime via <strong>Weights JSON</strong>.
+            </div>
           </div>
 
-          <div class="panel pad">
-            <div class="cr-sec-h">
-              <span>2. Active Omens (Ritual &amp; Abyss)</span>
-              <button type="button" id="cr_btnClearOmens" class="btn btn-xs">Clear</button>
-            </div>
-            <div id="cr_omenHelpTxt" style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
-              Showing eligible Omens for the selected tool &amp; item. Toggle Omens to recalculate exact odds and live cost.
-            </div>
-            <div id="cr_omenGrid" class="cr-omen-grid"></div>
-          </div>
+          <div id="cr_leftPlanner" class="cr-stack hidden">
+            <div class="panel pad">
+              <div class="cr-sec-h">
+                <span>1. Choose Desired Modifiers (1&ndash;3)</span>
+                <div class="grp">
+                  <button type="button" id="cr_btnImportStars" class="btn btn-xs btn-cyan">Import &#9733;</button>
+                  <button type="button" id="cr_btnClearGoals" class="btn btn-xs">Clear</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+                <div class="seg" role="group" aria-label="Path Start State">
+                  <button type="button" class="seg-btn cr-pstart-btn active" data-ps="blank">From Blank Base</button>
+                  <button type="button" class="seg-btn cr-pstart-btn" data-ps="current">From Current Item</button>
+                </div>
+                <div class="seg" role="group" aria-label="Sort Paths">
+                  <button type="button" class="seg-btn cr-psort-btn active" data-pso="cost">Cheapest</button>
+                  <button type="button" class="seg-btn cr-psort-btn" data-pso="odds">Highest Odds</button>
+                </div>
+              </div>
 
-          <div class="cr-note-banner">
-            <strong>Live FX &amp; Exact Odds:</strong> Currency costs sync live from your Market Terminal (<code>poe.ninja</code>) when connected. Well of Souls 3-choice reveals use exact weighted sampling without replacement (plus 2&times;3 reroll math for <em>Abyssal Echoes</em>). Edit or paste <code>poe2db</code> weights anytime via <strong>Weights JSON</strong>.
+              <div class="cr-goal-search-wrap">
+                <input id="cr_goalSearchIn" type="text" class="input" placeholder="+ Add desired modifier (e.g. physical spell skills, cast speed)..." autocomplete="off" style="width:100%;font-size:11.5px;" />
+                <div id="cr_goalDrop" class="cr-goal-drop hidden" role="listbox"></div>
+              </div>
+
+              <div id="cr_goalList" class="cr-goal-list"></div>
+            </div>
+
+            <div class="cr-note-banner">
+              <strong>How Goal Path Planner Works:</strong> Pick 1&ndash;3 target modifiers on the left, review ranked crafting routes on the right, then click <strong>Follow Path &rarr;</strong> to pin a step-by-step guide directly onto your Sandbox workbench.
+            </div>
           </div>
         </div>
 
@@ -1452,10 +1628,23 @@
               <div class="grp">
                 <span id="cr_itIlvlBadge" class="badge b-cyan num">iLvl 74</span>
                 <span id="cr_itSockBadge" class="badge b-violet num">1/2 Sockets</span>
+                <button type="button" id="cr_btnResetItem" class="btn btn-xs btn-rose" title="Reset item back to a clean Normal base (Undoable)">Reset Base</button>
               </div>
             </div>
 
             <div id="cr_slotBar" class="cr-slot-bar"></div>
+
+            <!-- ACTIVE PATH STEP TRACKER (WCTa1.0.4) -->
+            <div id="cr_pathBar" class="cr-path-tracker hidden">
+              <div class="cr-pt-top">
+                <span id="cr_ptTitle" class="mono" style="font-size:10.5px;font-weight:800;color:#a5f3fc;">Active Path</span>
+                <div class="grp" style="gap:4px;">
+                  <button type="button" id="cr_ptNextBtn" class="btn btn-xs btn-cyan">Next Step &rarr;</button>
+                  <button type="button" id="cr_ptCloseBtn" class="btn btn-xs" title="Dismiss active path guide">&times;</button>
+                </div>
+              </div>
+              <div id="cr_ptSteps" class="cr-pt-steps"></div>
+            </div>
 
             <div id="cr_wellBanner" class="cr-bench-banner well hidden">
               <span><strong>Well of Souls Ready:</strong> Unrevealed Desecrated modifier (pick 1 of 3).</span>
@@ -1493,21 +1682,14 @@
           </div>
         </div>
 
-        <!-- RIGHT: PROBABILITY INSPECTOR & CRAFT PATH PLANNER -->
+        <!-- RIGHT: LIVE PROBABILITY PREVIEW OR RANKED CRAFT PATHS -->
         <div class="cr-stack">
-          <div class="panel pad">
+          <div id="cr_oddsPane" class="panel pad">
             <div class="cr-sec-h">
-              <span>3. Odds &amp; Craft Paths</span>
-              <div class="grp">
-                <div class="seg" role="tablist" aria-label="Right Panel Mode">
-                  <button type="button" class="seg-btn cr-rmode-btn active" data-rm="odds">Live Odds</button>
-                  <button type="button" class="seg-btn cr-rmode-btn" data-rm="paths">Craft Paths</button>
-                </div>
-                <span id="cr_probModeBadge" class="badge b-cyan">READY</span>
-              </div>
+              <span>3. Live Probability &amp; Risk Preview</span>
+              <span id="cr_probModeBadge" class="badge b-cyan">READY</span>
             </div>
 
-            <div id="cr_oddsPane">
             <div class="cr-kpi-mini">
               <div class="cr-kpi-tile">
                 <div class="lbl" id="cr_kpiHitLbl">Target Hit Chance</div>
@@ -1550,41 +1732,14 @@
               <span id="cr_mcOut" class="mono" style="font-size:10px;color:var(--muted);">Run 1,000x sim to verify odds</span>
               <button type="button" id="cr_btnMonteCarlo" class="btn btn-xs btn-cyan">Simulate 1,000&times;</button>
             </div>
+          </div>
+
+          <div id="cr_pathsPane" class="panel pad hidden">
+            <div class="cr-sec-h">
+              <span>2. Recommended Crafting Paths</span>
+              <span id="cr_pathsCountBadge" class="badge b-slate num">0 paths</span>
             </div>
-
-            <!-- GOAL CRAFT PATH PLANNER (WCTa1.0.3) -->
-            <div id="cr_pathsPane" class="hidden">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
-                <div class="seg" role="group" aria-label="Path Start State">
-                  <button type="button" class="seg-btn cr-pstart-btn active" data-ps="blank">From Blank Base</button>
-                  <button type="button" class="seg-btn cr-pstart-btn" data-ps="current">From Current Item</button>
-                </div>
-                <div class="seg" role="group" aria-label="Sort Paths">
-                  <button type="button" class="seg-btn cr-psort-btn active" data-pso="cost">Cheapest</button>
-                  <button type="button" class="seg-btn cr-psort-btn" data-pso="odds">Highest Odds</button>
-                </div>
-              </div>
-
-              <div class="cr-goal-search-wrap">
-                <input id="cr_goalSearchIn" type="text" class="input" placeholder="+ Add desired modifier (e.g. physical spell skills, cast speed)..." autocomplete="off" style="width:100%;font-size:11.5px;" />
-                <div id="cr_goalDrop" class="cr-goal-drop hidden" role="listbox"></div>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                <span class="mono" style="font-size:9.8px;color:var(--muted);text-transform:uppercase;font-weight:700;">Target Modifiers (1&ndash;3)</span>
-                <div class="grp">
-                  <button type="button" id="cr_btnImportStars" class="btn btn-xs btn-cyan">Import &#9733; Targets</button>
-                  <button type="button" id="cr_btnClearGoals" class="btn btn-xs">Clear</button>
-                </div>
-              </div>
-              <div id="cr_goalList" class="cr-goal-list"></div>
-
-              <div class="cr-sec-h" style="margin-top:4px;">
-                <span>Recommended Crafting Paths</span>
-                <span id="cr_pathsCountBadge" class="badge b-slate num">0 paths</span>
-              </div>
-              <div id="cr_pathList" class="cr-path-list"></div>
-            </div>
+            <div id="cr_pathList" class="cr-path-list"></div>
           </div>
         </div>
       </div>
@@ -2352,6 +2507,101 @@
     }
     function getCurr(id) { return state.currencies.find(function (c) { return c.id === id; }) || null; }
 
+    // ==================== GLOBAL CURRENCY & ITEM ICON HELPER (WCTa1.0.4) ====================
+    var ICON_URLS = {};
+    var ICON_COLOR_MAP = {
+      DIV: '#eab308', C: '#a855f7', EX: '#f59e0b', MIRROR: '#38bdf8', LOCK: '#22d3ee',
+      ANNUL: '#94a3b8', PEX: '#fbbf24', PCA: '#c084fc', FRACT: '#fde047', PJEW: '#34d399',
+      VAAL: '#ef4444', YAOMAC: '#fb7185'
+    };
+    var SHORT_TO_ITEM_NAME = {
+      DIV: 'Divine Orb', C: 'Chaos Orb', EX: 'Exalted Orb', MIRROR: 'Mirror of Kalandra',
+      LOCK: "Hinekora's Lock", ANNUL: 'Orb of Annulment', PEX: 'Perfect Exalted Orb',
+      PCA: 'Perfect Chaos Orb', FRACT: 'Fracturing Orb', PJEW: "Perfect Jeweller's Orb",
+      VAAL: 'Vaal Orb', YAOMAC: "Yaomac's Orb of Sacrifice"
+    };
+
+    function resolveNinjaImageUrl(rawImg) {
+      var s = String(rawImg || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      if (s.indexOf('/gen/image/') === 0) return 'https://web.poecdn.com' + s;
+      if (s.charAt(0) === '/') return 'https://poe.ninja' + s;
+      return s;
+    }
+
+    function registerIconUrl(keyOrName, rawImg) {
+      var url = resolveNinjaImageUrl(rawImg);
+      if (!url || !keyOrName) return;
+      ICON_URLS[String(keyOrName).toLowerCase()] = url;
+    }
+
+    function getIconUrlForItem(itemName, slugOrTicker) {
+      var nLow = String(itemName || '').trim().toLowerCase();
+      var sLow = String(slugOrTicker || '').trim().toLowerCase();
+      if (sLow && ICON_URLS[sLow]) return ICON_URLS[sLow];
+      if (nLow && ICON_URLS[nLow]) return ICON_URLS[nLow];
+      var cObj = slugOrTicker ? (getCurr(String(slugOrTicker).toUpperCase()) || state.currencies.find(function (x) { return x.ticker === String(slugOrTicker).toUpperCase(); })) : null;
+      if (cObj) {
+        if (cObj.iconUrl) return cObj.iconUrl;
+        if (cObj.ninjaSlug && ICON_URLS[cObj.ninjaSlug.toLowerCase()]) return ICON_URLS[cObj.ninjaSlug.toLowerCase()];
+        if (cObj.name && ICON_URLS[cObj.name.toLowerCase()]) return ICON_URLS[cObj.name.toLowerCase()];
+      }
+      var lookupName = itemName || (cObj && cObj.name) || SHORT_TO_ITEM_NAME[String(slugOrTicker || '').toUpperCase()] || '';
+      if (lookupName && location.protocol !== 'file:') {
+        return '/api/item-icon?name=' + encodeURIComponent(lookupName);
+      }
+      return '';
+    }
+
+    function fallbackColorFor(label) {
+      var u = String(label || '').toUpperCase();
+      if (ICON_COLOR_MAP[u]) return ICON_COLOR_MAP[u];
+      var l = u.toLowerCase();
+      if (l.indexOf('divine') !== -1 || l.indexOf('gold') !== -1 || l.indexOf('exalt') !== -1 || l.indexOf('fract') !== -1) return '#d97706';
+      if (l.indexOf('chaos') !== -1 || l.indexOf('omen') !== -1 || l.indexOf('rune') !== -1 || l.indexOf('soul') !== -1) return '#8b5cf6';
+      if (l.indexOf('abyss') !== -1 || l.indexOf('jawbone') !== -1 || l.indexOf('rib') !== -1 || l.indexOf('collarbone') !== -1) return '#10b981';
+      if (l.indexOf('vaal') !== -1 || l.indexOf('blood') !== -1 || l.indexOf('crimson') !== -1 || l.indexOf('forgemark') !== -1 || l.indexOf('scarlet') !== -1) return '#ef4444';
+      if (l.indexOf('essence') !== -1 || l.indexOf('mirror') !== -1 || l.indexOf('lock') !== -1) return '#06b6d4';
+      return '#475569';
+    }
+
+    function renderIconHtml(itemName, slugOrTicker, sizeCls, extraCls) {
+      var url = getIconUrlForItem(itemName, slugOrTicker);
+      var lbl = String(slugOrTicker || itemName || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?';
+      var bg = fallbackColorFor(slugOrTicker || itemName);
+      var sz = sizeCls ? (' ' + sizeCls) : '';
+      var ex = extraCls ? (' ' + extraCls) : '';
+      var fbSpan = '<span class="cur-ico-fb' + sz + '" style="background:' + bg + ';display:none;">' + esc(lbl) + '</span>';
+      if (!url) {
+        return '<span class="cur-ico-fb' + sz + ex + '" style="background:' + bg + ';">' + esc(lbl) + '</span>';
+      }
+      return '<img class="cur-ico' + sz + ex + '" src="' + esc(url) + '" alt="" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-grid';" />' + fbSpan;
+    }
+
+    // Renders SHORT NAME followed immediately by its icon (short name is NEVER removed!)
+    function curTagHtml(currOrTicker, sizeCls) {
+      var c = typeof currOrTicker === 'string'
+        ? (getCurr(currOrTicker.toUpperCase()) || state.currencies.find(function (x) { return x.ticker === currOrTicker.toUpperCase(); }))
+        : currOrTicker;
+      var tk = c ? c.ticker : String(currOrTicker || '').toUpperCase();
+      var nm = c ? c.name : (SHORT_TO_ITEM_NAME[tk] || tk);
+      return '<span class="cur-tok"><span>' + esc(tk) + '</span>' + renderIconHtml(nm, tk, sizeCls || '') + '</span>';
+    }
+
+    function pairTagHtml(c, base, flip, sizeCls) {
+      var left = flip ? base : c;
+      var right = flip ? c : base;
+      return '<span class="cur-tok">' + curTagHtml(left, sizeCls) + '<span style="opacity:0.55;margin:0 1px;">/</span>' + curTagHtml(right, sizeCls) + '</span>';
+    }
+
+    window.WraeclastIcons = {
+      register: registerIconUrl,
+      renderIcon: renderIconHtml,
+      curTag: curTagHtml,
+      getUrl: getIconUrlForItem
+    };
+
     function findNinjaSource(card) {
       if (!card || !Array.isArray(card.sources) || !card.sources.length) return null;
       var srcs = card.sources;
@@ -2923,6 +3173,149 @@
       if (numIn) numIn.focus();
     }
 
+    // Base / Unique Autocomplete Catalog for Item Search & Pricer (WCTa1.0.4)
+    var PRICER_ITEM_CATALOG = [
+      { name: 'Withered Wand', cat: 'Wands', isUnique: false }, { name: 'Siphoning Wand', cat: 'Wands', isUnique: false },
+      { name: 'Bone Wand', cat: 'Wands', isUnique: false }, { name: 'Attuned Wand', cat: 'Wands', isUnique: false },
+      { name: 'Rattling Sceptre', cat: 'Sceptres', isUnique: false }, { name: 'Omen Sceptre', cat: 'Sceptres', isUnique: false },
+      { name: 'Druidic Staff', cat: 'Staves', isUnique: false }, { name: 'Roaring Staff', cat: 'Staves', isUnique: false },
+      { name: 'Chiming Staff', cat: 'Staves', isUnique: false }, { name: 'Pyrophyte Staff', cat: 'Staves', isUnique: false },
+      { name: 'Gelid Staff', cat: 'Staves', isUnique: false }, { name: 'Voltaic Staff', cat: 'Staves', isUnique: false },
+      { name: 'Plate Piercer', cat: 'Daggers', isUnique: false }, { name: 'Glass Shank', cat: 'Daggers', isUnique: false },
+      { name: 'Crescent Quarterstaff', cat: 'Quarterstaves', isUnique: false }, { name: 'Gothic Quarterstaff', cat: 'Quarterstaves', isUnique: false },
+      { name: 'Dualstring Bow', cat: 'Bows', isUnique: false }, { name: 'Zealot Bow', cat: 'Bows', isUnique: false },
+      { name: 'Bombard Crossbow', cat: 'Crossbows', isUnique: false }, { name: 'Dyad Crossbow', cat: 'Crossbows', isUnique: false },
+      { name: 'Winged Spear', cat: 'Spears', isUnique: false }, { name: 'Seaglass Spear', cat: 'Spears', isUnique: false },
+      { name: 'Visceral Quiver', cat: 'Quivers', isUnique: false }, { name: 'Primed Quiver', cat: 'Quivers', isUnique: false },
+      { name: 'Antler Focus', cat: 'Focuses', isUnique: false }, { name: 'Plumed Focus', cat: 'Focuses', isUnique: false },
+      { name: 'Omen Crest Shield', cat: 'Shields', isUnique: false }, { name: 'Stone Tower Shield', cat: 'Shields', isUnique: false },
+      { name: "Hexer's Robe", cat: 'Body Armours', isUnique: false }, { name: 'Waxed Jacket', cat: 'Body Armours', isUnique: false },
+      { name: 'Kamasan Tiara', cat: 'Helmets', isUnique: false }, { name: 'Feathered Tiara', cat: 'Helmets', isUnique: false },
+      { name: 'Sombre Gloves', cat: 'Gloves', isUnique: false }, { name: 'Intricate Gloves', cat: 'Gloves', isUnique: false },
+      { name: 'Sekhema Sandals', cat: 'Boots', isUnique: false }, { name: 'Lizardscale Boots', cat: 'Boots', isUnique: false },
+      { name: 'Gold Ring', cat: 'Rings', isUnique: false }, { name: 'Breach Ring', cat: 'Rings', isUnique: false },
+      { name: 'Sapphire Ring', cat: 'Rings', isUnique: false }, { name: 'Ruby Ring', cat: 'Rings', isUnique: false },
+      { name: 'Topaz Ring', cat: 'Rings', isUnique: false }, { name: 'Amethyst Ring', cat: 'Rings', isUnique: false },
+      { name: 'Prismatic Ring', cat: 'Rings', isUnique: false },
+      { name: 'Azure Amulet', cat: 'Amulets', isUnique: false }, { name: 'Solar Amulet', cat: 'Amulets', isUnique: false },
+      { name: 'Stellar Amulet', cat: 'Amulets', isUnique: false }, { name: 'Gold Amulet', cat: 'Amulets', isUnique: false },
+      { name: 'Utility Belt', cat: 'Belts', isUnique: false }, { name: 'Heavy Belt', cat: 'Belts', isUnique: false },
+      { name: 'Polcirkeln', base: 'Sapphire Ring', cat: 'Unique Ring', isUnique: true },
+      { name: 'Freedom of Faith', base: 'Ritual Tablet', cat: 'Unique Tablet', isUnique: true },
+      { name: 'Ingenuity', base: 'Utility Belt', cat: 'Unique Belt', isUnique: true },
+      { name: 'Astramentis', base: 'Stellar Amulet', cat: 'Unique Amulet', isUnique: true },
+      { name: 'Headhunter', base: 'Heavy Belt', cat: 'Unique Belt', isUnique: true },
+      { name: 'Dream Fragments', base: 'Sapphire Ring', cat: 'Unique Ring', isUnique: true },
+      { name: 'Temporalis', base: 'Silk Robe', cat: 'Unique Body', isUnique: true }
+    ];
+    var pricerCatalogLoaded = false;
+
+    async function ensurePricerItemCatalog() {
+      if (pricerCatalogLoaded || !LIVE.connected) return;
+      pricerCatalogLoaded = true;
+      try {
+        var r = await apiGet('/api/trade2/items', 12000);
+        if (!r.ok || !r.json || !Array.isArray(r.json.result)) return;
+        var seen = {};
+        PRICER_ITEM_CATALOG.forEach(function (x) { seen[(x.name + '|' + (x.isUnique ? 1 : 0)).toLowerCase()] = true; });
+        r.json.result.forEach(function (cat) {
+          var catLbl = cat.label || cat.id || 'Item';
+          (cat.entries || []).forEach(function (ent) {
+            if (!ent) return;
+            var isU = !!(ent.flags && ent.flags.unique);
+            var nm = isU ? (ent.name || ent.text || ent.type) : (ent.type || ent.text);
+            if (!nm) return;
+            var key = (nm + '|' + (isU ? 1 : 0)).toLowerCase();
+            if (seen[key]) return;
+            seen[key] = true;
+            PRICER_ITEM_CATALOG.push({ name: nm, base: isU ? (ent.type || '') : nm, cat: catLbl, isUnique: isU });
+          });
+        });
+      } catch (e) {}
+    }
+
+    var prBaseDropIdx = -1;
+    var prBaseDropItems = [];
+    function renderPricerBaseDrop(rawQ) {
+      var drop = document.getElementById('pr_baseDrop');
+      if (!drop) return;
+      var q = String(rawQ || '').trim().toLowerCase();
+      if (!q) { drop.classList.add('hidden'); return; }
+      var it = state.pricer.parsed;
+      var rar = it ? String(it.rarity || 'Any').toLowerCase() : 'any';
+      var words = q.split(/\s+/).filter(Boolean);
+      var matches = PRICER_ITEM_CATALOG.filter(function (x) {
+        if (rar === 'unique' && !x.isUnique) return false;
+        if ((rar === 'normal' || rar === 'magic' || rar === 'rare') && x.isUnique) return false;
+        var hay = (x.name + ' ' + (x.base || '') + ' ' + x.cat).toLowerCase();
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      matches.sort(function (a, b) {
+        var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
+        var as = an.indexOf(q) === 0 ? 0 : 1;
+        var bs = bn.indexOf(q) === 0 ? 0 : 1;
+        if (as !== bs) return as - bs;
+        if (a.isUnique !== b.isUnique) return a.isUnique ? 1 : -1;
+        return an.localeCompare(bn);
+      });
+      prBaseDropItems = matches.slice(0, 30);
+      prBaseDropIdx = prBaseDropItems.length ? 0 : -1;
+      if (!prBaseDropItems.length) {
+        drop.innerHTML = '<div class="cr-bs-empty">No matching base/item for "' + esc(rawQ) + '".</div>';
+      } else {
+        drop.innerHTML = prBaseDropItems.map(function (x, i) {
+          return '<button type="button" class="pr-ms-opt' + (i === prBaseDropIdx ? ' active' : '') + '" data-bidx="' + i + '">' +
+            '<span class="trunc">' + (x.isUnique ? '<strong style="color:#f6ad7b;">' + esc(x.name) + '</strong>' + (x.base ? ' <span style="color:var(--dim);font-size:10px;">(' + esc(x.base) + ')</span>' : '') : esc(x.name)) + '</span>' +
+            '<span class="badge ' + (x.isUnique ? 'b-unique' : 'b-slate') + '" style="font-size:8.5px;flex-shrink:0;">' + esc(x.cat) + '</span>' +
+          '</button>';
+        }).join('');
+        drop.querySelectorAll('.pr-ms-opt').forEach(function (btn) {
+          btn.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            var picked = prBaseDropItems[Number(btn.dataset.bidx)];
+            if (picked) applyPickedPricerBase(picked);
+          });
+        });
+      }
+      drop.classList.remove('hidden');
+    }
+
+    function applyPickedPricerBase(picked) {
+      var it = state.pricer.parsed;
+      if (!it || !picked) return;
+      if (picked.isUnique) {
+        it.rarity = 'Unique';
+        it.name = picked.name;
+        it.baseType = picked.base || picked.name;
+        it.baseChecked = true;
+      } else {
+        it.baseType = picked.name;
+        if (it.name === 'Manual Trade2 Search' || !it.name) it.name = picked.name;
+        it.baseChecked = true;
+      }
+      var mb = document.getElementById('manualBaseIn');
+      if (mb) mb.value = picked.isUnique ? picked.name : picked.name;
+      var drop = document.getElementById('pr_baseDrop');
+      if (drop) drop.classList.add('hidden');
+      syncManualBarInputs();
+      renderParsedCard();
+      renderMods();
+      renderTradeJson();
+    }
+
+    function modTypeBadgeClass(typeStr) {
+      var t = String(typeStr || '').toLowerCase();
+      if (t === 'explicit' || t === 'prefix' || t === 'suffix') return 'b-mod-exp';
+      if (t === 'implicit') return 'b-mod-imp';
+      if (t === 'pseudo') return 'b-mod-pse';
+      if (t === 'fractured') return 'b-mod-fra';
+      if (t === 'desecrated') return 'b-mod-des';
+      if (t === 'enchant' || t === 'rune' || t === 'sanctum' || t === 'skill') return 'b-mod-enc';
+      if (t === 'unique') return 'b-unique';
+      return 'b-slate';
+    }
+
+    var prModTypeFilter = 'all';
     var prModDropIdx = -1;
     var prModDropItems = [];
     function renderPricerModSearchDrop(rawQ) {
@@ -2932,29 +3325,40 @@
       var pool = LIVE.tradeStatsLoaded && LIVE.tradeStatsFlat.length ? LIVE.tradeStatsFlat : FALLBACK_TRADE_STATS;
       var words = q.split(/\s+/).filter(Boolean);
       var matches = pool.filter(function (s) {
+        var stType = String(s.type || 'explicit').toLowerCase();
+        if (prModTypeFilter !== 'all' && stType !== prModTypeFilter) return false;
         var tl = String(s.text || '').toLowerCase();
-        if (!words.length) return s.type === 'explicit' || s.type === 'pseudo';
+        if (!words.length) return stType === 'explicit' || (prModTypeFilter !== 'all');
         return words.every(function (w) { return tl.indexOf(w) !== -1; });
       });
-      // Prioritize explicit, then pseudo, then implicit
-      var prio = { explicit: 0, pseudo: 1, implicit: 2, fractured: 3, desecrated: 4 };
+      // Strongly prioritize Explicit modifiers at top, then Pseudo, Implicit, Fractured, Desecrated
+      var prio = { explicit: 0, pseudo: 1, implicit: 2, fractured: 3, desecrated: 4, enchant: 5, rune: 6 };
       matches.sort(function (a, b) {
-        var pa = prio[a.type] != null ? prio[a.type] : 5;
-        var pb = prio[b.type] != null ? prio[b.type] : 5;
+        var pa = prio[a.type] != null ? prio[a.type] : 9;
+        var pb = prio[b.type] != null ? prio[b.type] : 9;
         if (pa !== pb) return pa - pb;
+        var al = a.text.toLowerCase(), bl = b.text.toLowerCase();
+        // Prefer direct non-conditional core lines (no "while/if/recently/per") before niche conditionals
+        var aCond = /\b(while|if you|recently|per |in your presence|against |when )\b/i.test(al) ? 1 : 0;
+        var bCond = /\b(while|if you|recently|per |in your presence|against |when )\b/i.test(bl) ? 1 : 0;
+        if (aCond !== bCond) return aCond - bCond;
+        var aStarts = q && al.indexOf(q) !== -1 ? 0 : 1;
+        var bStarts = q && bl.indexOf(q) !== -1 ? 0 : 1;
+        if (aStarts !== bStarts) return aStarts - bStarts;
         return a.text.length - b.text.length;
       });
-      prModDropItems = matches.slice(0, 35);
+      prModDropItems = matches.slice(0, 40);
       prModDropIdx = prModDropItems.length ? 0 : -1;
 
       if (!prModDropItems.length) {
-        drop.innerHTML = '<div class="cr-bs-empty">No modifiers matched "' + esc(rawQ) + '".' + (LIVE.connected && !LIVE.tradeStatsLoaded ? ' Loading live Trade2 stat list...' : '') + '</div>';
+        drop.innerHTML = '<div class="cr-bs-empty">No ' + (prModTypeFilter === 'all' ? '' : prModTypeFilter + ' ') + 'modifiers matched "' + esc(rawQ) + '".' + (LIVE.connected && !LIVE.tradeStatsLoaded ? ' Loading live Trade2 stat list...' : '') + '</div>';
       } else {
         drop.innerHTML = prModDropItems.map(function (s, i) {
-          var bCls = s.type === 'pseudo' ? 'b-cyan' : (s.type === 'implicit' ? 'b-amber' : 'b-slate');
+          var bCls = modTypeBadgeClass(s.type);
+          var tLbl = String(s.type || 'explicit').toUpperCase();
           return '<button type="button" class="pr-ms-opt' + (i === prModDropIdx ? ' active' : '') + '" data-idx="' + i + '">' +
             '<span class="trunc">' + esc(s.text) + '</span>' +
-            '<span class="badge ' + bCls + '" style="font-size:8.5px;flex-shrink:0;">' + esc(s.type || 'mod') + '</span>' +
+            '<span class="badge ' + bCls + '" style="font-size:8.5px;flex-shrink:0;">' + esc(tLbl) + '</span>' +
           '</button>';
         }).join('');
         drop.querySelectorAll('.pr-ms-opt').forEach(function (btn) {
@@ -3108,7 +3512,7 @@
           '<input type="checkbox" class="mod-cb" data-id="' + m.id + '" ' + (m.checked ? 'checked' : '') + (m.unscalable ? ' disabled' : '') + ' />' +
           '<div style="min-width:0;">' +
             '<div class="mod-badges">' +
-              '<span class="badge b-slate">' + esc(m.slot) + (m.tier ? ' T' + m.tier : '') + '</span>' +
+              '<span class="badge ' + modTypeBadgeClass(m.slot) + '">' + esc(m.slot) + (m.tier ? ' T' + m.tier : '') + '</span>' +
               '<span class="badge ' + m.rollBadge.cls + '">' + esc(m.rollBadge.lbl) + '</span>' +
               (m.inverted ? '<span class="badge b-amber">PENALTY</span>' : '') +
               (m.unscalable ? '<span class="badge b-slate">UNSCALABLE</span>' : (LIVE.tradeStatsLoaded ? '<span class="badge ' + (m.tradeStatId ? 'b-green' : 'b-amber') + '">' + (m.tradeStatId ? 'STAT OK' : 'UNMAPPED') + '</span>' : '')) +
@@ -3197,17 +3601,22 @@
       var p25Ex = pctile(use, 0.25), p50Ex = pctile(use, 0.5), p75Ex = pctile(use, 0.75);
       var unit = pickCur(p50Ex, fx);
       var p25 = fromEx(p25Ex, unit, fx), p50 = fromEx(p50Ex, unit, fx), p75 = fromEx(p75Ex, unit, fx);
+      function fmtPriceIconHtml(v, cur, sz) {
+        if (!Number.isFinite(v)) return '&mdash;';
+        var numStr = cur === 'EX' ? Math.round(v).toLocaleString() : (cur === 'DIV' ? (v >= 10 ? v.toFixed(1) : v.toFixed(2)) : (v >= 10 ? String(Math.round(v)) : v.toFixed(1)));
+        return '<span class="cur-tok"><span>' + esc(numStr) + '</span> ' + curTagHtml(cur, sz || 'sm') + '</span>';
+      }
       var alt = function (e) {
-        return unit === 'DIV' ? '~' + Math.round(fromEx(e, 'C', fx)) + ' C · ' + Math.round(e).toLocaleString() + ' EX'
-          : (unit === 'C' ? fromEx(e, 'DIV', fx).toFixed(2) + ' DIV · ' + Math.round(e).toLocaleString() + ' EX' : '~' + Math.round(fromEx(e, 'C', fx)) + ' C');
+        return unit === 'DIV' ? '~' + Math.round(fromEx(e, 'C', fx)) + ' ' + curTagHtml('C', 'sm') + ' &middot; ' + Math.round(e).toLocaleString() + ' ' + curTagHtml('EX', 'sm')
+          : (unit === 'C' ? fromEx(e, 'DIV', fx).toFixed(2) + ' ' + curTagHtml('DIV', 'sm') + ' &middot; ' + Math.round(e).toLocaleString() + ' ' + curTagHtml('EX', 'sm') : '~' + Math.round(fromEx(e, 'C', fx)) + ' ' + curTagHtml('C', 'sm'));
       };
 
-      document.getElementById('tierQuickVal').textContent = fmtPrice(p25, unit);
-      document.getElementById('tierQuickAlt').textContent = alt(p25Ex);
-      document.getElementById('tierFairVal').textContent = fmtPrice(p50, unit);
-      document.getElementById('tierFairAlt').textContent = alt(p50Ex);
-      document.getElementById('tierSafeVal').textContent = fmtPrice(p75, unit);
-      document.getElementById('tierSafeAlt').textContent = alt(p75Ex);
+      document.getElementById('tierQuickVal').innerHTML = fmtPriceIconHtml(p25, unit, '');
+      document.getElementById('tierQuickAlt').innerHTML = alt(p25Ex);
+      document.getElementById('tierFairVal').innerHTML = fmtPriceIconHtml(p50, unit, '');
+      document.getElementById('tierFairAlt').innerHTML = alt(p50Ex);
+      document.getElementById('tierSafeVal').innerHTML = fmtPriceIconHtml(p75, unit, '');
+      document.getElementById('tierSafeAlt').innerHTML = alt(p75Ex);
       document.getElementById('confBadge').textContent = (clean.length >= 6 ? 'HIGH' : 'MED') + ' · ' + clean.length + ' clean · ' + trimmed + ' outliers';
       document.getElementById('priceNoteBox').textContent = trimmed > 0
         ? 'IQR filter trimmed ' + trimmed + ' extreme outlier(s) so bait or meme listings do not skew your Quick-Sell / Fair / Safe Start range.'
@@ -3217,6 +3626,8 @@
       var sv = state.pricer.selectedTier === 'quick' ? p25 : (state.pricer.selectedTier === 'fair' ? p50 : p75);
       document.getElementById('compPriceIn').value = unit === 'EX' ? Math.round(sv) : Number(sv.toFixed(2));
       document.getElementById('compCurSel').value = unit;
+      var cci = document.getElementById('compCurIcon');
+      if (cci) cci.innerHTML = renderIconHtml('', unit, '');
 
       enriched.sort(function (a, b) { return a.ex - b.ex; });
       document.getElementById('compsMeta').textContent = enriched.length + ' listings (' + clean.length + ' kept · ' + trimmed + ' trimmed)';
@@ -3225,7 +3636,7 @@
           '<td><strong style="cursor:pointer;text-decoration:underline dotted rgba(103,232,249,.5);" data-open-t2="1" title="Open on PoE 2 Trade with all mapped stat filters">' + esc(c.name) + '</strong></td>' +
           '<td><span class="badge ' + (c.mode === 'securable' ? 'b-green' : 'b-slate') + '">' + (c.mode === 'securable' ? 'Buyout' : 'Whisper') + '</span></td>' +
           '<td class="mono" style="color:var(--muted);">' + esc(c.age) + '</td>' +
-          '<td class="num" style="text-align:right;"><strong>' + esc(c.val) + ' ' + esc(c.cur) + '</strong></td>' +
+          '<td class="num" style="text-align:right;"><strong>' + esc(c.val) + ' ' + curTagHtml(c.cur, 'sm') + '</strong></td>' +
           '<td><span class="badge ' + (c.status === 'OUTLIER' ? 'b-rose' : 'b-cyan') + '">' + esc(c.status) + '</span></td>' +
           '<td style="text-align:right;"><button type="button" class="comp-trade-btn" data-open-t2="1" title="Open filtered search on PoE 2 Trade">&#8599; Trade</button></td></tr>';
       }).join('');
@@ -3398,7 +3809,7 @@
       var base = getCurr(state.quoteBaseId) || getCurr('EX');
       var html = ids.map(getCurr).filter(function (c) { return c && c.id !== base.id; }).map(function (c) {
         var st = computeStats(c, base, state.flip), hero = heroValue(st);
-        return '<button type="button" class="t-chip" data-cid="' + esc(c.id) + '"><strong>' + esc(state.flip ? base.ticker + '/' + c.ticker : c.ticker + '/' + base.ticker) + '</strong> <span>' + fmt(hero) + '</span> <span class="' + (c.d7 >= 0 ? 't-up' : 't-dn') + '">' + fmtD7(c.d7) + '</span>' + (st.spreadPct > state.spreadThr ? '<span class="t-spr"></span>' : '') + '</button>';
+        return '<button type="button" class="t-chip" data-cid="' + esc(c.id) + '"><strong>' + pairTagHtml(c, base, state.flip, 'sm') + '</strong> <span>' + fmt(hero) + '</span> <span class="' + (c.d7 >= 0 ? 't-up' : 't-dn') + '">' + fmtD7(c.d7) + '</span>' + (st.spreadPct > state.spreadThr ? '<span class="t-spr"></span>' : '') + '</button>';
       }).join('');
       var tr = document.getElementById('tickerTrack');
       tr.style.setProperty('--ticker-dur', state.tickerSpeed + 's');
@@ -3409,7 +3820,7 @@
     function renderQuoteBaseSeg() {
       var seg = document.getElementById('quoteBaseSeg');
       seg.innerHTML = ['EX', 'C', 'DIV'].map(function (id) {
-        return '<button type="button" class="seg-btn qb-btn' + (state.quoteBaseId === id ? ' active' : '') + '" data-qb="' + id + '">' + id + '</button>';
+        return '<button type="button" class="seg-btn qb-btn' + (state.quoteBaseId === id ? ' active' : '') + '" data-qb="' + id + '">' + curTagHtml(id, 'sm') + '</button>';
       }).join('');
       seg.querySelectorAll('.qb-btn').forEach(function (b) {
         b.addEventListener('click', function () { state.quoteBaseId = b.dataset.qb; saveState(); renderQuoteBaseSeg(); renderWall(); renderTicker(); });
@@ -3444,11 +3855,11 @@
         var glow = hit.sell ? ' glow-sell' : (hit.buy ? ' glow-buy' : (highSpr ? ' glow-spread' : ''));
         return '<article class="m-card' + glow + '" data-cid="' + esc(c.id) + '">' +
           '<div class="mc-top">' +
-            '<div class="mc-row1"><span style="display:inline-flex;align-items:center;gap:5px;"><span class="mc-pair">' + esc(pair) + '</span>' + (c.vol < 100 ? '<span class="lv-dot">LV</span>' : '') + '</span><span style="display:inline-flex;align-items:center;gap:4px;"><span class="badge ' + (highSpr ? 'b-amber' : 'b-slate') + ' num">' + st.spreadPct.toFixed(1) + '%</span><button type="button" class="mc-pin-btn" data-pin="' + esc(c.id) + '" title="Unpin from watchlist">&#9733;</button></span></div>' +
-            '<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;" class="num"><span class="mc-hero">' + fmt(hero) + '</span><span class="mc-unit">' + esc(unit) + ' [' + mTag + ']</span><span class="badge ' + (c.d7 >= 0 ? 'b-green' : 'b-rose') + '" style="font-size:9px;padding:1px 5px;">' + fmtD7(c.d7) + '</span></div>' +
+            '<div class="mc-row1"><span style="display:inline-flex;align-items:center;gap:5px;"><span class="mc-pair">' + pairTagHtml(c, base, state.flip, '') + '</span>' + (c.vol < 100 ? '<span class="lv-dot">LV</span>' : '') + '</span><span style="display:inline-flex;align-items:center;gap:4px;"><span class="badge ' + (highSpr ? 'b-amber' : 'b-slate') + ' num">' + st.spreadPct.toFixed(1) + '%</span><button type="button" class="mc-pin-btn" data-pin="' + esc(c.id) + '" title="Unpin from watchlist">&#9733;</button></span></div>' +
+            '<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;" class="num"><span class="mc-hero">' + fmt(hero) + '</span><span class="mc-unit">' + curTagHtml(unit, 'sm') + ' [' + mTag + ']</span><span class="badge ' + (c.d7 >= 0 ? 'b-green' : 'b-rose') + '" style="font-size:9px;padding:1px 5px;">' + fmtD7(c.d7) + '</span></div>' +
           '</div>' +
           '<div class="mc-chart"><svg id="mcSvg_' + idx + '"></svg></div>' +
-          '<div class="mc-foot"><span class="num">Range: ' + fmt(st.low) + ' – ' + fmt(st.high) + ' ' + esc(unit) + '</span>' + (hit.sell ? '<span class="badge b-green" style="font-size:8.5px;">SELL ALERT HIT</span>' : (hit.buy ? '<span class="badge b-cyan" style="font-size:8.5px;">BUY ALERT HIT</span>' : '')) + '</div></article>';
+          '<div class="mc-foot"><span class="num">Range: ' + fmt(st.low) + ' – ' + fmt(st.high) + ' ' + curTagHtml(unit, 'sm') + '</span>' + (hit.sell ? '<span class="badge b-green" style="font-size:8.5px;">SELL ALERT HIT</span>' : (hit.buy ? '<span class="badge b-cyan" style="font-size:8.5px;">BUY ALERT HIT</span>' : '')) + '</div></article>';
       }).join('');
       cards.forEach(function (c, idx) {
         var st = computeStats(c, base, state.flip), hero = heroValue(st);
@@ -3515,11 +3926,11 @@
         var spPts = convertSparkToQuote(r.c, base, state.flip) || buildCurve(r.c.id + '|' + base.id + '|' + state.flip, r.st, r.hero, 18);
         return '<tr class="' + rowCls + '" data-cid="' + esc(r.c.id) + '">' +
           '<td style="text-align:center;"><button type="button" class="pin-star' + (r.pinned ? ' pinned' : '') + '" data-pin="' + esc(r.c.id) + '" title="' + (r.pinned ? 'Unpin from watchlist' : 'Pin to Box watchlist') + '">' + (r.pinned ? '&#9733;' : '&#9734;') + '</button></td>' +
-          '<td><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><strong>' + esc(r.pair) + '</strong>' +
+          '<td><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><strong>' + pairTagHtml(r.c, base, state.flip, '') + '</strong>' +
             (r.c.vol < 100 ? '<span class="lv-dot">LV</span>' : '') +
             (r.hit.sell ? '<span class="badge b-green" style="font-size:8px;padding:0 4px;">SELL</span>' : (r.hit.buy ? '<span class="badge b-cyan" style="font-size:8px;padding:0 4px;">BUY</span>' : '')) +
           '</div><div style="font-size:10px;color:var(--muted);">' + esc(r.c.name) + '</div></td>' +
-          '<td class="num" style="text-align:right;font-weight:800;color:#fff;">' + fmt(r.hero) + ' <span style="font-size:9.5px;color:var(--muted);font-weight:600;">' + esc(r.unit) + '</span>' + medGap + '</td>' +
+          '<td class="num" style="text-align:right;font-weight:800;color:#fff;">' + fmt(r.hero) + ' <span style="font-size:9.5px;color:var(--muted);font-weight:600;">' + curTagHtml(r.unit, 'sm') + '</span>' + medGap + '</td>' +
           '<td style="text-align:right;"><span class="badge ' + (r.highSpr ? 'b-amber' : 'b-slate') + ' num">' + r.st.spreadPct.toFixed(1) + '%</span></td>' +
           '<td class="num" style="text-align:right;font-weight:700;color:' + (r.c.d7 >= 0 ? '#6ee7b7' : '#fda4af') + ';">' + fmtD7(r.c.d7) + '</td>' +
           '<td class="num" style="text-align:right;color:var(--muted);">' + fmtVol(r.c.vol) + '</td>' +
@@ -3533,37 +3944,136 @@
       body.querySelectorAll('.ml-inspect').forEach(function (btn) { btn.addEventListener('click', function (e) { e.stopPropagation(); openDeepDive(btn.dataset.cid); }); });
     }
 
-    // ==================== STORE QUEUE ====================
+    // ==================== STORE QUEUE (PROFIT/ROI + LIVE FX DRIFT) ====================
+    function calcQueueFxDrift(it, fx) {
+      if (!it || it.status === 'Sold' || it.cur === 'DIV') return { pct: 0, drifted: false, origDiv: 0, nowDiv: 0, suggestedPrice: it ? it.price : 0 };
+      var lDiv = Number(it.listedDivInEx) || 0;
+      var lC = Number(it.listedCInEx) || 0;
+      if (lDiv <= 0 || lC <= 0) return { pct: 0, drifted: false, origDiv: 0, nowDiv: 0, suggestedPrice: it.price };
+      var origEx = it.cur === 'C' ? (it.price * lC) : it.price;
+      var origDiv = origEx / lDiv;
+      var nowEx = toEx(it.price, it.cur, fx);
+      var nowDiv = nowEx / Math.max(1e-6, fx.divInEx);
+      var pct = origDiv > 0 ? ((nowDiv - origDiv) / origDiv) * 100 : 0;
+      var targetEx = origDiv * fx.divInEx;
+      var rawSug = fromEx(targetEx, it.cur, fx);
+      var suggestedPrice = it.cur === 'EX' ? Math.max(1, Math.round(rawSug)) : Number(Math.max(0.1, rawSug).toFixed(1));
+      return { pct: pct, drifted: Math.abs(pct) >= 5, origDiv: origDiv, nowDiv: nowDiv, suggestedPrice: suggestedPrice };
+    }
+
+    function fmtSignedEx(exVal, fx) {
+      var absE = Math.abs(exVal), sign = exVal < 0 ? '-' : '+';
+      if (absE >= fx.divInEx * 1.05) return sign + (absE / fx.divInEx).toFixed(2) + ' ' + curTagHtml('DIV', 'sm');
+      if (absE >= fx.cInEx * 1.05) return sign + (absE / fx.cInEx).toFixed(1) + ' ' + curTagHtml('C', 'sm');
+      return sign + Math.round(absE) + ' ' + curTagHtml('EX', 'sm');
+    }
+
     function renderQueue() {
       var fx = getFx(), q = state.storeQueue;
       var activeEx = 0, soldEx = 0, activeCnt = 0, soldCnt = 0;
+      var soldProfitEx = 0, soldCostEx = 0, driftCnt = 0;
       q.forEach(function (it) {
+        if (!it.listedDivInEx) { it.listedDivInEx = fx.divInEx; it.listedCInEx = fx.cInEx; }
         var ex = toEx(it.price, it.cur, fx);
-        if (it.status === 'Sold') { soldEx += ex; soldCnt++; } else { activeEx += ex; activeCnt++; }
+        var costEx = toEx(Number(it.costVal) || 0, it.costCur || 'C', fx);
+        if (it.status === 'Sold') {
+          soldEx += ex; soldCnt++;
+          soldProfitEx += (ex - costEx);
+          soldCostEx += costEx;
+        } else {
+          activeEx += ex; activeCnt++;
+          if (calcQueueFxDrift(it, fx).drifted) driftCnt++;
+        }
       });
       document.getElementById('queueCountBadge').textContent = activeCnt;
-      document.getElementById('kpiActiveEx').textContent = Math.round(activeEx).toLocaleString() + ' EX';
-      document.getElementById('kpiActiveAlt').textContent = Math.round(fromEx(activeEx, 'C', fx)) + ' C · ' + fromEx(activeEx, 'DIV', fx).toFixed(2) + ' DIV';
-      document.getElementById('kpiActiveCnt').textContent = activeCnt;
-      document.getElementById('kpiSoldCnt').textContent = soldCnt;
-      document.getElementById('kpiSoldVal').textContent = Math.round(fromEx(soldEx, 'C', fx)) + ' C';
+      document.getElementById('kpiActiveEx').innerHTML = Math.round(activeEx).toLocaleString() + ' ' + curTagHtml('EX', 'sm');
+      document.getElementById('kpiActiveAlt').innerHTML = Math.round(fromEx(activeEx, 'C', fx)) + ' ' + curTagHtml('C', 'sm') + ' &middot; ' + fromEx(activeEx, 'DIV', fx).toFixed(2) + ' ' + curTagHtml('DIV', 'sm');
+      document.getElementById('kpiActiveCnt').textContent = activeCnt + ' / ' + soldCnt;
+      var dsEl = document.getElementById('kpiDriftSummary');
+      if (dsEl) {
+        dsEl.innerHTML = driftCnt > 0
+          ? '<span style="color:#fcd34d;font-weight:700;">&#9888; ' + driftCnt + ' FX drift alert' + (driftCnt > 1 ? 's' : '') + '</span>'
+          : '0 FX drift alerts';
+      }
+      var syncAllBtn = document.getElementById('btnSyncAllDrift');
+      if (syncAllBtn) syncAllBtn.classList.toggle('hidden', driftCnt === 0);
+
+      document.getElementById('kpiSoldVal').innerHTML = Math.round(fromEx(soldEx, 'C', fx)).toLocaleString() + ' ' + curTagHtml('C', 'sm');
+      var saEl = document.getElementById('kpiSoldAlt');
+      if (saEl) saEl.innerHTML = fromEx(soldEx, 'DIV', fx).toFixed(2) + ' ' + curTagHtml('DIV', 'sm') + ' realized';
+
+      var pvEl = document.getElementById('kpiProfitVal');
+      var rvEl = document.getElementById('kpiRoiVal');
+      if (pvEl && rvEl) {
+        pvEl.innerHTML = soldCnt ? fmtSignedEx(soldProfitEx, fx) : ('0 ' + curTagHtml('C', 'sm'));
+        pvEl.style.color = soldProfitEx < 0 ? '#fda4af' : '#6ee7b7';
+        if (soldCostEx > 0) {
+          var roi = (soldProfitEx / soldCostEx) * 100;
+          rvEl.textContent = 'Realized ROI: ' + (roi >= 0 ? '+' : '') + Math.round(roi) + '% (cost ' + Math.round(fromEx(soldCostEx, 'C', fx)) + ' C)';
+        } else {
+          rvEl.textContent = soldCnt ? 'Pure drop profit (0 craft cost)' : 'Mark items Sold to track profit & ROI';
+        }
+      }
 
       var body = document.getElementById('queueTbody');
-      if (!q.length) { body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">Queue is empty.</td></tr>'; return; }
+      if (!q.length) { body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Queue is empty. Send items from Pricer or Crafter.</td></tr>'; return; }
       body.innerHTML = q.map(function (it) {
+        var listEx = toEx(it.price, it.cur, fx);
+        var costVal = Number(it.costVal) || 0;
+        var costCur = it.costCur || 'C';
+        var costEx = toEx(costVal, costCur, fx);
+        var profitEx = listEx - costEx;
+        var roiHtml = costEx > 0
+          ? '<span class="' + (profitEx >= 0 ? 'q-profit-pos' : 'q-profit-neg') + '">' + fmtSignedEx(profitEx, fx) + '</span><div class="mono" style="font-size:9.5px;color:' + (profitEx >= 0 ? '#6ee7b7' : '#fda4af') + ';">' + (profitEx >= 0 ? '+' : '') + Math.round((profitEx / costEx) * 100) + '% ROI</div>'
+          : '<span class="badge b-slate" style="font-size:9px;">Drop (0 cost)</span>';
+
+        var dr = calcQueueFxDrift(it, fx);
+        var driftHtml = '<span class="mono" style="font-size:10px;color:var(--dim);">In sync</span>';
+        if (it.status === 'Sold') {
+          driftHtml = '<span class="mono" style="font-size:10px;color:var(--dim);">Locked</span>';
+        } else if (it.cur === 'DIV') {
+          driftHtml = '<span class="badge b-green" style="font-size:9px;">DIV-pegged</span>';
+        } else if (dr.drifted) {
+          var drCls = dr.pct < 0 ? 'b-rose' : 'b-amber';
+          driftHtml = '<div class="q-drift-pill">' +
+            '<span class="badge ' + drCls + ' num" title="Listed worth ' + dr.origDiv.toFixed(2) + ' DIV, now ' + dr.nowDiv.toFixed(2) + ' DIV">' + (dr.pct >= 0 ? '+' : '') + dr.pct.toFixed(0) + '%</span>' +
+            '<button type="button" class="btn btn-xs btn-amber q-syncfx" data-id="' + esc(it.id) + '" title="Reprice to ' + dr.suggestedPrice + ' ' + it.cur + ' to match original ' + dr.origDiv.toFixed(2) + ' DIV">→ ' + dr.suggestedPrice + '</button>' +
+          '</div>';
+        }
+
         return '<tr>' +
-          '<td><strong>' + esc(it.name) + '</strong><div style="font-size:10px;color:var(--muted);">' + esc(it.base) + '</div></td>' +
-          '<td><span class="badge b-rare">' + esc(it.tier) + '</span></td>' +
-          '<td><input type="number" step="any" min="0.01" class="input num q-pr" data-id="' + esc(it.id) + '" value="' + esc(it.price) + '" style="width:76px;padding:3px 6px;" /></td>' +
-          '<td><select class="select mono q-cur" data-id="' + esc(it.id) + '" style="padding:3px 5px;"><option value="EX"' + (it.cur === 'EX' ? ' selected' : '') + '>EX</option><option value="C"' + (it.cur === 'C' ? ' selected' : '') + '>C</option><option value="DIV"' + (it.cur === 'DIV' ? ' selected' : '') + '>DIV</option></select></td>' +
+          '<td><strong>' + esc(it.name) + '</strong><div style="font-size:10px;color:var(--muted);display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span>' + esc(it.base) + '</span><span class="badge ' + (it.tier === 'Crafted' ? 'b-abyss' : 'b-rare') + '" style="font-size:8.5px;padding:0 5px;">' + esc(it.tier) + '</span></div></td>' +
+          '<td style="white-space:nowrap;"><div style="display:inline-flex;align-items:center;gap:4px;">' +
+            '<input type="number" step="any" min="0" class="input num q-cost" data-id="' + esc(it.id) + '" value="' + esc(costVal) + '" style="width:62px;padding:3px 5px;" title="Craft or acquisition cost" />' +
+            '<select class="select mono q-ccur" data-id="' + esc(it.id) + '" style="padding:3px 4px;font-size:10.5px;"><option value="EX"' + (costCur === 'EX' ? ' selected' : '') + '>EX</option><option value="C"' + (costCur === 'C' ? ' selected' : '') + '>C</option><option value="DIV"' + (costCur === 'DIV' ? ' selected' : '') + '>DIV</option></select>' +
+            renderIconHtml('', costCur, 'sm') +
+          '</div></td>' +
+          '<td style="white-space:nowrap;"><div style="display:inline-flex;align-items:center;gap:4px;">' +
+            '<input type="number" step="any" min="0.01" class="input num q-pr" data-id="' + esc(it.id) + '" value="' + esc(it.price) + '" style="width:68px;padding:3px 5px;" />' +
+            '<select class="select mono q-cur" data-id="' + esc(it.id) + '" style="padding:3px 4px;font-size:10.5px;"><option value="EX"' + (it.cur === 'EX' ? ' selected' : '') + '>EX</option><option value="C"' + (it.cur === 'C' ? ' selected' : '') + '>C</option><option value="DIV"' + (it.cur === 'DIV' ? ' selected' : '') + '>DIV</option></select>' +
+            renderIconHtml('', it.cur, 'sm') +
+          '</div></td>' +
+          '<td class="num">' + roiHtml + '</td>' +
+          '<td>' + driftHtml + '</td>' +
           '<td><span class="badge ' + (it.status === 'Sold' ? 'b-green' : 'b-cyan') + '">' + esc(it.status) + '</span></td>' +
           '<td style="text-align:right;white-space:nowrap;">' +
             '<button type="button" class="btn btn-xs q-cp" data-txt="' + esc(it.name + ' ~price ' + it.price + ' ' + it.cur.toLowerCase()) + '">Copy</button> ' +
             '<button type="button" class="btn btn-xs btn-emerald q-tg" data-id="' + esc(it.id) + '">' + (it.status === 'Sold' ? 'Relist' : 'Sold') + '</button> ' +
             '<button type="button" class="btn btn-xs btn-rose q-dl" data-id="' + esc(it.id) + '">&times;</button></td></tr>';
       }).join('');
-      body.querySelectorAll('.q-pr').forEach(function (inp) { inp.addEventListener('change', function () { var it = q.find(function (x) { return x.id === inp.dataset.id; }); if (it) { it.price = Math.max(0.01, parseFloat(inp.value) || 1); saveState(); renderQueue(); } }); });
-      body.querySelectorAll('.q-cur').forEach(function (sel) { sel.addEventListener('change', function () { var it = q.find(function (x) { return x.id === sel.dataset.id; }); if (it) { it.cur = sel.value; saveState(); renderQueue(); } }); });
+      body.querySelectorAll('.q-cost').forEach(function (inp) { inp.addEventListener('change', function () { var it = q.find(function (x) { return x.id === inp.dataset.id; }); if (it) { it.costVal = Math.max(0, parseFloat(inp.value) || 0); saveState(); renderQueue(); } }); });
+      body.querySelectorAll('.q-ccur').forEach(function (sel) { sel.addEventListener('change', function () { var it = q.find(function (x) { return x.id === sel.dataset.id; }); if (it) { it.costCur = sel.value; saveState(); renderQueue(); } }); });
+      body.querySelectorAll('.q-pr').forEach(function (inp) { inp.addEventListener('change', function () { var it = q.find(function (x) { return x.id === inp.dataset.id; }); if (it) { it.price = Math.max(0.01, parseFloat(inp.value) || 1); it.listedDivInEx = fx.divInEx; it.listedCInEx = fx.cInEx; saveState(); renderQueue(); } }); });
+      body.querySelectorAll('.q-cur').forEach(function (sel) { sel.addEventListener('change', function () { var it = q.find(function (x) { return x.id === sel.dataset.id; }); if (it) { it.cur = sel.value; it.listedDivInEx = fx.divInEx; it.listedCInEx = fx.cInEx; saveState(); renderQueue(); } }); });
+      body.querySelectorAll('.q-syncfx').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var it = q.find(function (x) { return x.id === b.dataset.id; }); if (!it) return;
+          var dr = calcQueueFxDrift(it, fx);
+          it.price = dr.suggestedPrice; it.listedDivInEx = fx.divInEx; it.listedCInEx = fx.cInEx;
+          saveState(); renderQueue();
+          toast('Synced ' + it.name + ' to ' + it.price + ' ' + it.cur);
+        });
+      });
       body.querySelectorAll('.q-cp').forEach(function (b) { b.addEventListener('click', function () { copyText(b.dataset.txt, 'Copied: ' + b.dataset.txt); }); });
       body.querySelectorAll('.q-tg').forEach(function (b) { b.addEventListener('click', function () { var it = q.find(function (x) { return x.id === b.dataset.id; }); if (it) { it.status = it.status === 'Sold' ? 'Listed' : 'Sold'; saveState(); renderQueue(); } }); });
       body.querySelectorAll('.q-dl').forEach(function (b) { b.addEventListener('click', function () { state.storeQueue = q.filter(function (x) { return x.id !== b.dataset.id; }); saveState(); renderQueue(); }); });
@@ -3713,7 +4223,7 @@
       var mTag = metricShortLabel();
       var unit = state.flip ? c.ticker : base.ticker, pair = state.flip ? base.ticker + ' / ' + c.ticker : c.ticker + ' / ' + base.ticker;
       var alert = state.alerts[c.id + '|' + base.id] || null, hit = getAlertHit(alert, hero);
-      document.getElementById('ddTitle').textContent = pair + ' — ' + c.name;
+      document.getElementById('ddTitle').innerHTML = pairTagHtml(c, base, state.flip, 'lg') + ' <span style="opacity:0.55;font-weight:500;">&mdash;</span> ' + esc(c.name);
       document.getElementById('ddLeagueBadge').textContent = c.league;
       document.getElementById('ddLvBadge').classList.toggle('hidden', c.vol >= 100);
       document.getElementById('ddSub').textContent = (LIVE.isLiveRates ? 'Live Sync' : 'Cached Snapshot · Dec 24, 2026') + ' · Active Metric: ' + mTag;
@@ -3743,7 +4253,7 @@
       }).join('');
       var sr = state.swapMode === 'low' ? st.low : (state.swapMode === 'high' ? st.high : (state.swapMode === 'med' ? st.med : st.ninja));
       var fT = state.swapReversed ? unit : (state.flip ? base.ticker : c.ticker), tT = state.swapReversed ? (state.flip ? base.ticker : c.ticker) : unit;
-      document.getElementById('swapFrom').textContent = fT; document.getElementById('swapTo').textContent = tT;
+      document.getElementById('swapFrom').innerHTML = curTagHtml(fT, 'sm'); document.getElementById('swapTo').innerHTML = curTagHtml(tT, 'sm');
       var amt = parseFloat(document.getElementById('swapAmt').value) || 0;
       document.getElementById('swapOut').textContent = fmt(state.swapReversed ? amt / Math.max(1e-9, sr) : amt * sr) + ' ' + tT;
       document.querySelectorAll('.swap-mode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.sm === state.swapMode); });
@@ -3762,7 +4272,7 @@
       var list = state.currencies.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) !== -1 || c.ticker.toLowerCase().indexOf(q) !== -1; });
       document.getElementById('searchList').innerHTML = list.slice(0, 80).map(function (c) {
         var st = computeStats(c, base, false), pinned = wl.indexOf(c.id) !== -1;
-        return '<div class="search-row"><div><strong>' + esc(c.ticker) + '</strong> ' + esc(c.name) + ' <span style="font-size:9.5px;color:var(--dim);">vol ' + fmtVol(c.vol) + '</span></div><div class="num">' + fmt(heroValue(st)) + ' ' + esc(base.ticker) + '</div><div style="display:flex;gap:5px;"><button type="button" class="btn btn-xs sr-pin" data-id="' + esc(c.id) + '">' + (pinned ? 'Unpin' : 'Pin') + '</button><button type="button" class="btn btn-xs btn-cyan sr-dd" data-id="' + esc(c.id) + '">Inspect</button></div></div>';
+        return '<div class="search-row"><div><strong>' + curTagHtml(c, 'sm') + '</strong> ' + esc(c.name) + ' <span style="font-size:9.5px;color:var(--dim);">vol ' + fmtVol(c.vol) + '</span></div><div class="num">' + fmt(heroValue(st)) + ' ' + curTagHtml(base, 'sm') + '</div><div style="display:flex;gap:5px;"><button type="button" class="btn btn-xs sr-pin" data-id="' + esc(c.id) + '">' + (pinned ? 'Unpin' : 'Pin') + '</button><button type="button" class="btn btn-xs btn-cyan sr-dd" data-id="' + esc(c.id) + '">Inspect</button></div></div>';
       }).join('');
       document.querySelectorAll('.sr-pin').forEach(function (b) { b.addEventListener('click', function () { var i = wl.indexOf(b.dataset.id); if (i !== -1) wl.splice(i, 1); else wl.push(b.dataset.id); saveState(); renderWall(); renderTicker(); renderSearch(); }); });
       document.querySelectorAll('.sr-dd').forEach(function (b) { b.addEventListener('click', function () { document.getElementById('searchModal').classList.add('hidden'); openDeepDive(b.dataset.id); }); });
@@ -3800,12 +4310,45 @@
 
     function addCurrentToQueue(useSafe) {
       var it = state.pricer.parsed; if (!it || !lastCalc) return;
+      var fx = getFx();
       var tier = useSafe ? 'Safe Start' : (state.pricer.selectedTier === 'quick' ? 'Quick-Sell' : (state.pricer.selectedTier === 'fair' ? 'Fair' : 'Safe Start'));
       var price = useSafe ? (lastCalc.unit === 'EX' ? Math.round(lastCalc.p75) : Number(lastCalc.p75.toFixed(2))) : (parseFloat(document.getElementById('compPriceIn').value) || 1);
       var cur = useSafe ? lastCalc.unit : document.getElementById('compCurSel').value;
-      state.storeQueue.unshift({ id: 'q_' + Date.now(), name: it.name || it.baseType, base: it.baseType, tier: tier, price: price, cur: cur, status: 'Listed' });
+      state.storeQueue.unshift({
+        id: 'q_' + Date.now(), name: it.name || it.baseType, base: it.baseType, tier: tier,
+        price: price, cur: cur, costVal: 0, costCur: 'C',
+        listedDivInEx: fx.divInEx, listedCInEx: fx.cInEx, status: 'Listed'
+      });
       saveState(); renderQueue(); toast('Added ' + (it.name || it.baseType) + ' to Store Queue');
     }
+
+    window._wtAddCraftToQueue = function (payload) {
+      if (!payload) return;
+      var fx = getFx();
+      var costEx = Math.max(0, Number(payload.spentEx) || 0);
+      var costCur = costEx >= fx.divInEx * 1.1 ? 'DIV' : (costEx >= fx.cInEx * 1.1 ? 'C' : 'EX');
+      var costVal = costCur === 'EX' ? Math.round(costEx) : Number(fromEx(costEx, costCur, fx).toFixed(costCur === 'DIV' ? 2 : 1));
+      var suggEx = Math.max(fx.cInEx * 5, costEx * 1.5);
+      var listCur = pickCur(suggEx, fx);
+      var listPrice = listCur === 'EX' ? Math.round(suggEx) : Number(fromEx(suggEx, listCur, fx).toFixed(listCur === 'DIV' ? 2 : 1));
+      state.storeQueue.unshift({
+        id: 'q_' + Date.now(),
+        name: payload.name || payload.base || 'Crafted Item',
+        base: payload.base || '',
+        tier: 'Crafted',
+        price: listPrice,
+        cur: listCur,
+        costVal: costVal,
+        costCur: costCur,
+        listedDivInEx: fx.divInEx,
+        listedCInEx: fx.cInEx,
+        status: 'Listed'
+      });
+      saveState();
+      renderQueue();
+      switchView('queue');
+      toast('Listed ' + (payload.name || payload.base) + ' in Store Queue (Cost: ' + costVal + ' ' + costCur + ')');
+    };
 
     // ==================== LIVE COMPANION SERVER INTEGRATION ====================
     function normStatText(s) {
@@ -3899,9 +4442,15 @@
             }
           }
         }
+        var imgUrl = resolveNinjaImageUrl(meta.image || meta.icon || line.image || '');
+        if (imgUrl) {
+          registerIconUrl(idRaw.toLowerCase(), imgUrl);
+          registerIconUrl(name.toLowerCase(), imgUrl);
+        }
         out[idRaw.toLowerCase()] = {
           idRaw: idRaw,
           name: name,
+          iconUrl: imgUrl,
           exVal: exVal,
           vol: Number(line.volumePrimaryValue) || 0,
           d7: Number.isFinite(d7Num) ? d7Num : 0,
@@ -4195,6 +4744,11 @@
               card.d7 = hit.d7;
               card.vol = hit.vol;
               card.sparkEx = hit.sparkEx || null;
+              if (hit.iconUrl) {
+                card.iconUrl = hit.iconUrl;
+                registerIconUrl(card.ticker, hit.iconUrl);
+                registerIconUrl(card.id, hit.iconUrl);
+              }
               card.sources = [{ name: 'poe.ninja (live)', ex: hit.exVal }];
               if (hit.maxPair && hit.maxRate > 0 && np.items[String(hit.maxPair).toLowerCase()]) {
                 var po = np.items[String(hit.maxPair).toLowerCase()];
@@ -4232,7 +4786,7 @@
             extraCards.push({
               id: cid, ticker: makeTicker(x.name, kl), name: x.name, league: activeLg,
               vol: x.vol, d7: x.d7, isExtra: true, ninjaSlug: kl,
-              sparkEx: x.sparkEx || null, sources: srcs
+              iconUrl: x.iconUrl || '', sparkEx: x.sparkEx || null, sources: srcs
             });
           });
         }
@@ -4283,7 +4837,7 @@
       }
 
       // Collect all 6 Crafter categories from poe.ninja (Essences, Ritual, Abyss, Forgemarks, Runes, SoulCores)
-      var crafterPrices = { bySlug: {}, byName: {} };
+      var crafterPrices = { bySlug: {}, byName: {}, iconsBySlug: {}, iconsByName: {} };
       for (var ci = 0; ci < craftTypes.length; ci++) {
         var crRes = res[4 + ci];
         if (crRes && crRes.status === 'fulfilled' && crRes.value.ok && crRes.value.json) {
@@ -4294,6 +4848,10 @@
               if (it && it.exVal > 0) {
                 crafterPrices.bySlug[k.toLowerCase()] = it.exVal;
                 if (it.name) crafterPrices.byName[it.name.toLowerCase()] = it.exVal;
+                if (it.iconUrl) {
+                  crafterPrices.iconsBySlug[k.toLowerCase()] = it.iconUrl;
+                  if (it.name) crafterPrices.iconsByName[it.name.toLowerCase()] = it.iconUrl;
+                }
               }
             });
           }
@@ -4581,6 +5139,7 @@
           setConnUI('live', 'LIVE \u00b7 :' + h.json.port);
           if (state.autoClip) setAutoClip(true);
           await fetchLiveLeagues();
+          ensurePricerItemCatalog();
           refreshLiveRates(false);
         } else {
           setConnUI('demo', 'DEMO / OFFLINE');
@@ -4626,13 +5185,73 @@
       if (btnMB) btnMB.addEventListener('click', startManualBlankSearch);
 
       var mBaseIn = document.getElementById('manualBaseIn');
+      var prBaseDrop = document.getElementById('pr_baseDrop');
       if (mBaseIn) {
+        mBaseIn.addEventListener('focus', function () {
+          ensurePricerItemCatalog();
+          if (mBaseIn.value.trim()) renderPricerBaseDrop(mBaseIn.value);
+        });
         mBaseIn.addEventListener('input', function () {
           var it = state.pricer.parsed; if (!it) return;
           it.baseType = mBaseIn.value.trim();
           if (it.baseType && !it.baseChecked) { it.baseChecked = true; syncManualBarInputs(); }
           if (!it.baseType) { it.baseChecked = false; syncManualBarInputs(); }
           renderParsedCard(); renderTradeJson();
+          renderPricerBaseDrop(mBaseIn.value);
+        });
+        mBaseIn.addEventListener('keydown', function (e) {
+          if (!prBaseDrop || prBaseDrop.classList.contains('hidden')) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (prBaseDropItems.length) {
+              prBaseDropIdx = (prBaseDropIdx + 1) % prBaseDropItems.length;
+              prBaseDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === prBaseDropIdx); });
+              var a1 = prBaseDrop.querySelector('.pr-ms-opt.active'); if (a1) a1.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (prBaseDropItems.length) {
+              prBaseDropIdx = (prBaseDropIdx - 1 + prBaseDropItems.length) % prBaseDropItems.length;
+              prBaseDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === prBaseDropIdx); });
+              var a2 = prBaseDrop.querySelector('.pr-ms-opt.active'); if (a2) a2.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (prBaseDropIdx >= 0 && prBaseDropItems[prBaseDropIdx]) applyPickedPricerBase(prBaseDropItems[prBaseDropIdx]);
+          } else if (e.key === 'Escape') {
+            prBaseDrop.classList.add('hidden');
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (prBaseDrop && !mBaseIn.contains(e.target) && !prBaseDrop.contains(e.target)) prBaseDrop.classList.add('hidden');
+        });
+      }
+      document.querySelectorAll('.pr-mt-pill').forEach(function (b) {
+        b.addEventListener('click', function () {
+          prModTypeFilter = b.dataset.mt || 'all';
+          document.querySelectorAll('.pr-mt-pill').forEach(function (x) { x.classList.toggle('active', x.dataset.mt === prModTypeFilter); });
+          var pm = document.getElementById('pr_modSearchIn');
+          if (pm) renderPricerModSearchDrop(pm.value);
+        });
+      });
+      var compCurSelEl = document.getElementById('compCurSel');
+      if (compCurSelEl) {
+        compCurSelEl.addEventListener('change', function () {
+          var cci = document.getElementById('compCurIcon');
+          if (cci) cci.innerHTML = renderIconHtml('', compCurSelEl.value, '');
+        });
+      }
+      var syncAllBtnEl = document.getElementById('btnSyncAllDrift');
+      if (syncAllBtnEl) {
+        syncAllBtnEl.addEventListener('click', function () {
+          var fx = getFx(), cnt = 0;
+          state.storeQueue.forEach(function (it) {
+            var dr = calcQueueFxDrift(it, fx);
+            if (dr.drifted) {
+              it.price = dr.suggestedPrice; it.listedDivInEx = fx.divInEx; it.listedCInEx = fx.cInEx; cnt++;
+            }
+          });
+          if (cnt) { saveState(); renderQueue(); toast('Synced ' + cnt + ' drifted listing(s) to live FX'); }
         });
       }
       var mBaseChk = document.getElementById('manualBaseChk');
@@ -5962,6 +6581,7 @@
       pathSort: 'cost',      // 'cost' | 'odds'
       pathGoals: [],         // [{ group, minVal, source }]
       poolSourceLabel: 'Built-in',
+      activePath: null, // { title, steps: [{ lbl, cls, toolTab, toolId, omens }], idx: 0 }
       activeOmens: new Set(['omen_dex_nec', 'omen_echoes']),
       targetGroups: new Set(['cast_speed', 'ab_ulaman_crit_spd']),
       probFilter: '',
@@ -7622,8 +8242,9 @@
             + (t.kind === 'decraft' ? ' decraft' : (t.kind === 'abyss' ? ' abyss' : (t.kind === 'forge' ? ' forge' : '')))
             + (sel ? ' selected' : '')
             + (!chk.ok ? ' is-inelig' : '');
+          var icoHtml = window.WraeclastIcons ? window.WraeclastIcons.renderIcon(dispName, t.id, '', 'cr-tool-ico') : '';
           return '<button type="button" class="' + cls + '" data-tid="' + t.id + '">' +
-            '<div class="cr-tb-top"><span class="cr-tb-name">' + esc(dispName) + '</span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div>' +
+            '<div class="cr-tb-top"><span class="cr-tb-head-l">' + icoHtml + '<span class="cr-tb-name">' + esc(dispName) + '</span></span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div>' +
             '<div class="cr-tb-sub">' + esc(chk.ok ? t.sub : '⚠ ' + chk.reason) + '</div></button>';
         }).join('');
         grid.querySelectorAll('.cr-tool-btn').forEach(function (b) {
@@ -7657,8 +8278,9 @@
         og.innerHTML = visibleOmens.map(function (e) {
           var om = e.om, ok = e.chk.ok;
           var on = state.activeOmens.has(om.id);
+          var omIco = window.WraeclastIcons ? window.WraeclastIcons.renderIcon(om.name, om.id, 'sm', 'cr-omen-ico') : '';
           return '<button type="button" class="cr-omen-chip' + (om.isAbyss ? ' abyss-omen' : '') + (on ? ' active' : '') + (!ok && !on ? ' is-inelig' : '') + '" data-oid="' + om.id + '">' +
-            '<span class="cr-omen-dot"></span><span>' + esc(om.name) + '</span></button>';
+            '<span class="cr-omen-dot"></span>' + omIco + '<span>' + esc(om.name) + '</span></button>';
         }).join('');
         og.querySelectorAll('.cr-omen-chip').forEach(function (b) {
           var omObj = OMENS.find(function (x) { return x.id === b.dataset.oid; });
@@ -8241,8 +8863,8 @@
 
             var exOmen = gB.fam.slot === 'Prefix' ? 'omen_sin_ex' : 'omen_dex_ex';
             var stage2Cost = CURRENCY_COST_EX[cfg.regId] + CURRENCY_COST_EX[corOmen] + (1 - pRegal) * (CURRENCY_COST_EX[cfg.exId] + CURRENCY_COST_EX[exOmen]);
-            steps.push({ lbl: '2. ' + getTool(cfg.regId).name + ' + ' + (gB.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Cor.', cls: '' });
-            steps.push({ lbl: '3. ' + getTool(cfg.exId).name + ' (' + fmtPct(pHitB * 100) + ')', cls: '' });
+            steps.push({ lbl: '2. ' + getTool(cfg.regId).name + ' + ' + (gB.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Cor.', cls: '', toolTab: 'orbs', toolId: cfg.regId, omens: [corOmen] });
+            steps.push({ lbl: '3. ' + getTool(cfg.exId).name + ' (' + fmtPct(pHitB * 100) + ')', cls: '', toolTab: 'orbs', toolId: cfg.exId, omens: [exOmen] });
 
             var pFinal = pStage1 * pHitB;
             var totalExpected = (stage1Cost + stage2Cost) / Math.max(1e-6, pHitB);
@@ -8321,15 +8943,15 @@
                 title: 'Tag-Matched Homogenising Coronation (' + sharedTags[0] + ')',
                 badges: [{ t: 'TAG BOOST', c: 'b-green' }],
                 steps: [
-                  { lbl: '1. Transmute → hit ' + missing[0].fam.slot, cls: '' },
-                  { lbl: '2. Perfect Regal + Homogenising + Slot Omen (' + fmtPct(pHomCor * 100) + ')', cls: '' }
+                  { lbl: '1. Transmute → hit ' + missing[0].fam.slot, cls: '', toolTab: 'orbs', toolId: 'transmute', omens: [] },
+                  { lbl: '2. Perfect Regal + Homogenising + Slot Omen (' + fmtPct(pHomCor * 100) + ')', cls: '', toolTab: 'orbs', toolId: 'regal_p', omens: ['omen_hom_cor', missing[1].fam.slot === 'Prefix' ? 'omen_sin_cor' : 'omen_dex_cor'] }
                 ],
                 prob: pBase1 * pHomCor,
                 estCostEx: (s1c + s2c) / pHomCor,
                 note: 'Both targets share the [' + sharedTags.join(', ') + '] tag, cutting out non-matching mods on Regal.',
                 loadToolTab: 'orbs',
-                loadToolId: 'regal_p',
-                loadOmens: ['omen_hom_cor', missing[1].fam.slot === 'Prefix' ? 'omen_sin_cor' : 'omen_dex_cor']
+                loadToolId: 'transmute',
+                loadOmens: []
               });
             }
           }
@@ -8377,14 +8999,14 @@
                 title: ess.greater.name + ' (100% Deterministic)',
                 badges: [{ t: 'ESSENCE 100%', c: 'b-amber' }],
                 steps: [
-                  { lbl: '1. Transmute Magic base', cls: '' },
-                  { lbl: '2. ' + ess.greater.name + ' (100% hit)', cls: 'sp-ess' }
+                  { lbl: '1. Transmute Magic base', cls: '', toolTab: 'orbs', toolId: 'transmute', omens: [] },
+                  { lbl: '2. ' + ess.greater.name + ' (100% hit)', cls: 'sp-ess', toolTab: 'essences', toolId: ess.greater.id, omens: [] }
                 ],
                 prob: pEssRoll,
                 estCostEx: (CURRENCY_COST_EX.transmute + CURRENCY_COST_EX.ess_greater) / Math.max(1e-6, pEssRoll),
                 note: 'Guarantees ' + ess.greater.label.replace('#', ess.greater.min + '–' + ess.greater.max) + ' on upgrade to Rare.',
-                loadToolTab: 'essences',
-                loadToolId: ess.greater.id,
+                loadToolTab: baseItem.rarity === 'Magic' ? 'essences' : 'orbs',
+                loadToolId: baseItem.rarity === 'Magic' ? ess.greater.id : 'transmute',
                 loadOmens: []
               });
             } else if (others.length === 1 && others[0].source === 'standard') {
@@ -8398,8 +9020,8 @@
                   title: 'Magic Roll + ' + ess.greater.name + ' Anchor',
                   badges: [{ t: 'ESSENCE ANCHOR', c: 'b-amber' }],
                   steps: [
-                    { lbl: '1. Transmute → hit ' + gOther.fam.slot + ' (' + fmtPct(pOther * 100) + ')', cls: '' },
-                    { lbl: '2. ' + ess.greater.name + ' (100% ' + gEss.fam.slot + ')', cls: 'sp-ess' }
+                    { lbl: '1. Transmute → hit ' + gOther.fam.slot + ' (' + fmtPct(pOther * 100) + ')', cls: '', toolTab: 'orbs', toolId: 'transmute', omens: [] },
+                    { lbl: '2. ' + ess.greater.name + ' (100% ' + gEss.fam.slot + ')', cls: 'sp-ess', toolTab: 'essences', toolId: ess.greater.id, omens: [] }
                   ],
                   prob: pOther * pEssRoll,
                   estCostEx: cOther / Math.max(1e-6, pEssRoll),
@@ -8500,9 +9122,9 @@
                   title: 'Magic Roll → Regal → ' + bTool.name + ' (2×3 Well)',
                   badges: [{ t: 'ABYSS FINISH', c: 'b-abyss' }],
                   steps: [
-                    { lbl: '1. Transmute → ' + gFirst.fam.slot + ' (' + fmtPct(pFirst * 100) + ')', cls: '' },
-                    { lbl: '2. Regal to Rare', cls: '' },
-                    { lbl: '3. ' + bTool.name + ' + Echoes (' + fmtPct(pEcho * 100) + ')', cls: 'sp-abyss' }
+                    { lbl: '1. Transmute → ' + gFirst.fam.slot + ' (' + fmtPct(pFirst * 100) + ')', cls: '', toolTab: 'orbs', toolId: 'transmute', omens: [] },
+                    { lbl: '2. Regal to Rare', cls: '', toolTab: 'orbs', toolId: 'regal', omens: [] },
+                    { lbl: '3. ' + bTool.name + ' + Echoes (' + fmtPct(pEcho * 100) + ')', cls: 'sp-abyss', toolTab: 'abyss', toolId: bId, omens: omList }
                   ],
                   prob: pEcho,
                   estCostEx: totalAb2,
@@ -8648,15 +9270,63 @@
       renderPathsPane();
     }
 
+    function armActivePathStep(stepIdx) {
+      var ap = state.activePath;
+      if (!ap || !ap.steps || !ap.steps.length) return;
+      var idx = Math.max(0, Math.min(ap.steps.length - 1, stepIdx));
+      ap.idx = idx;
+      var st = ap.steps[idx];
+      if (st && st.toolId) {
+        state.toolTab = st.toolTab || 'orbs';
+        state.selectedToolId = st.toolId;
+        state.activeOmens = new Set(st.omens || []);
+      }
+      renderAll(true);
+    }
+
+    function renderActivePathTracker() {
+      var bar = document.getElementById('cr_pathBar');
+      if (!bar) return;
+      var ap = state.activePath;
+      if (!ap || !ap.steps || !ap.steps.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      document.getElementById('cr_ptTitle').textContent = 'Guided Path: ' + ap.title + ' (Step ' + (ap.idx + 1) + '/' + ap.steps.length + ')';
+      var nextBtn = document.getElementById('cr_ptNextBtn');
+      if (nextBtn) nextBtn.classList.toggle('hidden', ap.idx >= ap.steps.length - 1);
+      var stepsEl = document.getElementById('cr_ptSteps');
+      stepsEl.innerHTML = ap.steps.map(function (st, i) {
+        var cls = 'cr-pt-step' + (i === ap.idx ? ' active' : (i < ap.idx ? ' done' : ''));
+        return (i > 0 ? '<span class="cr-step-arrow">&rarr;</span>' : '') +
+          '<button type="button" class="' + cls + '" data-sidx="' + i + '">' + esc(st.lbl) + '</button>';
+      }).join('');
+      stepsEl.querySelectorAll('.cr-pt-step').forEach(function (b) {
+        b.addEventListener('click', function () { armActivePathStep(Number(b.dataset.sidx)); });
+      });
+    }
+
     function renderPathsPane() {
       var oddsPane = document.getElementById('cr_oddsPane');
       var pathsPane = document.getElementById('cr_pathsPane');
+      var leftSandbox = document.getElementById('cr_leftSandbox');
+      var leftPlanner = document.getElementById('cr_leftPlanner');
+      var modeHint = document.getElementById('cr_modeHint');
       var isPaths = state.rightMode === 'paths';
       if (oddsPane) oddsPane.classList.toggle('hidden', isPaths);
       if (pathsPane) pathsPane.classList.toggle('hidden', !isPaths);
+      if (leftSandbox) leftSandbox.classList.toggle('hidden', isPaths);
+      if (leftPlanner) leftPlanner.classList.toggle('hidden', !isPaths);
+      if (modeHint) {
+        modeHint.textContent = isPaths
+          ? 'Pick 1–3 desired modifiers on the left to compare crafting routes, hit odds & live cost.'
+          : 'Pick currencies & omens to simulate crafts with exact live odds.';
+      }
       document.querySelectorAll('.cr-rmode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.rm === state.rightMode); });
       document.querySelectorAll('.cr-pstart-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.ps === state.pathStart); });
       document.querySelectorAll('.cr-psort-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.pso === state.pathSort); });
+      renderActivePathTracker();
       if (!isPaths || !state.item) return;
 
       // Filter out any goals that don't exist on the newly selected item class
@@ -8738,7 +9408,7 @@
           '<div class="cr-path-note">' + esc(p.note) + '</div>' +
           '<div class="cr-path-foot">' +
             '<span class="mono" style="font-size:9.5px;color:var(--dim);">Live FX synced</span>' +
-            '<button type="button" class="btn btn-xs btn-cyan cr-load-path" data-pidx="' + i + '">Load Step 1 &rarr;</button>' +
+            '<button type="button" class="btn btn-xs btn-cyan cr-load-path" data-pidx="' + i + '">Follow Path &rarr;</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -8751,14 +9421,27 @@
             state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
             state.item = makeBlankItem(state.item.baseId, state.item.ilvl);
           }
-          state.toolTab = p.loadToolTab || 'orbs';
-          state.selectedToolId = p.loadToolId || 'transmute';
-          state.activeOmens = new Set(p.loadOmens || []);
-          // Also star the goal groups in Live Odds
+          // Normalize step metadata so every step in the tracker is clickable
+          var normSteps = (p.steps || []).map(function (st, si) {
+            return {
+              lbl: st.lbl,
+              cls: st.cls || '',
+              toolTab: st.toolTab || (si === 0 ? (p.loadToolTab || 'orbs') : 'orbs'),
+              toolId: st.toolId || (si === 0 ? (p.loadToolId || 'transmute') : ''),
+              omens: st.omens || (si === 0 ? (p.loadOmens || []) : [])
+            };
+          });
+          state.activePath = { title: p.title, steps: normSteps, idx: 0 };
+          var s0 = normSteps[0];
+          state.toolTab = (s0 && s0.toolTab) || p.loadToolTab || 'orbs';
+          state.selectedToolId = (s0 && s0.toolId) || p.loadToolId || 'transmute';
+          state.activeOmens = new Set((s0 && s0.omens) || p.loadOmens || []);
+          // Star the goal groups in Live Odds
           state.targetGroups = new Set(state.pathGoals.map(function (g) { return g.group; }));
           state.rightMode = 'odds';
+          pushLog('Started Guided Path: ' + p.title, 'good');
           renderAll(true);
-          toast('Armed Step 1: ' + p.title);
+          toast('Following Path: ' + p.title + ' (Step 1 armed — use Next Step →)');
         });
       });
     }
@@ -9115,6 +9798,44 @@
       var btnClrG = document.getElementById('cr_btnClearGoals');
       if (btnClrG) btnClrG.addEventListener('click', function () { state.pathGoals = []; renderPathsPane(); });
 
+      var btnResetItem = document.getElementById('cr_btnResetItem');
+      if (btnResetItem) {
+        btnResetItem.addEventListener('click', function () {
+          if (!state.item) return;
+          state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
+          state.item = makeBlankItem(state.item.baseId, state.item.ilvl);
+          state.selectedModId = null;
+          state.wellState = null;
+          pushLog('Reset ' + state.item.baseName + ' to clean Normal base (Undoable)', '');
+          renderAll();
+          toast('Reset ' + state.item.baseName + ' to clean Normal base');
+        });
+      }
+      var btnListQ = document.getElementById('cr_btnListQueue');
+      if (btnListQ) {
+        btnListQ.addEventListener('click', function () {
+          if (!state.item || !window._wtAddCraftToQueue) return;
+          window._wtAddCraftToQueue({
+            name: state.item.rarity === 'Normal' ? state.item.baseName : state.item.name,
+            base: state.item.baseName,
+            spentEx: state.spentEx
+          });
+        });
+      }
+      var ptNext = document.getElementById('cr_ptNextBtn');
+      if (ptNext) {
+        ptNext.addEventListener('click', function () {
+          if (state.activePath) armActivePathStep(state.activePath.idx + 1);
+        });
+      }
+      var ptClose = document.getElementById('cr_ptCloseBtn');
+      if (ptClose) {
+        ptClose.addEventListener('click', function () {
+          state.activePath = null;
+          renderActivePathTracker();
+        });
+      }
+
       var btnReloadPools = document.getElementById('cr_reloadOnlinePoolsBtn');
       if (btnReloadPools) {
         btnReloadPools.addEventListener('click', async function () {
@@ -9151,6 +9872,10 @@
       if (extraCraft) {
         if (extraCraft.bySlug) Object.keys(extraCraft.bySlug).forEach(function (k) { bySlug[k] = extraCraft.bySlug[k]; });
         if (extraCraft.byName) Object.keys(extraCraft.byName).forEach(function (k) { byName[k] = extraCraft.byName[k]; });
+        if (window.WraeclastIcons) {
+          if (extraCraft.iconsBySlug) Object.keys(extraCraft.iconsBySlug).forEach(function (k) { window.WraeclastIcons.register(k, extraCraft.iconsBySlug[k]); });
+          if (extraCraft.iconsByName) Object.keys(extraCraft.iconsByName).forEach(function (k) { window.WraeclastIcons.register(k, extraCraft.iconsByName[k]); });
+        }
       }
       function lookup() {
         for (var i = 0; i < arguments.length; i++) {

@@ -1,7 +1,7 @@
 {
-  "version": "7.7.0",
-  "displayVersion": "WCTa1.0.3",
+  "version": "7.8.0",
+  "displayVersion": "WCTa1.0.4",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "89c5abb5a0971e5d52462f02c232c7606afdf2434b66be468fa44fa6a5b70114",
-  "notes": "WCTa1.0.3 \u2014 Crafter Goal Path Planner, macOS \u2318 shortcuts, 60k% Chaos/Exalt spread fix, Presets toggle, Manual Pricer Modifier search, auto-fetched leagues, full poe.ninja crafting prices, and online mod-pools.json sync."
+  "sha256": "5fe4d6349d2963e69a3c7b8fd228894bdcf3d3c53dc0af565b85e960ee8adf4a",
+  "notes": "WCTa1.0.4 \u2014 Animated rarity borders, currency & crafting icons (keeping short tickers), top-level Live Sandbox | Goal Path Planner + Guided Step Tracker, Reset Base button, Pricer base autocomplete & Explicit-first color-coded modifiers, and Store Queue Profit/ROI + Live FX Drift warnings."
 }
