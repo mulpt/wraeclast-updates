@@ -1,7 +1,7 @@
 {
-  "version": "7.6.0",
-  "displayVersion": "WCTa1.0.1",
+  "version": "7.6.1",
+  "displayVersion": "WCTa1.0.2",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "0b11041c05f2e1bcbfab066bad55d071c5cf156f1913fa8142d8e2bcadcdaab5",
-  "notes": "WCTa1.0.1 \u2014 Instant Crafter base search, eligible-only tools & omens (+ Show all toggle), and full PoE 2 categories (Sceptres, Maces, Spears, Jewels, Flasks, Charms, Waystones)."
+  "sha256": "f8c914694a34f11dff5f8af1ba0db3c85f811d0521a692760c1ed04f37cb52da",
+  "notes": "WCTa1.0.2 \u2014 Fixed clipped Runes tab in the Crafter toolbox with responsive flex-wrap and compact count pills."
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wraeclast Terminal WCTa1.0.1 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+  <title>Wraeclast Terminal WCTa1.0.2 — PoE 2 Market, Item Pricer &amp; Crafter</title>
   <style>
     :root {
       --bg: #070b14;
@@ -836,9 +836,26 @@
     .cr-bs-meta { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .cr-bs-empty { padding: 10px 8px; font-size: 11px; color: var(--muted); text-align: center; }
 
+    .cr-tool-tabs {
+      display: flex; flex-wrap: wrap; width: 100%; gap: 3px; padding: 3px;
+      margin-bottom: 8px; overflow: hidden;
+    }
+    .cr-tab-tool {
+      flex: 1 1 auto; min-width: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 4px 6px; font-size: 10.5px; line-height: 1.25;
+    }
     .cr-tab-tool.is-empty { opacity: 0.4; }
     .cr-tab-tool.is-empty:hover { opacity: 0.72; }
-    .cr-tab-cnt { font-family: var(--mono); font-size: 9.5px; opacity: 0.82; margin-left: 2px; }
+    .cr-tab-cnt {
+      font-family: var(--mono); font-size: 9px; font-weight: 800; line-height: 1.35;
+      padding: 0 4px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+    }
+    .cr-tab-tool.active .cr-tab-cnt {
+      background: rgba(2, 6, 23, 0.55); border-color: rgba(255, 255, 255, 0.25); color: #fff;
+    }
     .cr-tool-btn.is-inelig { opacity: 0.44; border-style: dashed; }
     .cr-tool-btn.is-inelig:hover { opacity: 0.72; }
     .cr-omen-chip.is-inelig { opacity: 0.36; border-style: dashed; }
@@ -882,7 +899,7 @@
         </div>
         <div>
           <h1 class="brand-title">Wraeclast Terminal</h1>
-          <div class="brand-sub"><span class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.1 &middot; Desktop</span></div>
+          <div class="brand-sub"><span class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.2 &middot; Desktop</span></div>
         </div>
       </div>
 
@@ -1275,12 +1292,12 @@
                 <span>Show all</span>
               </label>
             </div>
-            <div class="seg" role="tablist" style="width:100%;margin-bottom:8px;">
-              <button type="button" class="seg-btn cr-tab-tool active" data-tt="orbs" style="flex:1;">Orbs</button>
-              <button type="button" class="seg-btn cr-tab-tool" data-tt="essences" style="flex:1;">Essences</button>
-              <button type="button" class="seg-btn cr-tab-tool t-abyss" data-tt="abyss" style="flex:1;">Abyss</button>
-              <button type="button" class="seg-btn cr-tab-tool t-forge" data-tt="forgemarks" style="flex:1;">Forgemarks</button>
-              <button type="button" class="seg-btn cr-tab-tool" data-tt="runes" style="flex:1;">Runes</button>
+            <div class="seg cr-tool-tabs" role="tablist">
+              <button type="button" class="seg-btn cr-tab-tool active" data-tt="orbs">Orbs</button>
+              <button type="button" class="seg-btn cr-tab-tool" data-tt="essences">Essences</button>
+              <button type="button" class="seg-btn cr-tab-tool t-abyss" data-tt="abyss">Abyss</button>
+              <button type="button" class="seg-btn cr-tab-tool t-forge" data-tt="forgemarks">Forgemarks</button>
+              <button type="button" class="seg-btn cr-tab-tool" data-tt="runes">Runes</button>
             </div>
             <div id="cr_toolGrid" class="cr-tool-grid"></div>
           </div>
@@ -6916,7 +6933,7 @@
         var eligCnt = getEligibleToolsForTab(tk).length;
         b.classList.toggle('active', tk === state.toolTab);
         b.classList.toggle('is-empty', eligCnt === 0 && !state.showAllTools);
-        b.innerHTML = esc(TAB_LABELS[tk] || tk) + ' <span class="cr-tab-cnt">(' + eligCnt + ')</span>';
+        b.innerHTML = '<span>' + esc(TAB_LABELS[tk] || tk) + '</span><span class="cr-tab-cnt">' + eligCnt + '</span>';
       });
 
       var list = TOOLS[state.toolTab] || TOOLS.orbs;
