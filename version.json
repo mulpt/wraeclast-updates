@@ -1,7 +1,7 @@
 {
-  "version": "7.8.0",
-  "displayVersion": "WCTa1.0.4",
+  "version": "7.8.1",
+  "displayVersion": "WCTa1.0.4b",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "5fe4d6349d2963e69a3c7b8fd228894bdcf3d3c53dc0af565b85e960ee8adf4a",
-  "notes": "WCTa1.0.4 \u2014 Animated rarity borders, currency & crafting icons (keeping short tickers), top-level Live Sandbox | Goal Path Planner + Guided Step Tracker, Reset Base button, Pricer base autocomplete & Explicit-first color-coded modifiers, and Store Queue Profit/ROI + Live FX Drift warnings."
+  "sha256": "bc8c9d690f7f246323fdbb075627d5444355a69c99ce2ed4f62c290e54aa866e",
+  "notes": "WCTa1.0.4b hotfix \u2014 Fixed unescaped quote syntax error in renderIconHtml that prevented the main app script from initializing in WCTa1.0.4."
 }
