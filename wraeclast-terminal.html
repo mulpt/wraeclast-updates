@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.0.4b — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.0.5 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -990,31 +990,66 @@
  .cr-path-note { font-size: 10.2px; color: var(--muted); line-height: 1.35; }
  .cr-path-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
- /* ==================== WCTa1.0.4: CURRENCY ICONS, MOD TYPE COLORS, TOP MODE BAR & PATH TRACKER ==================== */
- .cur-tok { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+ /* ==================== WCTa1.0.5: CENTERED CURRENCY ICONS, ROMAN GRADES (I/II/III), MULTI-TRY BAR ==================== */
+ .cur-tok {
+ display: inline-flex; align-items: center; justify-content: center;
+ gap: 4px; line-height: 1; vertical-align: middle;
+ }
+ .cur-tok > span { line-height: 1; display: inline-flex; align-items: center; }
+ .cur-ico-wrap {
+ display: inline-flex; align-items: center; justify-content: center;
+ gap: 2px; line-height: 1; vertical-align: middle; flex-shrink: 0;
+ }
  .cur-ico {
- width: 15px; height: 15px; object-fit: contain; display: inline-block; flex-shrink: 0;
- vertical-align: -2.5px; border-radius: 3px;
+ width: 15px; height: 15px; object-fit: contain; display: block; flex-shrink: 0;
+ vertical-align: middle; border-radius: 3px;
  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
  }
- .cur-ico.sm { width: 13px; height: 13px; vertical-align: -2px; }
- .cur-ico.lg { width: 17px; height: 17px; vertical-align: -3px; }
+ .cur-ico.sm { width: 14px; height: 14px; }
+ .cur-ico.lg { width: 18px; height: 18px; }
  .cur-ico-fb {
  display: inline-grid; place-items: center; width: 15px; height: 15px; flex-shrink: 0;
  border-radius: 50%; font-family: var(--mono); font-size: 7.5px; font-weight: 900; line-height: 1;
  border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; text-transform: uppercase;
  }
- .cur-ico-fb.sm { width: 13px; height: 13px; font-size: 6.5px; }
- .cur-ico-fb.lg { width: 17px; height: 17px; font-size: 8px; }
+ .cur-ico-fb.sm { width: 14px; height: 14px; font-size: 6.5px; }
+ .cur-ico-fb.lg { width: 18px; height: 18px; font-size: 8px; }
+ .cur-grade {
+ display: inline-flex; align-items: center; justify-content: center;
+ font-family: var(--mono); font-size: 8.5px; font-weight: 900; line-height: 1;
+ padding: 1px 3.5px; border-radius: 3px; letter-spacing: 0.02em;
+ border: 1px solid rgba(148, 163, 184, 0.45);
+ background: rgba(15, 23, 42, 0.9); color: #cbd5e1;
+ }
+ .cur-grade.g-1 { border-color: rgba(148, 163, 184, 0.5); color: #e2e8f0; background: rgba(51, 65, 85, 0.65); }
+ .cur-grade.g-2 { border-color: rgba(34, 211, 238, 0.6); color: #67e8f9; background: rgba(8, 51, 68, 0.85); }
+ .cur-grade.g-3 { border-color: rgba(250, 204, 21, 0.72); color: #fde047; background: rgba(69, 26, 3, 0.85); }
 
+ .mc-pair { display: inline-flex; align-items: center; gap: 4px; line-height: 1.2; }
+ .mc-unit { display: inline-flex; align-items: center; gap: 4px; line-height: 1.2; }
+ .tier-val { display: flex; align-items: center; gap: 4px; line-height: 1.2; }
+ .tier-alt { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; line-height: 1.2; }
+ .kpi-val { display: flex; align-items: center; gap: 5px; line-height: 1.2; }
+ .mc-foot > span { display: inline-flex; align-items: center; gap: 3px; }
  .cr-tb-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
  .cr-tool-ico {
- width: 19px; height: 19px; object-fit: contain; flex-shrink: 0; border-radius: 4px;
+ width: 19px; height: 19px; object-fit: contain; flex-shrink: 0; border-radius: 4px; display: block;
  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
  }
  .cr-omen-ico {
- width: 14px; height: 14px; object-fit: contain; flex-shrink: 0; border-radius: 3px;
+ width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; border-radius: 3px; display: block;
  }
+ .cr-omen-chip { display: inline-flex; align-items: center; gap: 5px; line-height: 1.2; }
+ .cr-try-bar {
+ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+ gap: 6px; padding: 7px 9px; margin-bottom: 8px; border-radius: 7px;
+ background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(34, 211, 238, 0.3);
+ font-family: var(--mono); font-size: 10px;
+ }
+ .cr-try-controls { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+ .cr-try-in { width: 52px; padding: 2px 5px; font-family: var(--mono); font-size: 10.5px; text-align: center; }
+ .cr-try-stat { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+ .cr-path-card.is-following { border-color: rgba(34, 211, 238, 0.75); background: rgba(34, 211, 238, 0.08); }
 
  /* Pricer Manual Base Autocomplete + Mod Type Filter & Colors */
  .pr-base-wrap { position: relative; flex: 1; min-width: 165px; }
@@ -1094,13 +1129,13 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.4b &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.5 &middot; Desktop</span></div>
  </div>
  </div>
 
  <nav class="nav-tabs" aria-label="Primary Tabs">
- <button type="button" class="nav-tab active" data-view="pricer">Item Search &amp; Pricer</button>
- <button type="button" class="nav-tab" data-view="market">Market Terminal</button>
+ <button type="button" class="nav-tab active" data-view="market">Market Terminal</button>
+ <button type="button" class="nav-tab" data-view="pricer">Item Search &amp; Pricer</button>
  <button type="button" class="nav-tab" data-view="queue">Store Queue <span id="queueCountBadge" class="tab-badge">1</span></button>
  <button type="button" class="nav-tab" data-view="crafter">Crafter &amp; Decrafter</button>
  </nav>
@@ -1179,7 +1214,7 @@
 
  <main class="app-main">
  <!-- ==================== TAB 1: ITEM SEARCH & PRICER ==================== -->
- <section id="view-pricer">
+ <section id="view-pricer" class="hidden">
  <div class="panel subbar">
  <div id="presetsWrap" class="col-stack" style="gap:6px;flex:1;min-width:260px;">
  <div class="preset-row" id="presetBatchNew"></div>
@@ -1387,7 +1422,7 @@
  </section>
 
  <!-- ==================== TAB 2: MARKET TERMINAL ==================== -->
- <section id="view-market" class="hidden">
+ <section id="view-market">
  <div class="panel subbar">
  <div class="grp">
  <div class="seg" role="group" aria-label="Watchlists">
@@ -1528,6 +1563,7 @@
  <span id="cr_modeHint" class="mono" style="font-size:10.5px;color:var(--muted);">Pick currencies &amp; omens to simulate crafts with exact live odds.</span>
  </div>
  <div class="grp">
+ <button type="button" id="cr_btnClearPathTop" class="btn btn-xs btn-rose hidden" title="Clear the currently followed crafting path">Clear Follow Path &times;</button>
  <button type="button" id="cr_btnListQueue" class="btn btn-xs btn-emerald" title="Send this crafted item &amp; total Spent cost to Store Queue for Profit &amp; ROI tracking">List in Store Queue &rarr;</button>
  </div>
  </div>
@@ -1640,7 +1676,7 @@
  <span id="cr_ptTitle" class="mono" style="font-size:10.5px;font-weight:800;color:#a5f3fc;">Active Path</span>
  <div class="grp" style="gap:4px;">
  <button type="button" id="cr_ptNextBtn" class="btn btn-xs btn-cyan">Next Step &rarr;</button>
- <button type="button" id="cr_ptCloseBtn" class="btn btn-xs" title="Dismiss active path guide">&times;</button>
+ <button type="button" id="cr_ptCloseBtn" class="btn btn-xs btn-rose" title="Clear active crafting path">Clear Path &times;</button>
  </div>
  </div>
  <div id="cr_ptSteps" class="cr-pt-steps"></div>
@@ -1668,7 +1704,8 @@
  </div>
  <div class="grp">
  <button type="button" id="cr_btnApplyAction" class="btn btn-primary">Apply Craft</button>
- <button type="button" id="cr_btnApply50" class="btn btn-sm btn-emerald" title="Roll up to 50 times until a starred Target Mod hits">Roll until Target (&le;50)</button>
+ <button type="button" id="cr_btnReroll" class="btn btn-sm btn-amber" title="Revert last roll &amp; try the same orb again (keeps tallying orb tries &amp; cost)">&#8635; Reroll (1&times;)</button>
+ <button type="button" id="cr_btnApply50" class="btn btn-sm btn-emerald" title="Roll up to 50 times (resetting to pre-roll state on miss for single-step crafts) until a starred Target Mod hits">Roll until Target (&le;50)</button>
  </div>
  </div>
  </div>
@@ -1702,6 +1739,25 @@
  <div class="cr-kpi-tile">
  <div class="lbl">Est. Avg Cost</div>
  <div id="cr_kpiCost" class="val" style="color:var(--amber);">&mdash;</div>
+ </div>
+ </div>
+
+ <div id="cr_trySimBar" class="cr-try-bar">
+ <div class="cr-try-controls">
+ <span style="color:var(--muted);font-weight:700;">Tries:</span>
+ <button type="button" class="btn btn-xs cr-try-q" data-n="1">1&times;</button>
+ <button type="button" class="btn btn-xs cr-try-q" data-n="5">5&times;</button>
+ <button type="button" class="btn btn-xs cr-try-q" data-n="10">10&times;</button>
+ <button type="button" class="btn btn-xs cr-try-q" data-n="25">25&times;</button>
+ <button type="button" class="btn btn-xs cr-try-q" data-n="50">50&times;</button>
+ <input id="cr_tryCountIn" type="number" min="1" max="500" value="10" class="input num cr-try-in" aria-label="Number of orb tries to calculate hit chance" />
+ </div>
+ <div class="cr-try-stat">
+ <span style="color:var(--muted);">Hit in <strong id="cr_tryNLbl" style="color:#fff;">10</strong> tries:</span>
+ <strong id="cr_tryCumPct" style="color:var(--emerald);">&mdash;</strong>
+ <span style="color:var(--dim);">&middot;</span>
+ <span id="cr_tryCumCost" style="color:var(--amber);">&mdash;</span>
+ <span id="cr_orbUsedPill" class="badge b-slate" title="Actual rolls used on this orb in the current session">Used: 0&times;</span>
  </div>
  </div>
 
@@ -2018,7 +2074,7 @@
 
  var STORAGE_KEY = 'wraeclast_terminal_v7';
  var RATE_HISTORY_KEY = 'wraeclast_rate_hist_v73';
- var SCHEMA_VER = 73;
+ var SCHEMA_VER = 74;
  var PRIMARY_LEAGUE = 'Conquerors of Wraeclast';
  var REF_EX_PER_C = 13.0;
  var REF_DIV_EX = 325.0; // 1 DIV = 25 C = 325 EX
@@ -2321,7 +2377,7 @@
  function defaultState() {
  return {
  schemaVer: SCHEMA_VER,
- view: 'pricer',
+ view: 'market',
  league: PRIMARY_LEAGUE,
  autoClip: false,
  showTicker: true,
@@ -2460,6 +2516,7 @@
  if (needsMigrate) {
  state.metric = 'ninja';
  state.swapMode = 'ninja';
+ if (!p.schemaVer || Number(p.schemaVer) < 74) state.view = 'market';
  state.schemaVer = SCHEMA_VER;
  }
  if (['ninja', 'med', 'avg'].indexOf(state.metric) === -1) state.metric = 'ninja';
@@ -2507,18 +2564,34 @@
  }
  function getCurr(id) { return state.currencies.find(function (c) { return c.id === id; }) || null; }
 
- // ==================== GLOBAL CURRENCY & ITEM ICON HELPER (WCTa1.0.4) ====================
+ // ==================== GLOBAL CURRENCY & ITEM ICON HELPER (WCTa1.0.5) ====================
  var ICON_URLS = {};
  var ICON_COLOR_MAP = {
  DIV: '#eab308', C: '#a855f7', EX: '#f59e0b', MIRROR: '#38bdf8', LOCK: '#22d3ee',
- ANNUL: '#94a3b8', PEX: '#fbbf24', PCA: '#c084fc', FRACT: '#fde047', PJEW: '#34d399',
+ ANNUL: '#94a3b8', PEX: '#fbbf24', GEX: '#f59e0b', PCA: '#c084fc', GCA: '#a855f7',
+ FRACT: '#fde047', PJEW: '#34d399', GJEW: '#34d399', LJEW: '#34d399',
  VAAL: '#ef4444', YAOMAC: '#fb7185'
  };
  var SHORT_TO_ITEM_NAME = {
  DIV: 'Divine Orb', C: 'Chaos Orb', EX: 'Exalted Orb', MIRROR: 'Mirror of Kalandra',
- LOCK: "Hinekora's Lock", ANNUL: 'Orb of Annulment', PEX: 'Perfect Exalted Orb',
- PCA: 'Perfect Chaos Orb', FRACT: 'Fracturing Orb', PJEW: "Perfect Jeweller's Orb",
- VAAL: 'Vaal Orb', YAOMAC: "Yaomac's Orb of Sacrifice"
+ LOCK: "Hinekora's Lock", ANNUL: 'Orb of Annulment',
+ GEX: 'Greater Exalted Orb', PEX: 'Perfect Exalted Orb',
+ GCA: 'Greater Chaos Orb', PCA: 'Perfect Chaos Orb',
+ REGAL: 'Regal Orb', GREG: 'Greater Regal Orb', PREG: 'Perfect Regal Orb',
+ TRANS: 'Orb of Transmutation', GTRN: 'Greater Orb of Transmutation', PTRN: 'Perfect Orb of Transmutation',
+ AUG: 'Orb of Augmentation', GAUG: 'Greater Orb of Augmentation', PAUG: 'Perfect Orb of Augmentation',
+ LJEW: "Lesser Jeweller's Orb", GJEW: "Greater Jeweller's Orb", PJEW: "Perfect Jeweller's Orb",
+ FRACT: 'Fracturing Orb', VAAL: 'Vaal Orb', YAOMAC: "Yaomac's Orb of Sacrifice",
+ ALCH: 'Orb of Alchemy', ARTIF: "Artificer's Orb"
+ };
+ var TOOL_ID_TO_CANONICAL = {
+ transmute: 'Orb of Transmutation', transmute_p: 'Perfect Orb of Transmutation',
+ augment: 'Orb of Augmentation', augment_p: 'Perfect Orb of Augmentation',
+ alchemy: 'Orb of Alchemy', regal: 'Regal Orb', regal_p: 'Perfect Regal Orb',
+ exalt: 'Exalted Orb', exalt_g: 'Greater Exalted Orb', exalt_p: 'Perfect Exalted Orb',
+ chaos: 'Chaos Orb', chaos_g: 'Greater Chaos Orb', chaos_p: 'Perfect Chaos Orb',
+ annul: 'Orb of Annulment', divine: 'Divine Orb', fracture: 'Fracturing Orb',
+ artificer: "Artificer's Orb", vaal: 'Vaal Orb'
  };
 
  function resolveNinjaImageUrl(rawImg) {
@@ -2536,20 +2609,143 @@
  ICON_URLS[String(keyOrName).toLowerCase()] = url;
  }
 
- function getIconUrlForItem(itemName, slugOrTicker) {
- var nLow = String(itemName || '').trim().toLowerCase();
+ // Graded currencies share one verified base orb icon + Roman Numeral badge (Common=I, Greater=II, Perfect=III)
+ function getGradedIconMeta(itemName, slugOrTicker) {
+ var tkUp = String(slugOrTicker || '').trim().toUpperCase();
  var sLow = String(slugOrTicker || '').trim().toLowerCase();
- if (sLow && ICON_URLS[sLow]) return ICON_URLS[sLow];
- if (nLow && ICON_URLS[nLow]) return ICON_URLS[nLow];
+ var rawName = String(itemName || '').trim() || TOOL_ID_TO_CANONICAL[sLow] || SHORT_TO_ITEM_NAME[tkUp] || '';
+ var cleanName = rawName.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+ var low = cleanName.toLowerCase();
+
+ // Normalize Omen names ("Sinistral Erasure" -> "Omen of Sinistral Erasure") so poe.ninja / server lookup hits
+ if (sLow.indexOf('omen_') === 0 && low.indexOf('omen of ') !== 0) {
+ cleanName = 'Omen of ' + cleanName;
+ low = cleanName.toLowerCase();
+ }
+
+ // Tiered Orb families (share base orb icon + I / II / III)
+ var orbFamilies = [
+ { base: 'Exalted Orb', slug: 'exalted', re: /^(greater\s+|perfect\s+)?exalted\s+orb$/i, tks: { EX: 1, GEX: 2, PEX: 3 } },
+ { base: 'Chaos Orb', slug: 'chaos', re: /^(greater\s+|perfect\s+)?chaos\s+orb$/i, tks: { C: 1, GCA: 2, PCA: 3 } },
+ { base: 'Regal Orb', slug: 'regal', re: /^(greater\s+|perfect\s+)?regal\s+orb$/i, tks: { REGAL: 1, GREG: 2, PREG: 3 } },
+ { base: 'Orb of Transmutation', slug: 'transmutation', re: /^(greater\s+|perfect\s+)?(orb\s+of\s+)?transmutation$/i, tks: { TRANS: 1, GTRN: 2, PTRN: 3 } },
+ { base: 'Orb of Augmentation', slug: 'augmentation', re: /^(greater\s+|perfect\s+)?(orb\s+of\s+)?augmentation$/i, tks: { AUG: 1, GAUG: 2, PAUG: 3 } },
+ { base: "Lesser Jeweller's Orb", slug: 'lesser-jewellers-orb', altBases: ["Lesser Jeweller's Orb", "Greater Jeweller's Orb", "Perfect Jeweller's Orb"], re: /^(lesser\s+|greater\s+|perfect\s+)?jeweller'?s\s+orb$/i, tks: { LJEW: 1, GJEW: 2, PJEW: 3 } }
+ ];
+ for (var i = 0; i < orbFamilies.length; i++) {
+ var f = orbFamilies[i];
+ var m = cleanName.match(f.re);
+ var tkGrade = f.tks[tkUp] || 0;
+ if (m || tkGrade) {
+ var g = tkGrade || 1;
+ if (m && m[1]) {
+ var pref = m[1].trim().toLowerCase();
+ g = pref === 'perfect' ? 3 : (pref === 'greater' ? 2 : 1);
+ }
+ return {
+ grade: g,
+ roman: g === 3 ? 'III' : (g === 2 ? 'II' : 'I'),
+ baseName: f.base,
+ baseSlug: f.slug,
+ altBases: f.altBases || [f.base],
+ lookupName: cleanName
+ };
+ }
+ }
+
+ // Graded Essences (Lesser=I, Greater=II, Perfect=III) — Essence of the Abyss stays untiered
+ var essM = cleanName.match(/^(lesser|greater|perfect)\s+(essence\s+of\s+.+)$/i);
+ if (essM) {
+ var eg = essM[1].toLowerCase() === 'perfect' ? 3 : (essM[1].toLowerCase() === 'greater' ? 2 : 1);
+ var essCore = essM[2];
+ return {
+ grade: eg,
+ roman: eg === 3 ? 'III' : (eg === 2 ? 'II' : 'I'),
+ baseName: 'Greater ' + essCore,
+ baseSlug: ('greater-' + essCore).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+ altBases: ['Greater ' + essCore, 'Lesser ' + essCore, essCore, 'Perfect ' + essCore],
+ lookupName: cleanName
+ };
+ }
+
+ // Graded Abyssal Bones (Gnawed=I, Preserved=II, Ancient=III)
+ var boneM = cleanName.match(/^(gnawed|preserved|ancient)\s+(jawbone|rib|collarbone)$/i);
+ if (boneM) {
+ var bg = boneM[1].toLowerCase() === 'ancient' ? 3 : (boneM[1].toLowerCase() === 'preserved' ? 2 : 1);
+ var bPart = boneM[2];
+ return {
+ grade: bg,
+ roman: bg === 3 ? 'III' : (bg === 2 ? 'II' : 'I'),
+ baseName: 'Preserved ' + bPart,
+ baseSlug: ('preserved-' + bPart).toLowerCase(),
+ altBases: ['Preserved ' + bPart, 'Gnawed ' + bPart, 'Ancient ' + bPart],
+ lookupName: cleanName
+ };
+ }
+
+ // Graded Forgemarks (Base=I, Greater/Sanguine=II, Perfect=III)
+ if (sLow === 'fm_base' || sLow === 'fm_greater' || sLow === 'fm_perfect') {
+ var fg = sLow === 'fm_perfect' ? 3 : (sLow === 'fm_greater' ? 2 : 1);
+ var fmBase = cleanName.replace(/^(greater|perfect)\s+/i, '');
+ return {
+ grade: fg,
+ roman: fg === 3 ? 'III' : (fg === 2 ? 'II' : 'I'),
+ baseName: fmBase,
+ baseSlug: fmBase.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+ altBases: [fmBase, cleanName, 'Crimson Iron', 'Scarlet Hide', 'Vermilion Gold'],
+ lookupName: cleanName
+ };
+ }
+
+ return { grade: 0, roman: '', baseName: cleanName, baseSlug: sLow, altBases: [cleanName], lookupName: cleanName };
+ }
+
+ function getIconUrlForItem(itemName, slugOrTicker) {
+ var meta = getGradedIconMeta(itemName, slugOrTicker);
+ var sLow = String(slugOrTicker || '').trim().toLowerCase();
+
+ // For graded items, ALWAYS check the shared base icon first so Common (I), Greater (II), and Perfect (III) share the exact same orb icon
+ var tryKeys = [];
+ if (meta.grade > 0) {
+ if (meta.baseSlug) tryKeys.push(meta.baseSlug);
+ if (meta.baseName) tryKeys.push(meta.baseName.toLowerCase());
+ (meta.altBases || []).forEach(function (nm) {
+ var nl = String(nm || '').toLowerCase();
+ if (nl) {
+ tryKeys.push(nl);
+ tryKeys.push(nl.replace(/['"]/g, '').replace(/[^a-z0-9]+/g, '-'));
+ }
+ });
+ }
+ if (sLow) tryKeys.push(sLow);
+ if (meta.lookupName) {
+ var ml = meta.lookupName.toLowerCase();
+ tryKeys.push(ml);
+ tryKeys.push(ml.replace(/['"]/g, '').replace(/[^a-z0-9]+/g, '-'));
+ }
+
+ for (var i = 0; i < tryKeys.length; i++) {
+ var k = tryKeys[i];
+ if (k && ICON_URLS[k]) return ICON_URLS[k];
+ }
+
+ // Check loaded currency cards (prefer shared base card if graded)
+ if (meta.grade > 0 && meta.baseName) {
+ var baseCard = state.currencies.find(function (x) {
+ return x && (x.name.toLowerCase() === meta.baseName.toLowerCase() || (meta.baseSlug && String(x.ninjaSlug || '').toLowerCase() === meta.baseSlug));
+ });
+ if (baseCard && baseCard.iconUrl) return baseCard.iconUrl;
+ }
  var cObj = slugOrTicker ? (getCurr(String(slugOrTicker).toUpperCase()) || state.currencies.find(function (x) { return x.ticker === String(slugOrTicker).toUpperCase(); })) : null;
  if (cObj) {
  if (cObj.iconUrl) return cObj.iconUrl;
  if (cObj.ninjaSlug && ICON_URLS[cObj.ninjaSlug.toLowerCase()]) return ICON_URLS[cObj.ninjaSlug.toLowerCase()];
  if (cObj.name && ICON_URLS[cObj.name.toLowerCase()]) return ICON_URLS[cObj.name.toLowerCase()];
  }
- var lookupName = itemName || (cObj && cObj.name) || SHORT_TO_ITEM_NAME[String(slugOrTicker || '').toUpperCase()] || '';
- if (lookupName && location.protocol !== 'file:') {
- return '/api/item-icon?name=' + encodeURIComponent(lookupName);
+
+ var serverName = (meta.grade > 0 && meta.baseName) ? meta.baseName : (meta.lookupName || (cObj && cObj.name) || '');
+ if (serverName && location.protocol !== 'file:') {
+ return '/api/item-icon?name=' + encodeURIComponent(serverName);
  }
  return '';
  }
@@ -2573,16 +2769,18 @@
  };
 
  function renderIconHtml(itemName, slugOrTicker, sizeCls, extraCls) {
+ var meta = getGradedIconMeta(itemName, slugOrTicker);
  var url = getIconUrlForItem(itemName, slugOrTicker);
  var lbl = String(slugOrTicker || itemName || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?';
  var bg = fallbackColorFor(slugOrTicker || itemName);
  var sz = sizeCls ? (' ' + sizeCls) : '';
  var ex = extraCls ? (' ' + extraCls) : '';
+ var gradeHtml = meta.roman ? ('<span class="cur-grade g-' + meta.grade + '" title="Grade ' + meta.roman + '">' + meta.roman + '</span>') : '';
  var fbSpan = '<span class="cur-ico-fb' + sz + '" style="background:' + bg + ';display:none;">' + esc(lbl) + '</span>';
- if (!url) {
- return '<span class="cur-ico-fb' + sz + ex + '" style="background:' + bg + ';">' + esc(lbl) + '</span>';
- }
- return '<img class="cur-ico' + sz + ex + '" src="' + esc(url) + '" alt="" loading="lazy" onerror="window._wtIcoErr(this)" />' + fbSpan;
+ var imgPart = !url
+ ? '<span class="cur-ico-fb' + sz + ex + '" style="background:' + bg + ';">' + esc(lbl) + '</span>'
+ : '<img class="cur-ico' + sz + ex + '" src="' + esc(url) + '" alt="" loading="lazy" onerror="window._wtIcoErr(this)" />' + fbSpan;
+ return '<span class="cur-ico-wrap">' + imgPart + gradeHtml + '</span>';
  }
 
  // Renders SHORT NAME followed immediately by its icon (short name is NEVER removed!)
@@ -4414,9 +4612,25 @@
  var core = data.core;
  var itemsMap = {};
  if (Array.isArray(core.items)) {
- core.items.forEach(function (it) { if (it && it.id) itemsMap[it.id] = it; });
+ core.items.forEach(function (it) {
+ if (!it || !it.id) return;
+ itemsMap[it.id] = it;
+ var u = resolveNinjaImageUrl(it.image || it.icon || '');
+ if (u) {
+ registerIconUrl(String(it.id).toLowerCase(), u);
+ if (it.name) registerIconUrl(String(it.name).toLowerCase(), u);
+ }
+ });
  } else if (core.items && typeof core.items === 'object') {
- Object.keys(core.items).forEach(function (k) { itemsMap[k] = core.items[k]; });
+ Object.keys(core.items).forEach(function (k) {
+ var it = core.items[k];
+ itemsMap[k] = it;
+ var u = resolveNinjaImageUrl((it && (it.image || it.icon)) || '');
+ if (u) {
+ registerIconUrl(String(k).toLowerCase(), u);
+ if (it && it.name) registerIconUrl(String(it.name).toLowerCase(), u);
+ }
+ });
  }
  var primary = String(core.primary || '').toLowerCase();
  var exLine = data.lines.find(function (l) { return String(l.id).toLowerCase() === 'exalted'; });
@@ -4466,9 +4680,17 @@
  };
  });
  if (primary && !out[primary]) {
+ var pMeta = itemsMap[primary] || {};
+ var pImg = resolveNinjaImageUrl(pMeta.image || pMeta.icon || '');
+ var pName = pMeta.name || (primary.charAt(0).toUpperCase() + primary.slice(1) + ' Orb');
+ if (pImg) {
+ registerIconUrl(primary, pImg);
+ registerIconUrl(pName.toLowerCase(), pImg);
+ }
  out[primary] = {
  idRaw: primary,
- name: primary.charAt(0).toUpperCase() + primary.slice(1) + ' Orb',
+ name: pName,
+ iconUrl: pImg,
  exVal: primaryToEx,
  vol: 200000,
  d7: 0,
@@ -4741,6 +4963,13 @@
  fresh.forEach(function (card) {
  if (card.id === 'EX') {
  card.sources = [{ name: 'poe.ninja anchor', ex: 1 }];
+ var exHit = np.items.exalted;
+ if (exHit && exHit.iconUrl) {
+ card.iconUrl = exHit.iconUrl;
+ registerIconUrl('EX', exHit.iconUrl);
+ registerIconUrl('exalted', exHit.iconUrl);
+ registerIconUrl('exalted orb', exHit.iconUrl);
+ }
  return;
  }
  var slug = NINJA_SLUG_MAP[card.id] || card.id.toLowerCase();
@@ -5648,7 +5877,7 @@
  renderTicker();
  renderWall();
  renderQueue();
- switchView(state.view || 'pricer');
+ switchView(state.view || 'market');
  initLiveCompanion();
  window._wtSyncCrafterInit = function () {
  if (window.WraeclastCrafter) window.WraeclastCrafter.syncLivePrices(state.currencies, getFx(), LIVE.isLiveRates);
@@ -6595,6 +6824,9 @@
  undoStack: [],
  checkpoint: null,
  spentEx: 0,
+ simTries: 10,
+ orbTries: {},
+ lastRollMeta: null, // { preItem, toolId, omensArr }
  log: [],
  wellState: null // { choices: [...], echoAvailable: bool, modId: ... }
  };
@@ -8432,7 +8664,22 @@
  : 'Cannot apply: ' + prev.reason;
  document.getElementById('cr_btnApplyAction').disabled = !prev.ok;
  document.getElementById('cr_btnApplyAction').textContent = tool.fmKind ? 'Apply Mark' : (tool.boneGroup ? 'Desecrate Item' : 'Apply Craft');
- document.getElementById('cr_btnApply50').disabled = !prev.ok || !prev.addPool || !!tool.fmKind || !!tool.boneGroup;
+ var rrBtn = document.getElementById('cr_btnReroll');
+ if (rrBtn) {
+ var hasPrevSnap = !!(state.lastRollMeta && state.lastRollMeta.preItem);
+ rrBtn.disabled = !hasPrevSnap && !prev.ok;
+ var rrTool = (hasPrevSnap && !prev.ok) ? getTool(state.lastRollMeta.toolId) : tool;
+ rrBtn.textContent = '↻ Reroll (1×)';
+ rrBtn.title = hasPrevSnap
+ ? 'Revert to pre-roll state & retry ' + rrTool.name + ' (keeps orb try tally & cost)'
+ : (prev.ok ? 'Roll 1 ' + tool.name + ' (saves pre-roll snapshot for instant rerolls)' : 'Select an eligible craft first');
+ }
+ var maxRollsN = Math.max(50, Math.min(500, parseInt(state.simTries, 10) || 50));
+ var b50 = document.getElementById('cr_btnApply50');
+ if (b50) {
+ b50.disabled = !prev.ok || !prev.addPool || !!tool.fmKind;
+ b50.textContent = 'Roll until Target (≤' + maxRollsN + ')';
+ }
 
  // Right Column: Probability Inspector
  var modeBadge = document.getElementById('cr_probModeBadge');
@@ -8535,6 +8782,35 @@
  document.getElementById('cr_kpiTries').textContent = '—';
  document.getElementById('cr_kpiCost').textContent = prev.ok ? fmtCost(prev.costEx) + '/try' : '—';
  }
+
+ // Multi-Try Cumulative Hit % & Per-Orb Session Counter
+ var nTries = Math.max(1, Math.min(500, parseInt(state.simTries, 10) || 10));
+ var tryIn = document.getElementById('cr_tryCountIn');
+ if (tryIn && document.activeElement !== tryIn) tryIn.value = nTries;
+ var tryNLbl = document.getElementById('cr_tryNLbl');
+ if (tryNLbl) tryNLbl.textContent = String(nTries);
+ var cumPctEl = document.getElementById('cr_tryCumPct');
+ var cumCostEl = document.getElementById('cr_tryCumCost');
+ var usedEl = document.getElementById('cr_orbUsedPill');
+ if (cumPctEl && cumCostEl) {
+ if (hitProb > 0 && prev.ok) {
+ var cumP = (1 - Math.pow(Math.max(0, 1 - hitProb), nTries)) * 100;
+ cumPctEl.textContent = fmtPct(cumP);
+ cumCostEl.textContent = fmtCost(nTries * prev.costEx);
+ } else {
+ cumPctEl.textContent = '—';
+ cumCostEl.textContent = prev.ok ? fmtCost(nTries * prev.costEx) : '—';
+ }
+ }
+ if (usedEl) {
+ var ot = state.orbTries[tool.id];
+ var uCnt = ot ? ot.tries : 0;
+ usedEl.textContent = 'Used: ' + uCnt + '×' + (ot && ot.spentEx > 0 ? ' (' + fmtCost(ot.spentEx) + ')' : '');
+ usedEl.className = 'badge ' + (uCnt > 0 ? 'b-cyan' : 'b-slate');
+ }
+ document.querySelectorAll('.cr-try-q').forEach(function (b) {
+ b.classList.toggle('btn-active', Number(b.dataset.n) === nTries);
+ });
 
  document.getElementById('cr_spentPill').textContent = 'Spent: ' + Math.round(state.spentEx).toLocaleString() + ' EX (' + (state.spentEx / FX.exPerC).toFixed(1) + ' C · ' + (state.spentEx / FX.exPerDiv).toFixed(2) + ' DIV)';
  document.getElementById('cr_btnUndo').disabled = state.undoStack.length === 0;
@@ -9290,11 +9566,29 @@
  renderAll(true);
  }
 
+ function clearActivePath() {
+ if (!state.activePath) return;
+ state.activePath = null;
+ renderActivePathTracker();
+ renderPathsPane();
+ toast('Cleared active crafting path');
+ }
+
+ function recordOrbUsage(toolId, count, spentEx) {
+ if (!toolId || !count) return;
+ if (!state.orbTries[toolId]) state.orbTries[toolId] = { tries: 0, spentEx: 0 };
+ state.orbTries[toolId].tries += count;
+ state.orbTries[toolId].spentEx += (spentEx || 0);
+ }
+
  function renderActivePathTracker() {
  var bar = document.getElementById('cr_pathBar');
- if (!bar) return;
+ var topClr = document.getElementById('cr_btnClearPathTop');
  var ap = state.activePath;
- if (!ap || !ap.steps || !ap.steps.length) {
+ var hasPath = !!(ap && ap.steps && ap.steps.length);
+ if (topClr) topClr.classList.toggle('hidden', !hasPath);
+ if (!bar) return;
+ if (!hasPath) {
  bar.classList.add('hidden');
  return;
  }
@@ -9403,8 +9697,9 @@
  var sHtml = p.steps.map(function (st, si) {
  return (si > 0 ? '<span class="cr-step-arrow">&rarr;</span>' : '') + '<span class="cr-step-pill ' + (st.cls || '') + '">' + esc(st.lbl) + '</span>';
  }).join('');
- return '<div class="cr-path-card' + (p.isBest ? ' is-best' : '') + '">' +
- '<div class="cr-path-head"><span class="cr-path-title">' + esc(p.title) + '</span><span class="grp" style="gap:4px;">' + bHtml + '</span></div>' +
+ var isFollowing = !!(state.activePath && state.activePath.title === p.title);
+ return '<div class="cr-path-card' + (p.isBest ? ' is-best' : '') + (isFollowing ? ' is-following' : '') + '">' +
+ '<div class="cr-path-head"><span class="cr-path-title">' + esc(p.title) + '</span><span class="grp" style="gap:4px;">' + (isFollowing ? '<span class="badge b-cyan">FOLLOWING</span>' : '') + bHtml + '</span></div>' +
  '<div class="cr-path-steps">' + sHtml + '</div>' +
  '<div class="cr-path-metrics">' +
  '<div class="cr-pm-cell"><span class="cr-pm-lbl">Hit Chance</span><span class="cr-pm-val" style="color:var(--emerald);">' + fmtPct(p.prob * 100) + '</span></div>' +
@@ -9414,11 +9709,17 @@
  '<div class="cr-path-note">' + esc(p.note) + '</div>' +
  '<div class="cr-path-foot">' +
  '<span class="mono" style="font-size:9.5px;color:var(--dim);">Live FX synced</span>' +
- '<button type="button" class="btn btn-xs btn-cyan cr-load-path" data-pidx="' + i + '">Follow Path &rarr;</button>' +
+ '<span class="grp" style="gap:5px;">' +
+ (isFollowing ? '<button type="button" class="btn btn-xs btn-rose cr-unfollow-path">Clear Path &times;</button>' : '') +
+ '<button type="button" class="btn btn-xs btn-cyan cr-load-path" data-pidx="' + i + '">' + (isFollowing ? 'Resume Path &rarr;' : 'Follow Path &rarr;') + '</button>' +
+ '</span>' +
  '</div>' +
  '</div>';
  }).join('');
 
+ listEl.querySelectorAll('.cr-unfollow-path').forEach(function (ub) {
+ ub.addEventListener('click', clearActivePath);
+ });
  listEl.querySelectorAll('.cr-load-path').forEach(function (btn) {
  btn.addEventListener('click', function () {
  var p = paths[Number(btn.dataset.pidx)];
@@ -9620,14 +9921,51 @@
 
  document.getElementById('cr_btnApplyAction').addEventListener('click', function () {
  var tool = getTool(state.selectedToolId);
- state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
+ var preSnap = cloneItem(state.item);
+ state.undoStack.push({ item: cloneItem(preSnap), spentEx: state.spentEx });
  if (state.undoStack.length > 40) state.undoStack.shift();
  var res = executeOnce(state.item, tool, state.activeOmens, false);
  if (!res.ok) { state.undoStack.pop(); toast(res.msg); return; }
  state.spentEx += res.costEx || 0;
+ recordOrbUsage(tool.id, 1, res.costEx || 0);
+ state.lastRollMeta = { preItem: preSnap, toolId: tool.id, omensArr: Array.from(state.activeOmens) };
  pushLog(res.msg + ' (-' + fmtCost(res.costEx || 0) + ')', res.kind);
  renderAll();
  if (tool.boneGroup && hasUnrevealedMod(state.item)) openWellOfSouls();
+ });
+
+ document.getElementById('cr_btnReroll').addEventListener('click', function () {
+ var curTool = getTool(state.selectedToolId);
+ var canCur = canApplyTool(state.item, curTool, state.activeOmens).ok;
+ var useTool = curTool;
+ var useOmens = state.activeOmens;
+ var preSnap = null;
+ if (state.lastRollMeta && state.lastRollMeta.preItem) {
+ // Revert to pre-roll snapshot and retry (keeping cumulative spentEx & orb tries!)
+ preSnap = cloneItem(state.lastRollMeta.preItem);
+ if (!canCur || state.lastRollMeta.toolId === curTool.id) {
+ useTool = getTool(state.lastRollMeta.toolId);
+ useOmens = new Set(state.lastRollMeta.omensArr || []);
+ }
+ } else if (canCur) {
+ preSnap = cloneItem(state.item);
+ } else {
+ toast('Select an eligible craft first');
+ return;
+ }
+ var nextItem = cloneItem(preSnap);
+ var res = executeOnce(nextItem, useTool, useOmens, false);
+ if (!res.ok) { toast(res.msg); return; }
+ state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
+ if (state.undoStack.length > 40) state.undoStack.shift();
+ state.item = nextItem;
+ state.spentEx += res.costEx || 0;
+ recordOrbUsage(useTool.id, 1, res.costEx || 0);
+ state.lastRollMeta = { preItem: preSnap, toolId: useTool.id, omensArr: Array.from(useOmens) };
+ var uTot = (state.orbTries[useTool.id] && state.orbTries[useTool.id].tries) || 1;
+ pushLog('Reroll #' + uTot + ' [' + useTool.name + ']: ' + res.msg + ' (-' + fmtCost(res.costEx || 0) + ')', res.kind);
+ renderAll(true);
+ if (useTool.boneGroup && hasUnrevealedMod(state.item)) openWellOfSouls();
  });
 
  document.getElementById('cr_btnOpenWell').addEventListener('click', openWellOfSouls);
@@ -9654,19 +9992,51 @@
 
  document.getElementById('cr_btnApply50').addEventListener('click', function () {
  var tool = getTool(state.selectedToolId);
- state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
- var rolls = 0, hit = false, spent = 0;
- for (var i = 0; i < 50; i++) {
- var res = executeOnce(state.item, tool, state.activeOmens, true);
- if (!res.ok) break;
- rolls++; spent += res.costEx || 0;
- var groups = res.addedGroups || (res.addedGroup ? [res.addedGroup] : []);
- if (groups.some(function (g) { return state.targetGroups.has(g); })) { hit = true; break; }
+ var prev = computePreview(state.item, tool, state.activeOmens);
+ if (!prev.ok || !prev.addPool) { toast(prev.reason || 'Cannot roll this craft.'); return; }
+ var hasAnyStar = prev.addPool.rows.some(function (r) { return state.targetGroups.has(r.fam.group); });
+ if (!hasAnyStar) {
+ toast('Star at least one ★ Target modifier on the right first!');
+ return;
  }
+ var maxRolls = Math.max(50, Math.min(500, parseInt(state.simTries, 10) || 50));
+ var preSnap = cloneItem(state.item);
+ state.undoStack.push({ item: cloneItem(preSnap), spentEx: state.spentEx });
+ if (state.undoStack.length > 40) state.undoStack.shift();
+
+ // Repeatable in-place crafts (Chaos Orbs) mutate continuously; single-transition crafts (Transmute, Augment, Regal, Exalt, Alchemy, Abyssal Bones, Essences) reset to preSnap on miss so all N tries actually run!
+ var isRepeatableInPlace = (tool.id === 'chaos' || tool.id === 'chaos_g' || tool.id === 'chaos_p');
+ var workItem = cloneItem(preSnap);
+ var lastAttemptItem = cloneItem(preSnap);
+ var rolls = 0, hit = false, spent = 0, hitModTxt = '';
+ for (var i = 0; i < maxRolls; i++) {
+ var trialItem = isRepeatableInPlace ? workItem : cloneItem(preSnap);
+ var res = executeOnce(trialItem, tool, state.activeOmens, true);
+ if (!res.ok) {
+ // If repeatable in-place hit a dead-end (e.g. Omen constraint), fall back to preSnap
+ trialItem = cloneItem(preSnap);
+ res = executeOnce(trialItem, tool, state.activeOmens, true);
+ if (!res.ok) break;
+ }
+ rolls++;
+ spent += res.costEx || 0;
+ lastAttemptItem = trialItem;
+ if (isRepeatableInPlace) workItem = trialItem;
+ var groups = res.addedGroups || (res.addedGroup ? [res.addedGroup] : []);
+ if (groups.some(function (g) { return state.targetGroups.has(g); })) {
+ hit = true;
+ hitModTxt = res.msg || '';
+ break;
+ }
+ }
+ if (!rolls) { state.undoStack.pop(); toast('Could not execute roll.'); return; }
+ state.item = lastAttemptItem;
  state.spentEx += spent;
- pushLog((hit ? 'HIT TARGET in ' : 'Stopped after ') + rolls + ' roll(s) (-' + fmtCost(spent) + ')', hit ? 'good' : 'bad');
- toast(hit ? 'Hit starred target in ' + rolls + ' tries!' : 'Completed ' + rolls + ' tries (no hit)');
- renderAll();
+ recordOrbUsage(tool.id, rolls, spent);
+ state.lastRollMeta = { preItem: preSnap, toolId: tool.id, omensArr: Array.from(state.activeOmens) };
+ pushLog((hit ? 'HIT TARGET in ' : 'Missed all ') + rolls + ' ' + tool.name + ' roll(s) (-' + fmtCost(spent) + ')' + (hitModTxt ? ' — ' + hitModTxt : ''), hit ? 'good' : 'bad');
+ toast(hit ? 'Hit starred target in ' + rolls + ' ' + tool.name + ' tries (-' + fmtCost(spent) + ')!' : 'No hit after ' + rolls + ' tries (-' + fmtCost(spent) + ') — click Reroll or try again');
+ renderAll(true);
  });
 
  document.getElementById('cr_btnMonteCarlo').addEventListener('click', function () {
@@ -9694,7 +10064,7 @@
  state.item = cloneItem(state.checkpoint);
  pushLog('Restored checkpoint', 'good'); renderAll();
  });
- document.getElementById('cr_btnResetSpent').addEventListener('click', function () { state.spentEx = 0; state.log = []; renderItemAndPreview(); });
+ document.getElementById('cr_btnResetSpent').addEventListener('click', function () { state.spentEx = 0; state.orbTries = {}; state.lastRollMeta = null; state.log = []; renderItemAndPreview(); });
 
  // Modals
  document.getElementById('cr_btnPasteItem').addEventListener('click', function () { document.getElementById('cr_pasteModal').classList.remove('hidden'); });
@@ -9835,10 +10205,21 @@
  });
  }
  var ptClose = document.getElementById('cr_ptCloseBtn');
- if (ptClose) {
- ptClose.addEventListener('click', function () {
- state.activePath = null;
- renderActivePathTracker();
+ if (ptClose) ptClose.addEventListener('click', clearActivePath);
+ var clrTop = document.getElementById('cr_btnClearPathTop');
+ if (clrTop) clrTop.addEventListener('click', clearActivePath);
+
+ document.querySelectorAll('.cr-try-q').forEach(function (b) {
+ b.addEventListener('click', function () {
+ state.simTries = Math.max(1, Math.min(500, Number(b.dataset.n) || 10));
+ renderItemAndPreview();
+ });
+ });
+ var tryInEl = document.getElementById('cr_tryCountIn');
+ if (tryInEl) {
+ tryInEl.addEventListener('input', function () {
+ state.simTries = Math.max(1, Math.min(500, parseInt(tryInEl.value, 10) || 1));
+ renderItemAndPreview();
  });
  }
 
