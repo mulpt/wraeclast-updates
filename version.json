@@ -1,7 +1,7 @@
 {
-  "version": "7.9.3",
-  "displayVersion": "WCTa1.0.8",
+  "version": "7.9.4",
+  "displayVersion": "WCTa1.0.9",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "d19aab602382f8a38c081aa77b75657ea0a306de11081a5dcd093edf2bcf2202",
-  "notes": "WCTa1.0.8 \u2014 Mobile-only UI hook (PC & macOS untouched): Bitkub-style floating frosted-glass bottom nav dock, compact single-row top header, zero-horizontal-scroll Market List / Pricer Comps / Store Queue cards, and all Crafter presets removed on mobile."
+  "sha256": "7fb9e4789c8a3b3486c40024827165203a396a3ecef0cb75a8e93dd01e93121d",
+  "notes": "WCTa1.0.9 \u2014 Fixed mobile vertical scrolling across all tabs (removed root html overflow-x: hidden lock in favor of overflow-x: clip on body) and enabled automatic silent OTA updates on launch without tapping the version pill (with a toggle in Settings)."
 }
