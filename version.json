@@ -1,7 +1,7 @@
 {
-  "version": "7.6.1",
-  "displayVersion": "WCTa1.0.2",
+  "version": "7.7.0",
+  "displayVersion": "WCTa1.0.3",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "f8c914694a34f11dff5f8af1ba0db3c85f811d0521a692760c1ed04f37cb52da",
-  "notes": "WCTa1.0.2 \u2014 Fixed clipped Runes tab in the Crafter toolbox with responsive flex-wrap and compact count pills."
+  "sha256": "89c5abb5a0971e5d52462f02c232c7606afdf2434b66be468fa44fa6a5b70114",
+  "notes": "WCTa1.0.3 \u2014 Crafter Goal Path Planner, macOS \u2318 shortcuts, 60k% Chaos/Exalt spread fix, Presets toggle, Manual Pricer Modifier search, auto-fetched leagues, full poe.ninja crafting prices, and online mod-pools.json sync."
 }

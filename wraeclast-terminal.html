@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wraeclast Terminal WCTa1.0.2 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+  <title>Wraeclast Terminal WCTa1.0.3 — PoE 2 Market, Item Pricer &amp; Crafter</title>
   <style>
     :root {
       --bg: #070b14;
@@ -227,7 +227,7 @@
     .item-card { overflow: hidden; border-top: 3px solid var(--rare); }
     .item-card.r-unique { border-top-color: var(--unique); }
     .item-card.r-magic { border-top-color: var(--magic); }
-    .item-card.r-normal { border-top-color: var(--normal); }
+    .item-card.r-normal { border-top: 1px solid var(--border); }
     .ic-head {
       padding: 11px 13px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
       background: linear-gradient(90deg, rgba(226, 184, 87, 0.09), transparent 62%);
@@ -642,7 +642,7 @@
 
     .cr-item-box { overflow: hidden; border-top: 3px solid var(--rare); }
     .cr-item-box.r-magic { border-top-color: var(--magic); }
-    .cr-item-box.r-normal { border-top-color: var(--normal); }
+    .cr-item-box.r-normal { border-top: 1px solid var(--border); }
     .cr-item-head {
       padding: 12px 14px;
       background: linear-gradient(90deg, rgba(226, 184, 87, 0.1), transparent 65%);
@@ -874,6 +874,88 @@
       color: var(--muted); font-size: 11px; line-height: 1.45;
     }
 
+    /* ==================== WCTa1.0.3: MANUAL PRICER SEARCH & CRAFTER PATH PLANNER ==================== */
+    .pr-manual-bar {
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 9px 10px; margin-bottom: 9px; border-radius: 8px;
+      background: var(--bg-2); border: 1px solid var(--border);
+    }
+    .pr-manual-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .pr-mod-search-wrap { position: relative; width: 100%; }
+    .pr-mod-search-drop {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+      max-height: 260px; overflow-y: auto; z-index: 82;
+      background: var(--surf); border: 1px solid rgba(34, 211, 238, 0.5);
+      border-radius: 8px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88);
+      padding: 4px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pr-ms-opt {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--text);
+      text-align: left; width: 100%; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px;
+    }
+    .pr-ms-opt:hover, .pr-ms-opt.active {
+      background: rgba(34, 211, 238, 0.13); border-color: rgba(34, 211, 238, 0.42);
+    }
+    .mod-del-btn {
+      appearance: none; border: 1px solid rgba(244, 63, 94, 0.42); background: rgba(244, 63, 94, 0.12);
+      color: #fda4af; font-family: var(--mono); font-size: 11px; font-weight: 800; line-height: 1;
+      padding: 3px 6px; border-radius: 4px; cursor: pointer;
+    }
+    .mod-del-btn:hover { background: rgba(244, 63, 94, 0.28); color: #fff; }
+
+    /* Crafter Goal Path Planner */
+    .cr-goal-search-wrap { position: relative; width: 100%; margin-bottom: 8px; }
+    .cr-goal-drop {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+      max-height: 260px; overflow-y: auto; z-index: 85;
+      background: var(--surf); border: 1px solid rgba(34, 211, 238, 0.52);
+      border-radius: 8px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.88);
+      padding: 4px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .cr-goal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .cr-goal-chip {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 7px 9px; border-radius: 8px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+    .cr-goal-chip-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cr-goal-chip-bot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .cr-goal-val-in { width: 58px; padding: 2px 5px; font-family: var(--mono); font-size: 10.5px; text-align: center; }
+    .cr-goal-warn { font-size: 10px; color: #fcd34d; line-height: 1.3; }
+    .cr-path-list { display: flex; flex-direction: column; gap: 8px; max-height: 500px; overflow-y: auto; padding-right: 2px; }
+    .cr-path-card {
+      padding: 10px 11px; border-radius: 9px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px;
+      transition: border-color 0.14s;
+    }
+    .cr-path-card:hover { border-color: var(--border-hi); }
+    .cr-path-card.is-best { border-color: rgba(16, 185, 129, 0.62); background: rgba(16, 185, 129, 0.06); }
+    .cr-path-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cr-path-title { font-size: 12px; font-weight: 800; color: #f8fafc; line-height: 1.25; }
+    .cr-path-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .cr-step-pill {
+      font-family: var(--mono); font-size: 9.8px; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px;
+      background: var(--bg); border: 1px solid var(--border-hi); color: #e2e8f0;
+    }
+    .cr-step-pill.sp-abyss { border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+    .cr-step-pill.sp-forge { border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .cr-step-pill.sp-ess { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .cr-step-arrow { color: var(--dim); font-size: 10px; font-weight: 800; }
+    .cr-path-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      padding-top: 6px; border-top: 1px solid rgba(30, 41, 59, 0.85);
+    }
+    .cr-pm-cell { display: flex; flex-direction: column; gap: 1px; }
+    .cr-pm-lbl { font-family: var(--mono); font-size: 8.8px; text-transform: uppercase; color: var(--dim); }
+    .cr-pm-val { font-family: var(--mono); font-size: 12px; font-weight: 800; color: #fff; }
+    .cr-path-note { font-size: 10.2px; color: var(--muted); line-height: 1.35; }
+    .cr-path-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
   </style>
 </head>
 <body class="has-ticker">
@@ -899,7 +981,7 @@
         </div>
         <div>
           <h1 class="brand-title">Wraeclast Terminal</h1>
-          <div class="brand-sub"><span class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.2 &middot; Desktop</span></div>
+          <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.3 &middot; Desktop</span></div>
         </div>
       </div>
 
@@ -986,11 +1068,13 @@
     <!-- ==================== TAB 1: ITEM SEARCH & PRICER ==================== -->
     <section id="view-pricer">
       <div class="panel subbar">
-        <div class="col-stack" style="gap:6px;flex:1;min-width:260px;">
+        <div id="presetsWrap" class="col-stack" style="gap:6px;flex:1;min-width:260px;">
           <div class="preset-row" id="presetBatchNew"></div>
           <div class="preset-row" id="presetBatchPrev"></div>
         </div>
         <div class="grp">
+          <button type="button" id="btnTogglePresets" class="btn btn-sm" title="Show or hide sample test presets">Hide Presets</button>
+          <button type="button" id="btnManualBlank" class="btn btn-cyan btn-sm" title="Build a Trade2 search manually without copying an item in-game">+ Manual Search</button>
           <button type="button" id="btnTogglePaste" class="btn btn-sm">Paste Item (Ctrl+C / Ctrl+Alt+C)</button>
           <button type="button" id="btnGrabClip" class="btn btn-emerald btn-sm" title="Read copied PoE 2 item from clipboard (macOS pbpaste / Windows) via local server">Grab Clipboard</button>
           <label class="chk-pill" title="Poll clipboard every 1.2s for new PoE 2 item copies">
@@ -1008,13 +1092,13 @@
       <!-- Inline Collapsible Paste Drawer -->
       <div id="pasteDrawer" class="panel hidden" style="margin-bottom:10px;">
         <div class="drawer-head" id="pasteDrawerHead">
-          <span>Paste Raw PoE 2 Clipboard Text (Ctrl+C or Ctrl+Alt+C)</span>
+          <span id="pasteDrawerTitle">Paste Raw PoE 2 Clipboard Text (Ctrl+C or Ctrl+Alt+C)</span>
           <span class="mono" style="font-size:10px;color:var(--muted);">Close &times;</span>
         </div>
         <div class="drawer-body">
           <textarea id="rawItemInput" class="textarea" rows="8" placeholder="Paste any copied Path of Exile 2 item text here..."></textarea>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-            <span class="mono" style="font-size:10px;color:var(--muted);">Use <strong>Test Plain Ctrl+C Strip</strong> to strip {...} headers &amp; (min-max) ranges and verify fallback parsing.</span>
+            <span id="pasteStripHint" class="mono" style="font-size:10px;color:var(--muted);">Use <strong>Test Plain Ctrl+C Strip</strong> to strip {...} headers &amp; (min-max) ranges and verify fallback parsing.</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" id="btnStripPlain" class="btn btn-amber btn-sm">Test Plain Ctrl+C Strip</button>
               <button type="button" id="btnClearRaw" class="btn btn-sm">Clear</button>
@@ -1036,6 +1120,32 @@
                 <div style="font-size:11px;color:var(--muted);">Check modifiers to include. Inverted penalties auto-flip to <strong style="color:var(--amber);">MAX &le;</strong>.</div>
               </div>
               <span id="activeFilterBadge" class="badge b-cyan">0 Active</span>
+            </div>
+
+            <div class="pr-manual-bar">
+              <div class="pr-manual-meta">
+                <label class="mono" style="font-size:10px;color:var(--muted);">Base:</label>
+                <input id="manualBaseIn" type="text" class="input" placeholder="Any base (e.g. Withered Wand)" style="flex:1;min-width:140px;padding:4px 8px;font-size:11.5px;" />
+                <label class="chk-pill" style="padding:3px 7px;font-size:10.5px;" title="Include base type filter in Trade2 search">
+                  <input type="checkbox" id="manualBaseChk" checked /><span>Match Base</span>
+                </label>
+                <select id="manualRaritySel" class="select" style="padding:4px 7px;font-size:11px;" aria-label="Item Rarity">
+                  <option value="Any">Any Rarity</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Magic">Magic</option>
+                  <option value="Rare" selected>Rare</option>
+                  <option value="Unique">Unique</option>
+                </select>
+                <label class="mono" style="font-size:10px;color:var(--muted);">iLvl:</label>
+                <input id="manualIlvlIn" type="number" min="1" max="100" value="52" class="input num" style="width:58px;padding:4px 6px;font-size:11px;" />
+                <label class="chk-pill" style="padding:3px 7px;font-size:10.5px;" title="Include minimum item level filter in Trade2 search">
+                  <input type="checkbox" id="manualIlvlChk" checked /><span>Min iLvl</span>
+                </label>
+              </div>
+              <div class="pr-mod-search-wrap">
+                <input id="pr_modSearchIn" type="text" class="input" placeholder="+ Add modifier filter manually (type e.g. spell skills, cast speed, life, resistance...)" autocomplete="off" style="width:100%;font-size:11.5px;" />
+                <div id="pr_modSearchDrop" class="pr-mod-search-drop hidden" role="listbox"></div>
+              </div>
             </div>
 
             <div class="tol-row">
@@ -1383,14 +1493,21 @@
           </div>
         </div>
 
-        <!-- RIGHT: PROBABILITY INSPECTOR -->
+        <!-- RIGHT: PROBABILITY INSPECTOR & CRAFT PATH PLANNER -->
         <div class="cr-stack">
           <div class="panel pad">
             <div class="cr-sec-h">
-              <span>3. Live Probability &amp; Risk Preview</span>
-              <span id="cr_probModeBadge" class="badge b-cyan">READY</span>
+              <span>3. Odds &amp; Craft Paths</span>
+              <div class="grp">
+                <div class="seg" role="tablist" aria-label="Right Panel Mode">
+                  <button type="button" class="seg-btn cr-rmode-btn active" data-rm="odds">Live Odds</button>
+                  <button type="button" class="seg-btn cr-rmode-btn" data-rm="paths">Craft Paths</button>
+                </div>
+                <span id="cr_probModeBadge" class="badge b-cyan">READY</span>
+              </div>
             </div>
 
+            <div id="cr_oddsPane">
             <div class="cr-kpi-mini">
               <div class="cr-kpi-tile">
                 <div class="lbl" id="cr_kpiHitLbl">Target Hit Chance</div>
@@ -1432,6 +1549,41 @@
             <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="cr_mcOut" class="mono" style="font-size:10px;color:var(--muted);">Run 1,000x sim to verify odds</span>
               <button type="button" id="cr_btnMonteCarlo" class="btn btn-xs btn-cyan">Simulate 1,000&times;</button>
+            </div>
+            </div>
+
+            <!-- GOAL CRAFT PATH PLANNER (WCTa1.0.3) -->
+            <div id="cr_pathsPane" class="hidden">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+                <div class="seg" role="group" aria-label="Path Start State">
+                  <button type="button" class="seg-btn cr-pstart-btn active" data-ps="blank">From Blank Base</button>
+                  <button type="button" class="seg-btn cr-pstart-btn" data-ps="current">From Current Item</button>
+                </div>
+                <div class="seg" role="group" aria-label="Sort Paths">
+                  <button type="button" class="seg-btn cr-psort-btn active" data-pso="cost">Cheapest</button>
+                  <button type="button" class="seg-btn cr-psort-btn" data-pso="odds">Highest Odds</button>
+                </div>
+              </div>
+
+              <div class="cr-goal-search-wrap">
+                <input id="cr_goalSearchIn" type="text" class="input" placeholder="+ Add desired modifier (e.g. physical spell skills, cast speed)..." autocomplete="off" style="width:100%;font-size:11.5px;" />
+                <div id="cr_goalDrop" class="cr-goal-drop hidden" role="listbox"></div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="mono" style="font-size:9.8px;color:var(--muted);text-transform:uppercase;font-weight:700;">Target Modifiers (1&ndash;3)</span>
+                <div class="grp">
+                  <button type="button" id="cr_btnImportStars" class="btn btn-xs btn-cyan">Import &#9733; Targets</button>
+                  <button type="button" id="cr_btnClearGoals" class="btn btn-xs">Clear</button>
+                </div>
+              </div>
+              <div id="cr_goalList" class="cr-goal-list"></div>
+
+              <div class="cr-sec-h" style="margin-top:4px;">
+                <span>Recommended Crafting Paths</span>
+                <span id="cr_pathsCountBadge" class="badge b-slate num">0 paths</span>
+              </div>
+              <div id="cr_pathList" class="cr-path-list"></div>
             </div>
           </div>
         </div>
@@ -1686,12 +1838,18 @@
   <!-- CRAFTER: MOD POOL JSON MODAL -->
   <div id="cr_poolModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:680px;">
-      <div class="cr-sec-h" style="margin:0;"><span>Active Item Class Mod Pool &amp; Weights (JSON)</span><button type="button" class="close-btn" id="cr_closePoolModal">&times;</button></div>
-      <div style="font-size:11px;color:var(--muted);">Edit weights or paste extracted <code>poe2db</code> / RePoE2 mod tables for the active item class, then click Apply.</div>
+      <div class="cr-sec-h" style="margin:0;">
+        <span style="display:inline-flex;align-items:center;gap:7px;">Active Item Class Mod Pool &amp; Weights (JSON) <span id="cr_poolSrcBadge" class="badge b-slate">Built-in</span></span>
+        <button type="button" class="close-btn" id="cr_closePoolModal">&times;</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);">Automatically syncs from <code>mulpt/wraeclast-updates/mod-pools.json</code> on startup (offline fallback built in). You can also edit or paste <code>poe2db</code> weights below.</div>
       <textarea id="cr_poolJsonIn" class="textarea" rows="14"></textarea>
-      <div class="grp" style="justify-content:flex-end;">
-        <button type="button" class="btn btn-sm btn-rose" id="cr_resetPoolBtn">Reset Defaults</button>
-        <button type="button" class="btn btn-sm btn-primary" id="cr_savePoolBtn">Apply Custom Weights</button>
+      <div class="grp" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm btn-cyan" id="cr_reloadOnlinePoolsBtn">&#8635; Sync Online mod-pools.json</button>
+        <div class="grp">
+          <button type="button" class="btn btn-sm btn-rose" id="cr_resetPoolBtn">Reset Defaults</button>
+          <button type="button" class="btn btn-sm btn-primary" id="cr_savePoolBtn">Apply Custom Weights</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2039,6 +2197,7 @@
         swapMode: 'ninja',
         pricer: {
           presetId: 'havoc_noose',
+          showPresets: true,
           listingMode: 'securable',
           rollTol: 10, // 0% to 35%, default 10%
           selectedTier: 'safe',
@@ -2602,7 +2761,226 @@
       renderPricerAll();
     }
 
+    var IS_MAC = /mac|iphone|ipad|ipod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '');
+
+    function applyPlatformShortcutLabels() {
+      if (!IS_MAC) return;
+      var pasteBtn = document.getElementById('btnTogglePaste');
+      if (pasteBtn) pasteBtn.textContent = 'Paste Item (⌘C / ⌘⌥C)';
+      var pdt = document.getElementById('pasteDrawerTitle');
+      if (pdt) pdt.textContent = 'Paste Raw PoE 2 Clipboard Text (⌘C or ⌘⌥C)';
+      var spBtn = document.getElementById('btnStripPlain');
+      if (spBtn) spBtn.textContent = 'Test Plain ⌘C Strip';
+      var spHint = document.getElementById('pasteStripHint');
+      if (spHint) spHint.innerHTML = 'Use <strong>Test Plain ⌘C Strip</strong> to strip {...} headers &amp; (min-max) ranges and verify fallback parsing.';
+      var kbd = document.querySelector('#openSearchBtn .kbd');
+      if (kbd) kbd.textContent = '/ ⌘K';
+    }
+
+    var FALLBACK_TRADE_STATS = [
+      { id: '', type: 'explicit', text: '+# to Level of all Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Physical Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Chaos Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Fire Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Cold Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Lightning Spell Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Minion Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Melee Skills' },
+      { id: '', type: 'explicit', text: '+# to Level of all Projectile Skills' },
+      { id: '', type: 'explicit', text: '#% increased Spell Damage' },
+      { id: '', type: 'explicit', text: '#% increased Chaos Damage' },
+      { id: '', type: 'explicit', text: '#% increased Physical Damage' },
+      { id: '', type: 'explicit', text: '#% increased Elemental Damage with Attacks' },
+      { id: '', type: 'explicit', text: '#% increased Cold Damage' },
+      { id: '', type: 'explicit', text: '#% increased Fire Damage' },
+      { id: '', type: 'explicit', text: '#% increased Lightning Damage' },
+      { id: '', type: 'explicit', text: 'Gain #% of Damage as Extra Cold Damage' },
+      { id: '', type: 'explicit', text: 'Gain #% of Damage as Extra Fire Damage' },
+      { id: '', type: 'explicit', text: 'Gain #% of Damage as Extra Lightning Damage' },
+      { id: '', type: 'explicit', text: 'Gain #% of Damage as Extra Chaos Damage' },
+      { id: '', type: 'explicit', text: '#% increased Cast Speed' },
+      { id: '', type: 'explicit', text: '#% increased Attack Speed' },
+      { id: '', type: 'explicit', text: '#% increased Movement Speed' },
+      { id: '', type: 'explicit', text: '#% increased Critical Hit Chance for Spells' },
+      { id: '', type: 'explicit', text: '+#% to Critical Spell Damage Bonus' },
+      { id: '', type: 'explicit', text: '+#% to Critical Hit Chance' },
+      { id: '', type: 'explicit', text: '+#% to Critical Damage Bonus' },
+      { id: '', type: 'explicit', text: '+# to maximum Life' },
+      { id: '', type: 'explicit', text: '+# to maximum Mana' },
+      { id: '', type: 'explicit', text: '+# to maximum Energy Shield' },
+      { id: '', type: 'explicit', text: '#% increased Energy Shield' },
+      { id: '', type: 'explicit', text: '+# to Spirit' },
+      { id: '', type: 'explicit', text: '#% increased Spirit' },
+      { id: '', type: 'explicit', text: '#% increased Mana Regeneration Rate' },
+      { id: '', type: 'explicit', text: '+#% to Fire Resistance' },
+      { id: '', type: 'explicit', text: '+#% to Cold Resistance' },
+      { id: '', type: 'explicit', text: '+#% to Lightning Resistance' },
+      { id: '', type: 'explicit', text: '+#% to Chaos Resistance' },
+      { id: '', type: 'explicit', text: '+#% to all Elemental Resistances' },
+      { id: '', type: 'explicit', text: '+# to Strength' },
+      { id: '', type: 'explicit', text: '+# to Dexterity' },
+      { id: '', type: 'explicit', text: '+# to Intelligence' },
+      { id: '', type: 'explicit', text: '+# to all Attributes' },
+      { id: '', type: 'explicit', text: '#% increased Rarity of Items found' },
+      { id: '', type: 'explicit', text: 'Adds # to # Physical Damage to Attacks' }
+    ];
+
+    function syncManualBarInputs() {
+      var it = state.pricer.parsed;
+      if (!it) return;
+      var mb = document.getElementById('manualBaseIn');
+      var mbc = document.getElementById('manualBaseChk');
+      var mr = document.getElementById('manualRaritySel');
+      var mi = document.getElementById('manualIlvlIn');
+      var mic = document.getElementById('manualIlvlChk');
+      if (mb && document.activeElement !== mb) mb.value = it.baseType === 'Any Item' ? '' : (it.baseType || '');
+      if (mbc) mbc.checked = !!it.baseChecked;
+      if (mr) mr.value = it.rarity || 'Rare';
+      if (mi && document.activeElement !== mi) mi.value = it.ilvl || 1;
+      if (mic) mic.checked = !!it.ilvlChecked;
+    }
+
+    function startManualBlankSearch() {
+      LIVE.useLiveComps = false;
+      state.pricer.presetId = null;
+      state.pricer.useCustomComps = false;
+      state.pricer.comps = [];
+      state.pricer.parsed = {
+        itemClass: 'Manual Search',
+        rarity: 'Rare',
+        name: 'Manual Trade2 Search',
+        baseType: '',
+        ilvl: 75,
+        quality: 0,
+        requires: '',
+        sockets: 0,
+        usesRemaining: null,
+        usesChecked: false,
+        grantedSkill: null,
+        grantedSkillChecked: false,
+        ilvlChecked: false,
+        baseChecked: false,
+        corrupted: false,
+        mirrored: false,
+        unidentified: false,
+        runeMods: [],
+        mods: [],
+        flavourText: [],
+        notes: [],
+        diagnostics: [{ t: 'Manual Builder', c: 'b-cyan' }]
+      };
+      var revBtn = document.getElementById('btnRevertLiveComps'); if (revBtn) revBtn.classList.add('hidden');
+      var t2n = document.getElementById('trade2Notice'); if (t2n) t2n.classList.add('hidden');
+      document.getElementById('rawItemInput').value = '';
+      renderPricerAll();
+      var ms = document.getElementById('pr_modSearchIn');
+      if (ms) ms.focus();
+      toast('Manual search ready — type Base or add Modifiers below');
+    }
+
+    function addManualModifierToPricer(statObj) {
+      var it = state.pricer.parsed;
+      if (!it || !statObj) return;
+      var txt = String(statObj.text || '').trim();
+      if (!txt) return;
+      var hasNum = /#|\d/.test(txt);
+      var isDual = /adds\s+#\s+to\s+#/i.test(txt);
+      var inverted = /costs\s+#%\s+increased/i.test(txt);
+      var slotLbl = statObj.type ? (statObj.type.charAt(0).toUpperCase() + statObj.type.slice(1)) : 'Explicit';
+      var modObj = {
+        id: 'man_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        text: txt,
+        slot: slotLbl,
+        modName: 'Manual Filter',
+        tier: null,
+        tags: '',
+        isDual: isDual,
+        val: hasNum ? 1 : null,
+        avg: isDual ? 1 : null,
+        minRoll: null,
+        maxRoll: null,
+        rollPct: null,
+        rollBadge: { lbl: 'MANUAL', cls: 'b-cyan' },
+        unscalable: false,
+        inverted: inverted,
+        locked: true,
+        checked: true,
+        dimmed: false,
+        manual: true,
+        tradeStatId: statObj.id || null,
+        matchStatus: statObj.id ? 'MATCHED' : 'MANUAL',
+        filterVal: ''
+      };
+      if (!modObj.tradeStatId && LIVE.tradeStatsLoaded) {
+        var nm = normStatText(txt), nmNo = nm.replace(/\+#/g, '#');
+        var hit = LIVE.tradeStatsFlat.find(function (s) { return s.norm === nm || s.normNoSign === nmNo; });
+        if (hit) { modObj.tradeStatId = hit.id; modObj.matchStatus = 'MATCHED'; }
+      }
+      it.mods.push(modObj);
+      renderMods();
+      renderTradeJson();
+      var numIn = document.querySelector('.mod-num[data-id="' + modObj.id + '"]');
+      if (numIn) numIn.focus();
+    }
+
+    var prModDropIdx = -1;
+    var prModDropItems = [];
+    function renderPricerModSearchDrop(rawQ) {
+      var drop = document.getElementById('pr_modSearchDrop');
+      if (!drop) return;
+      var q = String(rawQ || '').trim().toLowerCase();
+      var pool = LIVE.tradeStatsLoaded && LIVE.tradeStatsFlat.length ? LIVE.tradeStatsFlat : FALLBACK_TRADE_STATS;
+      var words = q.split(/\s+/).filter(Boolean);
+      var matches = pool.filter(function (s) {
+        var tl = String(s.text || '').toLowerCase();
+        if (!words.length) return s.type === 'explicit' || s.type === 'pseudo';
+        return words.every(function (w) { return tl.indexOf(w) !== -1; });
+      });
+      // Prioritize explicit, then pseudo, then implicit
+      var prio = { explicit: 0, pseudo: 1, implicit: 2, fractured: 3, desecrated: 4 };
+      matches.sort(function (a, b) {
+        var pa = prio[a.type] != null ? prio[a.type] : 5;
+        var pb = prio[b.type] != null ? prio[b.type] : 5;
+        if (pa !== pb) return pa - pb;
+        return a.text.length - b.text.length;
+      });
+      prModDropItems = matches.slice(0, 35);
+      prModDropIdx = prModDropItems.length ? 0 : -1;
+
+      if (!prModDropItems.length) {
+        drop.innerHTML = '<div class="cr-bs-empty">No modifiers matched "' + esc(rawQ) + '".' + (LIVE.connected && !LIVE.tradeStatsLoaded ? ' Loading live Trade2 stat list...' : '') + '</div>';
+      } else {
+        drop.innerHTML = prModDropItems.map(function (s, i) {
+          var bCls = s.type === 'pseudo' ? 'b-cyan' : (s.type === 'implicit' ? 'b-amber' : 'b-slate');
+          return '<button type="button" class="pr-ms-opt' + (i === prModDropIdx ? ' active' : '') + '" data-idx="' + i + '">' +
+            '<span class="trunc">' + esc(s.text) + '</span>' +
+            '<span class="badge ' + bCls + '" style="font-size:8.5px;flex-shrink:0;">' + esc(s.type || 'mod') + '</span>' +
+          '</button>';
+        }).join('');
+        drop.querySelectorAll('.pr-ms-opt').forEach(function (btn) {
+          btn.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            var picked = prModDropItems[Number(btn.dataset.idx)];
+            if (picked) {
+              addManualModifierToPricer(picked);
+              document.getElementById('pr_modSearchIn').value = '';
+              drop.classList.add('hidden');
+            }
+          });
+        });
+      }
+      drop.classList.remove('hidden');
+    }
+
     function renderPresets() {
+      var show = state.pricer.showPresets !== false;
+      var wrap = document.getElementById('presetsWrap');
+      var btn = document.getElementById('btnTogglePresets');
+      if (wrap) wrap.classList.toggle('hidden', !show);
+      if (btn) {
+        btn.textContent = show ? 'Hide Presets' : 'Show Presets';
+        btn.classList.toggle('btn-active', show);
+      }
       var renderGroup = function (elId, label, batch) {
         var el = document.getElementById(elId);
         var items = PRESETS.filter(function (p) { return p.batch === batch; });
@@ -2685,6 +3063,7 @@
       var it = state.pricer.parsed;
       var wrap = document.getElementById('modsWrap');
       if (!it) { wrap.innerHTML = ''; return; }
+      syncManualBarInputs();
       document.getElementById('rollTolVal').textContent = state.pricer.rollTol + '%';
       document.getElementById('rollTolSlider').value = state.pricer.rollTol;
       document.querySelectorAll('.lmode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.lm === state.pricer.listingMode); });
@@ -2698,20 +3077,26 @@
       var activeCnt = it.mods.filter(function (m) { return m.checked; }).length;
       document.getElementById('activeFilterBadge').textContent = activeCnt + ' Active';
 
-      if (it.rarity === 'Normal' && !it.mods.length) {
-        wrap.innerHTML = '<div class="normal-card">' +
-          '<div class="badge b-normal" style="margin-bottom:6px;">Normal Crafting Base — No Explicit Modifiers</div>' +
-          '<div style="font-size:12px;color:#e2e8f0;margin-bottom:8px;">Filter by base type, item level, and granted skill.</div>' +
-          '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
-            '<label class="chk-pill"><input type="checkbox" id="normBaseChk" ' + (it.baseChecked ? 'checked' : '') + ' />Base: ' + esc(it.baseType) + '</label>' +
-            '<label class="chk-pill"><input type="checkbox" id="normIlvlChk" ' + (it.ilvlChecked ? 'checked' : '') + ' />iLvl &ge; ' + it.ilvl + '</label>' +
-          '</div></div>';
-        document.getElementById('normBaseChk').addEventListener('change', function (e) { it.baseChecked = e.target.checked; renderTradeJson(); });
-        document.getElementById('normIlvlChk').addEventListener('change', function (e) { it.ilvlChecked = e.target.checked; renderTradeJson(); });
+      if (!it.mods.length) {
+        if (it.rarity === 'Normal') {
+          wrap.innerHTML = '<div class="normal-card">' +
+            '<div class="badge b-normal" style="margin-bottom:6px;">Normal Crafting Base — No Explicit Modifiers</div>' +
+            '<div style="font-size:12px;color:#e2e8f0;margin-bottom:8px;">Filter by base type, item level, and granted skill — or add modifiers manually above.</div>' +
+            '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+              '<label class="chk-pill"><input type="checkbox" id="normBaseChk" ' + (it.baseChecked ? 'checked' : '') + ' />Base: ' + esc(it.baseType || 'Any') + '</label>' +
+              '<label class="chk-pill"><input type="checkbox" id="normIlvlChk" ' + (it.ilvlChecked ? 'checked' : '') + ' />iLvl &ge; ' + it.ilvl + '</label>' +
+            '</div></div>';
+          document.getElementById('normBaseChk').addEventListener('change', function (e) { it.baseChecked = e.target.checked; syncManualBarInputs(); renderTradeJson(); });
+          document.getElementById('normIlvlChk').addEventListener('change', function (e) { it.ilvlChecked = e.target.checked; syncManualBarInputs(); renderTradeJson(); });
+        } else {
+          wrap.innerHTML = '<div class="normal-card" style="padding:12px;">' +
+            '<div style="font-size:12px;color:#cbd5e1;">No modifier filters yet. Type in <strong>+ Add modifier filter manually</strong> above to search Trade2 without copying an item in-game.</div>' +
+          '</div>';
+        }
         return;
       }
 
-      var html = '<div class="mod-group-head"><span>Parsed Modifiers</span><span>' + it.mods.length + ' total</span></div><div class="mod-list">';
+      var html = '<div class="mod-group-head"><span>Active &amp; Parsed Modifiers</span><span>' + it.mods.length + ' total</span></div><div class="mod-list">';
       html += it.mods.map(function (m) {
         var rCls = 'mod-row' + (m.checked ? ' checked' : '') + (m.locked ? ' locked' : '') + (m.inverted ? ' inverted' : '') + (m.dimmed ? ' dimmed' : '');
         var dirHtml = '';
@@ -2733,8 +3118,9 @@
           '</div>' +
           '<div class="mod-ctrl">' +
             dirHtml +
-            (!m.unscalable && m.val !== null ? '<input type="number" class="mod-num" data-id="' + m.id + '" value="' + esc(m.filterVal) + '" ' + (m.checked ? '' : 'disabled') + ' />' : '') +
-            (!m.unscalable && m.val !== null ? '<button type="button" class="lock-btn' + (m.locked ? ' on' : '') + '" data-id="' + m.id + '">' + (m.locked ? 'LOCKED' : 'LOCK') + '</button>' : '') +
+            (!m.unscalable && m.val !== null ? '<input type="number" step="any" class="mod-num" data-id="' + m.id + '" value="' + esc(m.filterVal) + '" placeholder="min" ' + (m.checked ? '' : 'disabled') + ' />' : '') +
+            (!m.unscalable && m.val !== null && !m.manual ? '<button type="button" class="lock-btn' + (m.locked ? ' on' : '') + '" data-id="' + m.id + '">' + (m.locked ? 'LOCKED' : 'LOCK') + '</button>' : '') +
+            (m.manual ? '<button type="button" class="mod-del-btn" data-id="' + m.id + '" title="Remove manual modifier">&times;</button>' : '') +
           '</div></div>';
       }).join('') + '</div>';
       wrap.innerHTML = html;
@@ -2751,6 +3137,12 @@
           if (!m) return;
           m.locked = !m.locked;
           m.filterVal = calcModToleranceValue(m, state.pricer.rollTol);
+          renderMods(); renderTradeJson();
+        });
+      });
+      wrap.querySelectorAll('.mod-del-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          it.mods = it.mods.filter(function (x) { return x.id !== btn.dataset.id; });
           renderMods(); renderTradeJson();
         });
       });
@@ -3587,12 +3979,67 @@
       }
     }
 
+    function populateLeagueDropdowns(leagueNames) {
+      if (!Array.isArray(leagueNames) || !leagueNames.length) return;
+      var seen = {}, clean = [];
+      leagueNames.forEach(function (nm) {
+        var s = String(nm || '').trim();
+        if (!s || seen[s.toLowerCase()]) return;
+        seen[s.toLowerCase()] = true;
+        clean.push(s);
+      });
+      if (!clean.length) return;
+      if (state.league && !seen[state.league.toLowerCase()]) {
+        // Keep active league if user picked something valid, else switch to primary live challenge league
+        var prefer = clean.find(function (l) { return !/^(hardcore|standard|ssf|hc )/i.test(l); }) || clean[0];
+        state.league = prefer;
+      }
+      var optHtml = clean.map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join('');
+      ['leagueSel', 'searchLeagueSel'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.innerHTML = optHtml; el.value = state.league || clean[0]; }
+      });
+      syncLeagueSelectors();
+    }
+
+    async function fetchLiveLeagues() {
+      if (!LIVE.connected) return;
+      var names = [];
+      try {
+        var r = await apiGet('/api/trade2/leagues', 8000);
+        if (r.ok && r.json && Array.isArray(r.json.result)) {
+          r.json.result.forEach(function (lg) {
+            var id = lg && (lg.id || lg.text);
+            if (id && !/ssf/i.test(id)) names.push(id);
+          });
+        }
+      } catch (e) {}
+      if (!names.length) {
+        try {
+          var r2 = await apiGet('/api/ninja/leagues', 8000);
+          if (r2.ok && r2.json) {
+            var arr = Array.isArray(r2.json) ? r2.json : (r2.json.leagues || r2.json.result || []);
+            arr.forEach(function (lg) {
+              var id = typeof lg === 'string' ? lg : (lg && (lg.name || lg.id || lg.displayName));
+              if (id && !/ssf/i.test(id)) names.push(id);
+            });
+          }
+        } catch (e) {}
+      }
+      if (names.length) {
+        populateLeagueDropdowns(names);
+        saveState();
+      }
+    }
+
     function syncLeagueSelectors() {
       var lg = state.league || PRIMARY_LEAGUE;
       var sel = document.getElementById('leagueSel');
       if (sel) sel.value = lg;
       var sSel = document.getElementById('searchLeagueSel');
       if (sSel) sSel.value = lg;
+      var pill = document.getElementById('brandLeaguePill');
+      if (pill) pill.textContent = lg;
     }
 
     function setAutoClip(enabled) {
@@ -3699,13 +4146,27 @@
       var lg = encodeURIComponent(activeLg);
       LIVE.isLoadingRates = true;
       syncLoadingOverlays();
+      function resolveSanitizedDerived(rawRate, quoteEx, refEx) {
+        if (!Number.isFinite(rawRate) || rawRate <= 0 || !Number.isFinite(quoteEx) || quoteEx <= 0 || !Number.isFinite(refEx) || refEx <= 0) return null;
+        var cA = rawRate * quoteEx;
+        var cB = quoteEx / rawRate;
+        var errA = Math.abs(Math.log(Math.max(1e-9, cA / refEx)));
+        var errB = Math.abs(Math.log(Math.max(1e-9, cB / refEx)));
+        var best = errA <= errB ? cA : cB;
+        return (best >= refEx * 0.5 && best <= refEx * 2.0) ? best : null;
+      }
+
       try {
-        var res = await Promise.allSettled([
-        apiGet('/api/ninja/exchange?league=' + lg + '&type=Currency'),
-        apiGet('/api/scout/currencies?league=' + lg),
-        apiGet('/api/scout/snapshot?league=' + lg),
-        apiGet('/api/ggg/cx', 25000)
-      ]);
+        var craftTypes = ['Essences', 'Ritual', 'Abyss', 'Forgemarks', 'Runes', 'SoulCores'];
+        var reqs = [
+          apiGet('/api/ninja/exchange?league=' + lg + '&type=Currency'),
+          apiGet('/api/scout/currencies?league=' + lg),
+          apiGet('/api/scout/snapshot?league=' + lg),
+          apiGet('/api/ggg/cx', 25000)
+        ].concat(craftTypes.map(function (ct) {
+          return apiGet('/api/ninja/exchange?league=' + lg + '&type=' + ct);
+        }));
+        var res = await Promise.allSettled(reqs);
 
       var updated = false;
       var fresh = buildSeedCurrencies();
@@ -3737,7 +4198,10 @@
               card.sources = [{ name: 'poe.ninja (live)', ex: hit.exVal }];
               if (hit.maxPair && hit.maxRate > 0 && np.items[String(hit.maxPair).toLowerCase()]) {
                 var po = np.items[String(hit.maxPair).toLowerCase()];
-                card.sources.push({ name: 'poe.ninja (' + po.name + ')', ex: hit.maxRate * po.exVal });
+                var derivedEx = resolveSanitizedDerived(hit.maxRate, po.exVal, hit.exVal);
+                if (derivedEx !== null) {
+                  card.sources.push({ name: 'poe.ninja (' + po.name + ')', ex: derivedEx });
+                }
               }
             }
           });
@@ -3760,7 +4224,10 @@
             var srcs = [{ name: 'poe.ninja (live)', ex: x.exVal }];
             if (x.maxPair && x.maxRate > 0 && np.items[String(x.maxPair).toLowerCase()]) {
               var po2 = np.items[String(x.maxPair).toLowerCase()];
-              srcs.push({ name: 'poe.ninja (' + po2.name + ')', ex: x.maxRate * po2.exVal });
+              var derivedEx2 = resolveSanitizedDerived(x.maxRate, po2.exVal, x.exVal);
+              if (derivedEx2 !== null) {
+                srcs.push({ name: 'poe.ninja (' + po2.name + ')', ex: derivedEx2 });
+              }
             }
             extraCards.push({
               id: cid, ticker: makeTicker(x.name, kl), name: x.name, league: activeLg,
@@ -3799,10 +4266,37 @@
         var db = findGggBand(mkts, 'DIV', 'EX');
         var cb = findGggBand(mkts, 'C', 'EX');
         var dcb = findGggBand(mkts, 'DIV', 'C');
-        if (db) fresh.find(function (c) { return c.id === 'DIV'; }).sources.push({ name: 'GGG CX ' + hr, ex: (db.low + db.high) / 2 });
-        if (cb) fresh.find(function (c) { return c.id === 'C'; }).sources.push({ name: 'GGG CX ' + hr, ex: (cb.low + cb.high) / 2 });
-        if (dcb && !db && cb) {
-          fresh.find(function (c) { return c.id === 'DIV'; }).sources.push({ name: 'GGG CX ' + hr + ' (via C)', ex: ((dcb.low + dcb.high) / 2) * ((cb.low + cb.high) / 2) });
+        var divObj = fresh.find(function (c) { return c.id === 'DIV'; });
+        var cObj = fresh.find(function (c) { return c.id === 'C'; });
+        if (db && divObj) {
+          var dbVal = resolveSanitizedDerived((db.low + db.high) / 2, 1, divObj.sources[0].ex);
+          if (dbVal !== null) divObj.sources.push({ name: 'GGG CX ' + hr, ex: dbVal });
+        }
+        if (cb && cObj) {
+          var cbVal = resolveSanitizedDerived((cb.low + cb.high) / 2, 1, cObj.sources[0].ex);
+          if (cbVal !== null) cObj.sources.push({ name: 'GGG CX ' + hr, ex: cbVal });
+        }
+        if (dcb && !db && cb && divObj && cObj) {
+          var dcbVal = resolveSanitizedDerived(((dcb.low + dcb.high) / 2) * ((cb.low + cb.high) / 2), 1, divObj.sources[0].ex);
+          if (dcbVal !== null) divObj.sources.push({ name: 'GGG CX ' + hr + ' (via C)', ex: dcbVal });
+        }
+      }
+
+      // Collect all 6 Crafter categories from poe.ninja (Essences, Ritual, Abyss, Forgemarks, Runes, SoulCores)
+      var crafterPrices = { bySlug: {}, byName: {} };
+      for (var ci = 0; ci < craftTypes.length; ci++) {
+        var crRes = res[4 + ci];
+        if (crRes && crRes.status === 'fulfilled' && crRes.value.ok && crRes.value.json) {
+          var cnp = mapNinjaExchange(crRes.value.json);
+          if (cnp && cnp.items) {
+            Object.keys(cnp.items).forEach(function (k) {
+              var it = cnp.items[k];
+              if (it && it.exVal > 0) {
+                crafterPrices.bySlug[k.toLowerCase()] = it.exVal;
+                if (it.name) crafterPrices.byName[it.name.toLowerCase()] = it.exVal;
+              }
+            });
+          }
         }
       }
 
@@ -3818,7 +4312,7 @@
         renderWall();
         renderPriceSummary();
         renderQueue();
-        if (window.WraeclastCrafter) window.WraeclastCrafter.syncLivePrices(state.currencies, getFx(), true);
+        if (window.WraeclastCrafter) window.WraeclastCrafter.syncLivePrices(state.currencies, getFx(), true, crafterPrices);
         if (state.ddId && !document.getElementById('ddModal').classList.contains('hidden')) renderDeepDive(true);
         toast('Synced ' + state.currencies.length + ' currencies (' + metricShortLabel() + ' primary)');
       } else {
@@ -3894,11 +4388,16 @@
         }
       }
 
-      var typeFilters = { rarity: { option: it.rarity.toLowerCase() } };
-      if (it.ilvlChecked) {
-        typeFilters.ilvl = { min: Math.max(1, it.ilvl - (it.rarity === 'Normal' ? 0 : 5)) };
+      var typeFilters = {};
+      if (it.rarity && it.rarity.toLowerCase() !== 'any') {
+        typeFilters.rarity = { option: it.rarity.toLowerCase() };
       }
-      var filtersObj = { type_filters: { filters: typeFilters } };
+      if (it.ilvlChecked && it.ilvl > 0) {
+        var ilvlFloor = it.itemClass === 'Manual Search' ? it.ilvl : Math.max(1, it.ilvl - (it.rarity === 'Normal' ? 0 : 5));
+        typeFilters.ilvl = { min: ilvlFloor };
+      }
+      var filtersObj = {};
+      if (Object.keys(typeFilters).length) filtersObj.type_filters = { filters: typeFilters };
       if (it.corrupted) {
         filtersObj.misc_filters = { filters: { corrupted: { option: 'true' } } };
       }
@@ -3908,8 +4407,8 @@
         filters: filtersObj,
         stats: [{ type: 'and', filters: stats }]
       };
-      if (it.rarity === 'Unique' && it.name) q.name = it.name;
-      if (it.baseChecked) q.type = it.baseType;
+      if (it.rarity === 'Unique' && it.name && it.name !== 'Manual Trade2 Search') q.name = it.name;
+      if (it.baseChecked && it.baseType && it.baseType.trim()) q.type = it.baseType.trim();
       return { league: state.league || PRIMARY_LEAGUE, query: q, sort: { price: 'asc' } };
     }
 
@@ -4081,6 +4580,7 @@
           LIVE.hasSession = !!h.json.hasSession;
           setConnUI('live', 'LIVE \u00b7 :' + h.json.port);
           if (state.autoClip) setAutoClip(true);
+          await fetchLiveLeagues();
           refreshLiveRates(false);
         } else {
           setConnUI('demo', 'DEMO / OFFLINE');
@@ -4110,8 +4610,111 @@
         state.pricer.parsed = parsePoE2Item(ta.value);
         if (LIVE.tradeStatsLoaded) matchParsedItemStats(state.pricer.parsed);
         renderParsedCard(); renderMods(); renderTradeJson(); renderPriceSummary();
-        toast('Stripped to plain Ctrl+C & reparsed!');
+        toast('Stripped to plain ' + (IS_MAC ? '⌘C' : 'Ctrl+C') + ' & reparsed!');
       });
+
+      // Presets Toggle & Manual Search Builder (WCTa1.0.3)
+      var btnTP = document.getElementById('btnTogglePresets');
+      if (btnTP) {
+        btnTP.addEventListener('click', function () {
+          state.pricer.showPresets = !(state.pricer.showPresets !== false);
+          saveState();
+          renderPresets();
+        });
+      }
+      var btnMB = document.getElementById('btnManualBlank');
+      if (btnMB) btnMB.addEventListener('click', startManualBlankSearch);
+
+      var mBaseIn = document.getElementById('manualBaseIn');
+      if (mBaseIn) {
+        mBaseIn.addEventListener('input', function () {
+          var it = state.pricer.parsed; if (!it) return;
+          it.baseType = mBaseIn.value.trim();
+          if (it.baseType && !it.baseChecked) { it.baseChecked = true; syncManualBarInputs(); }
+          if (!it.baseType) { it.baseChecked = false; syncManualBarInputs(); }
+          renderParsedCard(); renderTradeJson();
+        });
+      }
+      var mBaseChk = document.getElementById('manualBaseChk');
+      if (mBaseChk) {
+        mBaseChk.addEventListener('change', function () {
+          var it = state.pricer.parsed; if (!it) return;
+          it.baseChecked = mBaseChk.checked;
+          renderTradeJson();
+        });
+      }
+      var mRarSel = document.getElementById('manualRaritySel');
+      if (mRarSel) {
+        mRarSel.addEventListener('change', function () {
+          var it = state.pricer.parsed; if (!it) return;
+          it.rarity = mRarSel.value;
+          renderParsedCard(); renderMods(); renderTradeJson();
+        });
+      }
+      var mIlvlIn = document.getElementById('manualIlvlIn');
+      if (mIlvlIn) {
+        mIlvlIn.addEventListener('input', function () {
+          var it = state.pricer.parsed; if (!it) return;
+          it.ilvl = Math.max(1, Math.min(100, parseInt(mIlvlIn.value, 10) || 1));
+          renderParsedCard(); renderTradeJson();
+        });
+      }
+      var mIlvlChk = document.getElementById('manualIlvlChk');
+      if (mIlvlChk) {
+        mIlvlChk.addEventListener('change', function () {
+          var it = state.pricer.parsed; if (!it) return;
+          it.ilvlChecked = mIlvlChk.checked;
+          renderTradeJson();
+        });
+      }
+
+      var pmIn = document.getElementById('pr_modSearchIn');
+      var pmDrop = document.getElementById('pr_modSearchDrop');
+      if (pmIn && pmDrop) {
+        pmIn.addEventListener('focus', function () {
+          if (LIVE.connected && !LIVE.tradeStatsLoaded) {
+            ensureTradeStats().then(function () {
+              if (document.activeElement === pmIn) renderPricerModSearchDrop(pmIn.value);
+            });
+          }
+          renderPricerModSearchDrop(pmIn.value);
+        });
+        pmIn.addEventListener('input', function () { renderPricerModSearchDrop(pmIn.value); });
+        pmIn.addEventListener('keydown', function (e) {
+          if (pmDrop.classList.contains('hidden')) {
+            if (e.key === 'ArrowDown') { renderPricerModSearchDrop(pmIn.value); e.preventDefault(); }
+            return;
+          }
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (prModDropItems.length) {
+              prModDropIdx = (prModDropIdx + 1) % prModDropItems.length;
+              pmDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === prModDropIdx); });
+              var a1 = pmDrop.querySelector('.pr-ms-opt.active'); if (a1) a1.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (prModDropItems.length) {
+              prModDropIdx = (prModDropIdx - 1 + prModDropItems.length) % prModDropItems.length;
+              pmDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === prModDropIdx); });
+              var a2 = pmDrop.querySelector('.pr-ms-opt.active'); if (a2) a2.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (prModDropIdx >= 0 && prModDropItems[prModDropIdx]) {
+              addManualModifierToPricer(prModDropItems[prModDropIdx]);
+              pmIn.value = '';
+              pmDrop.classList.add('hidden');
+            }
+          } else if (e.key === 'Escape') {
+            pmDrop.classList.add('hidden');
+            pmIn.blur();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!pmIn.contains(e.target) && !pmDrop.contains(e.target)) pmDrop.classList.add('hidden');
+        });
+      }
       document.getElementById('btnParseRaw').addEventListener('click', function () {
         var txt = document.getElementById('rawItemInput').value.trim(); if (!txt) return;
         LIVE.useLiveComps = false; state.pricer.useCustomComps = false;
@@ -4412,6 +5015,7 @@
     }
 
     loadState();
+    applyPlatformShortcutLabels();
     bindEvents();
     updateFreshPill();
     loadPreset(state.pricer.presetId || 'havoc_noose');
@@ -4629,6 +5233,18 @@
           { t: 1, req: 75, w: 200, min: 45, max: 54 }, { t: 2, req: 54, w: 420, min: 32, max: 44 }, { t: 3, req: 28, w: 700, min: 18, max: 31 }
         ]},
         { group: 'chaos_skill_lvl', slot: 'Prefix', label: '+# to Level of all Chaos Spell Skills', tags: ['Caster','Chaos','Gem'], tiers: [
+          { t: 1, req: 81, w: 50, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 55, w: 260, min: 3, max: 3 }, { t: 4, req: 32, w: 450, min: 2, max: 2 }, { t: 5, req: 10, w: 650, min: 1, max: 1 }
+        ]},
+        { group: 'phys_skill_lvl', slot: 'Prefix', label: '+# to Level of all Physical Spell Skills', tags: ['Caster','Physical','Gem'], tiers: [
+          { t: 1, req: 81, w: 50, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 55, w: 260, min: 3, max: 3 }, { t: 4, req: 32, w: 450, min: 2, max: 2 }, { t: 5, req: 10, w: 650, min: 1, max: 1 }
+        ]},
+        { group: 'fire_skill_lvl', slot: 'Prefix', label: '+# to Level of all Fire Spell Skills', tags: ['Caster','Fire','Elemental','Gem'], tiers: [
+          { t: 1, req: 81, w: 50, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 55, w: 260, min: 3, max: 3 }, { t: 4, req: 32, w: 450, min: 2, max: 2 }, { t: 5, req: 10, w: 650, min: 1, max: 1 }
+        ]},
+        { group: 'cold_skill_lvl', slot: 'Prefix', label: '+# to Level of all Cold Spell Skills', tags: ['Caster','Cold','Elemental','Gem'], tiers: [
+          { t: 1, req: 81, w: 50, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 55, w: 260, min: 3, max: 3 }, { t: 4, req: 32, w: 450, min: 2, max: 2 }, { t: 5, req: 10, w: 650, min: 1, max: 1 }
+        ]},
+        { group: 'light_skill_lvl', slot: 'Prefix', label: '+# to Level of all Lightning Spell Skills', tags: ['Caster','Lightning','Elemental','Gem'], tiers: [
           { t: 1, req: 81, w: 50, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 55, w: 260, min: 3, max: 3 }, { t: 4, req: 32, w: 450, min: 2, max: 2 }, { t: 5, req: 10, w: 650, min: 1, max: 1 }
         ]},
         { group: 'spell_skill_lvl', slot: 'Prefix', label: '+# to Level of all Spell Skills', tags: ['Caster','Gem'], tiers: [
@@ -5074,7 +5690,43 @@
       return {
         Wands: wands,
         Sceptres: sceptres,
-        Staves: JSON.parse(JSON.stringify(wands)),
+        Staves: (function () {
+          var st = JSON.parse(JSON.stringify(wands));
+          st.forEach(function (m) {
+            if (m.group === 'cast_speed') {
+              m.tiers = [
+                { t: 1, req: 78, w: 200, min: 38, max: 44 },
+                { t: 2, req: 62, w: 420, min: 31, max: 37 },
+                { t: 3, req: 42, w: 700, min: 23, max: 30 },
+                { t: 4, req: 16, w: 960, min: 14, max: 22 }
+              ];
+            } else if (m.group === 'spell_dmg') {
+              m.tiers = [
+                { t: 1, req: 78, w: 150, min: 135, max: 164 },
+                { t: 2, req: 64, w: 300, min: 105, max: 134 },
+                { t: 3, req: 48, w: 550, min: 75, max: 104 },
+                { t: 4, req: 28, w: 820, min: 45, max: 74 }
+              ];
+            } else if (/_skill_lvl$/.test(m.group) && m.group !== 'spell_skill_lvl') {
+              m.tiers = [
+                { t: 1, req: 81, w: 40, min: 7, max: 7 },
+                { t: 2, req: 74, w: 85, min: 6, max: 6 },
+                { t: 3, req: 64, w: 160, min: 5, max: 5 },
+                { t: 4, req: 52, w: 280, min: 4, max: 4 },
+                { t: 5, req: 36, w: 420, min: 3, max: 3 },
+                { t: 6, req: 16, w: 620, min: 2, max: 2 }
+              ];
+            } else if (m.group === 'spell_skill_lvl') {
+              m.tiers = [
+                { t: 1, req: 81, w: 35, min: 5, max: 5 },
+                { t: 2, req: 68, w: 95, min: 4, max: 4 },
+                { t: 3, req: 48, w: 220, min: 3, max: 3 },
+                { t: 4, req: 24, w: 400, min: 2, max: 2 }
+              ];
+            }
+          });
+          return st;
+        })(),
         Daggers: meleeWeapon,
         'One Hand Maces': JSON.parse(JSON.stringify(meleeWeapon)),
         Spears: JSON.parse(JSON.stringify(meleeWeapon)),
@@ -5297,11 +5949,19 @@
     ];
 
     // STATE
+    var EXTERNAL_MOD_POOLS_URL = 'https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/mod-pools.json';
+    var MOD_POOLS_CACHE_KEY = 'wraeclast_mod_pools_v1';
+
     var state = {
       toolTab: 'abyss',
       selectedToolId: 'bone_jaw_pres',
       selectedModId: null,
       showAllTools: false,
+      rightMode: 'odds',     // 'odds' | 'paths'
+      pathStart: 'blank',    // 'blank' | 'current'
+      pathSort: 'cost',      // 'cost' | 'odds'
+      pathGoals: [],         // [{ group, minVal, source }]
+      poolSourceLabel: 'Built-in',
       activeOmens: new Set(['omen_dex_nec', 'omen_echoes']),
       targetGroups: new Set(['cast_speed', 'ab_ulaman_crit_spd']),
       probFilter: '',
@@ -7254,6 +7914,855 @@
       renderLog();
     }
 
+    // ==================== EXTERNAL MOD_POOLS.JSON LOADER (WCTa1.0.3) ====================
+    function applyPoolPatch(obj, sourceLbl) {
+      if (!obj || typeof obj !== 'object') return 0;
+      var poolsObj = (obj.pools && typeof obj.pools === 'object') ? obj.pools : obj;
+      var updatedClasses = 0;
+      Object.keys(poolsObj).forEach(function (cls) {
+        var arr = poolsObj[cls];
+        if (Array.isArray(arr) && arr.length && arr[0] && arr[0].group && Array.isArray(arr[0].tiers)) {
+          MOD_POOLS[cls] = arr;
+          updatedClasses++;
+        }
+      });
+      if (updatedClasses > 0) {
+        state.poolSourceLabel = sourceLbl;
+        var b = document.getElementById('cr_poolSrcBadge');
+        if (b) {
+          b.textContent = sourceLbl;
+          b.className = 'badge ' + (sourceLbl.indexOf('Online') === 0 ? 'b-green' : 'b-cyan');
+        }
+      }
+      return updatedClasses;
+    }
+
+    function loadCachedModPools() {
+      try {
+        var raw = localStorage.getItem(MOD_POOLS_CACHE_KEY);
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.pools) applyPoolPatch(parsed.pools, 'Cached Online');
+      } catch (e) {}
+    }
+
+    async function loadExternalModPools(forceToast) {
+      if (location.protocol === 'file:') {
+        if (forceToast) toast('Online mod-pools.json sync requires the desktop app.');
+        return false;
+      }
+      try {
+        var r = await fetch(EXTERNAL_MOD_POOLS_URL + '?cb=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+        if (!r.ok) {
+          if (forceToast) toast('mod-pools.json not found online yet (HTTP ' + r.status + ') — using built-in weights.');
+          return false;
+        }
+        var j = await r.json();
+        var cnt = applyPoolPatch(j, 'Online (GitHub)');
+        if (cnt > 0) {
+          try { localStorage.setItem(MOD_POOLS_CACHE_KEY, JSON.stringify({ updatedAt: Date.now(), pools: (j.pools || j) })); } catch (e) {}
+          if (state.item) renderAll(true);
+          if (forceToast) toast('Synced ' + cnt + ' item class mod pools from GitHub!');
+          return true;
+        }
+      } catch (e) {
+        if (forceToast) toast('Could not reach mod-pools.json — using built-in weights.');
+      }
+      return false;
+    }
+
+    // ==================== CRAFTER GOAL PATH PLANNER (WCTa1.0.3) ====================
+    function getAllFamiliesForItem(it) {
+      if (!it) return [];
+      var list = getPool(it.itemClass).map(function (f) { return { fam: f, source: 'standard' }; });
+      if (it.boneGroup && it.boneGroup !== 'none' && ABYSS_SPECIAL_MODS[it.boneGroup]) {
+        ABYSS_SPECIAL_MODS[it.boneGroup].forEach(function (f) { list.push({ fam: f, source: 'abyss' }); });
+      }
+      if (it.bloodGroup && it.bloodGroup !== 'none') {
+        TOOLS.forgemarks.forEach(function (t) {
+          if (t.fmKind === 'blood' && t.bloodTarget && t.bloodTarget.indexOf(it.bloodGroup) !== -1) {
+            (BLOODMARK_POOLS[t.id] || []).forEach(function (f) {
+              list.push({ fam: f, source: 'blood', bloodToolId: t.id, bloodToolName: t.name });
+            });
+          }
+        });
+      }
+      return list;
+    }
+
+    function getGoalQualifyingWeight(fam, ilvl, minModLvl, minVal) {
+      var tiers = fam.tiers.filter(function (tr) { return tr.req <= ilvl && tr.req >= (minModLvl || 1); });
+      var totalW = tiers.reduce(function (a, b) { return a + b.w; }, 0);
+      var maxRoll = tiers.reduce(function (mx, tr) { return Math.max(mx, tr.max); }, 0);
+      if (!Number.isFinite(minVal) || minVal <= 0) {
+        return { qualW: totalW, totalFamW: totalW, maxRoll: maxRoll, tiers: tiers, impossibleAtIlvl: tiers.length === 0, exceedsMax: false };
+      }
+      var qualW = 0;
+      tiers.forEach(function (tr) {
+        if (tr.min >= minVal) qualW += tr.w;
+        else if (tr.max >= minVal) {
+          var span = Math.max(1, tr.max - tr.min + 1);
+          var frac = Math.min(1, Math.max(0.05, (tr.max - minVal + 1) / span));
+          qualW += tr.w * frac;
+        }
+      });
+      return {
+        qualW: qualW,
+        totalFamW: totalW,
+        maxRoll: maxRoll,
+        tiers: tiers,
+        impossibleAtIlvl: tiers.length === 0,
+        exceedsMax: tiers.length > 0 && minVal > maxRoll
+      };
+    }
+
+    function singleRollHitProb(it, goalEntry, minModLvl, forcedSlot, matchTags, allowRarity, abyssOpts) {
+      var fam = goalEntry.fam;
+      var res = getEligibleAddPool(it, minModLvl || 1, forcedSlot || null, matchTags || null, allowRarity || 'Rare', abyssOpts || null);
+      if (!res.totalW) return 0;
+      var row = res.rows.find(function (r) { return r.fam.group === fam.group; });
+      if (!row) return 0;
+      var q = getGoalQualifyingWeight(fam, Math.min(it.ilvl, (abyssOpts && abyssOpts.maxIlvl) ? abyssOpts.maxIlvl : it.ilvl), minModLvl || 1, goalEntry.minVal);
+      if (q.qualW <= 0) return 0;
+      return q.qualW / res.totalW;
+    }
+
+    function wellOfSoulsHitProb(it, goalEntry, minModLvl, forcedSlot, faction, useEcho) {
+      var abyssOpts = { faction: faction || null, maxIlvl: 99 };
+      var res = getEligibleAddPool(it, minModLvl || 1, forcedSlot || null, null, 'Rare', abyssOpts);
+      if (!res.rows.length) return 0;
+      var idx = res.rows.findIndex(function (r) { return r.fam.group === goalEntry.fam.group; });
+      if (idx === -1) return 0;
+      var q = getGoalQualifyingWeight(goalEntry.fam, it.ilvl, minModLvl || 1, goalEntry.minVal);
+      if (q.qualW <= 0 || q.totalFamW <= 0) return 0;
+      var pick3 = exactPickKProbs(res.rows, 3);
+      var pAppear = pick3.rowProbs[idx];
+      var pQualGivenAppear = Math.min(1, q.qualW / q.totalFamW);
+      var p3 = pAppear * pQualGivenAppear;
+      return useEcho ? (1 - Math.pow(1 - p3, 2)) : p3;
+    }
+
+    function itemHasGoalSatisfied(it, g) {
+      var hit = it.mods.find(function (m) { return m.group === g.group; });
+      if (!hit) return null;
+      var okVal = !Number.isFinite(g.minVal) || g.minVal <= 0 || hit.val >= g.minVal;
+      return { mod: hit, satisfied: okVal };
+    }
+
+    function computeCraftPaths() {
+      var it = state.item;
+      if (!it || !state.pathGoals.length) return [];
+      var allFams = getAllFamiliesForItem(it);
+      var goals = state.pathGoals.map(function (g) {
+        var found = allFams.find(function (x) { return x.fam.group === g.group; });
+        return found ? Object.assign({}, found, { minVal: Number(g.minVal) || 0, group: g.group }) : null;
+      }).filter(Boolean);
+      if (!goals.length) return [];
+
+      var baseItem = state.pathStart === 'current' ? cloneItem(it) : makeBlankItem(it.baseId, it.ilvl);
+      if (baseItem.corrupted || baseItem.sanctified) return [];
+
+      var missing = goals.filter(function (g) {
+        var ex = itemHasGoalSatisfied(baseItem, g);
+        return !(ex && ex.satisfied);
+      });
+      if (!missing.length) {
+        return [{
+          id: 'already_done',
+          title: 'Goal Already Satisfied on Current Item',
+          badges: [{ t: 'COMPLETE', c: 'b-green' }],
+          steps: [{ lbl: 'All target modifiers already meet your minimum roll', cls: '' }],
+          prob: 1,
+          avgTries: 1,
+          tries90: 1,
+          estCostEx: 0,
+          note: 'Switch to "From Blank Base" to compare crafting costs from scratch.',
+          loadToolTab: 'orbs',
+          loadToolId: 'divine',
+          loadOmens: []
+        }];
+      }
+
+      // Check if any goal is impossible at current iLvl or exceeds max roll
+      var impossible = missing.some(function (g) {
+        var q = getGoalQualifyingWeight(g.fam, baseItem.ilvl, 1, g.minVal);
+        return q.qualW <= 0;
+      });
+      if (impossible) return [];
+
+      var paths = [];
+      function pushPath(obj) {
+        if (!obj || !Number.isFinite(obj.prob) || obj.prob <= 1e-6 || !Number.isFinite(obj.estCostEx)) return;
+        obj.prob = Math.min(1, obj.prob);
+        obj.avgTries = 1 / obj.prob;
+        obj.tries90 = obj.prob >= 0.9999 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - obj.prob));
+        paths.push(obj);
+      }
+
+      var primaryG = missing[0];
+      var secondG = missing[1] || null;
+      var thirdG = missing[2] || null;
+
+      // Helper: find Greater or Perfect Essence matching a goal group
+      function findEssencesFor(group) {
+        if (baseItem.allowEssence === false || baseItem.allowRare === false) return { greater: null, perfect: null };
+        return {
+          greater: TOOLS.essences.find(function (e) { return e.tier === 'greater' && e.group === group; }) || null,
+          perfect: TOOLS.essences.find(function (e) { return e.tier === 'perfect' && e.group === group; }) || null
+        };
+      }
+
+      function boneToolIdFor(bg, ancient) {
+        if (bg === 'armour') return ancient ? 'bone_rib_anc' : 'bone_rib_pres';
+        if (bg === 'jewellery') return ancient ? 'bone_col_anc' : 'bone_col_pres';
+        return ancient ? 'bone_jaw_anc' : 'bone_jaw_pres';
+      }
+
+      // -------------------------------------------------------------
+      // PATH 1: Upgrading Forgemark (+1 Tier) when Current Item already has a lower tier of a goal!
+      // -------------------------------------------------------------
+      if (state.pathStart === 'current' && baseItem.rarity === 'Rare' && baseItem.fmGroup !== 'none') {
+        missing.forEach(function (g) {
+          var existing = itemHasGoalSatisfied(baseItem, g);
+          if (existing && !existing.satisfied && existing.mod && !existing.mod.fractured) {
+            var nextTr = g.fam.tiers.find(function (tr) { return tr.t === existing.mod.tier - 1 && tr.req <= baseItem.ilvl; });
+            if (nextTr && (!g.minVal || nextTr.max >= g.minVal)) {
+              var pHit = !g.minVal || nextTr.min >= g.minVal ? 1 : Math.min(1, (nextTr.max - g.minVal + 1) / Math.max(1, nextTr.max - nextTr.min + 1));
+              var fmName = getForgemarkDisplayName(getTool('fm_upgrade'), baseItem);
+              pushPath({
+                id: 'fm_upg_' + g.group,
+                title: fmName + ' Deterministic Tier Upgrade',
+                badges: [{ t: 'DETERMINISTIC', c: 'b-forge' }],
+                steps: [
+                  { lbl: '1. ' + fmName + ' on ' + g.fam.label.replace('#', String(existing.mod.val)), cls: 'sp-forge' },
+                  { lbl: '2. Reforge Bench → T' + nextTr.t + ' Fractured', cls: 'sp-forge' }
+                ],
+                prob: pHit,
+                estCostEx: CURRENCY_COST_EX.fm_upgrade / Math.max(1e-6, pHit),
+                note: 'Upgrades existing T' + existing.mod.tier + ' directly to T' + nextTr.t + ' (' + nextTr.min + '–' + nextTr.max + ') and locks it Fractured.',
+                loadToolTab: 'forgemarks',
+                loadToolId: 'fm_upgrade',
+                loadOmens: []
+              });
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------
+      // PATH 2: Standard / Greater / Perfect Orb Pipeline (Blank or Current)
+      // -------------------------------------------------------------
+      var stdMissing = missing.filter(function (g) { return g.source === 'standard'; });
+      if (stdMissing.length === missing.length) {
+        var tiers = [
+          { tag: 'Standard Orbs', trId: 'transmute', augId: 'augment', regId: 'regal', exId: 'exalt', minLvl: 1, trMin: 1 },
+          { tag: 'Greater Exalt Tier (Lvl 35+)', trId: 'transmute', augId: 'augment', regId: 'regal', exId: 'exalt_g', minLvl: 35, trMin: 1 },
+          { tag: 'Perfect Orbs (Lvl 50+ / 70+)', trId: 'transmute_p', augId: 'augment_p', regId: 'regal_p', exId: 'exalt_p', minLvl: 50, trMin: 70 }
+        ];
+
+        tiers.forEach(function (cfg) {
+          var hypo = cloneItem(baseItem);
+          var steps = [];
+          var pCombined = 1;
+          var costPerAttempt = 0;
+
+          if (state.pathStart === 'blank' || hypo.rarity === 'Normal') {
+            if (baseItem.allowRare === false) {
+              // Magic-only items (Flasks / Charms)
+              var g1 = missing[0];
+              var p1 = singleRollHitProb(hypo, g1, cfg.trMin, null, null, 'Magic', null);
+              if (p1 <= 0 && cfg.trMin > 1) return;
+              steps.push({ lbl: '1. ' + getTool(cfg.trId).name + ' (hit ' + g1.fam.slot + ')', cls: '' });
+              costPerAttempt += CURRENCY_COST_EX[cfg.trId] || 1;
+              pCombined *= p1;
+              if (missing[1] && missing[1].fam.slot !== g1.fam.slot) {
+                var h2 = cloneItem(hypo); h2.rarity = 'Magic'; h2.mods.push({ group: g1.group, slot: g1.fam.slot, tags: g1.fam.tags });
+                var p2 = singleRollHitProb(h2, missing[1], cfg.trMin, null, null, 'Magic', null);
+                steps.push({ lbl: '2. ' + getTool(cfg.augId).name + ' (hit ' + missing[1].fam.slot + ')', cls: '' });
+                costPerAttempt += p1 * (CURRENCY_COST_EX[cfg.augId] || 1);
+                pCombined *= p2;
+              } else if (missing[1]) {
+                return; // Magic-only cannot hold 2 prefixes or 2 suffixes
+              }
+              pushPath({
+                id: 'magic_' + cfg.exId,
+                title: cfg.tag + ' (Normal → Magic)',
+                badges: [{ t: 'MAGIC ONLY', c: 'b-magic' }],
+                steps: steps,
+                prob: pCombined,
+                estCostEx: costPerAttempt / Math.max(1e-6, pCombined),
+                note: 'Roll on Normal bases until Magic target hits. Avg tries shown are full attempts from blank base.',
+                loadToolTab: 'orbs',
+                loadToolId: cfg.trId,
+                loadOmens: []
+              });
+              return;
+            }
+
+            // Full Rare gear / Jewels / Waystones: Transmute + Augment for Target 1 -> Regal/Exalt for Target 2 & 3
+            var gA = missing[0];
+            var pT1 = singleRollHitProb(hypo, gA, cfg.trMin, null, null, 'Magic', null);
+            var hAfterOther = cloneItem(hypo); hAfterOther.rarity = 'Magic';
+            hAfterOther.mods.push({ group: '_dummy_other', slot: gA.fam.slot === 'Prefix' ? 'Suffix' : 'Prefix', tags: [] });
+            var pAug1 = singleRollHitProb(hAfterOther, gA, cfg.trMin, gA.fam.slot, null, 'Magic', null);
+            var pStage1 = Math.min(1, pT1 + (1 - pT1) * 0.5 * pAug1);
+            if (pStage1 <= 0) return;
+
+            var stage1Cost = (CURRENCY_COST_EX[cfg.trId] + 0.5 * CURRENCY_COST_EX[cfg.augId]) / Math.max(1e-6, pStage1);
+            steps.push({ lbl: '1. ' + getTool(cfg.trId).name + ' / ' + getTool(cfg.augId).name + ' (' + fmtPct(pStage1 * 100) + ')', cls: '' });
+
+            var hStage2 = cloneItem(hypo); hStage2.rarity = 'Magic';
+            hStage2.mods.push({ group: gA.group, slot: gA.fam.slot, tags: gA.fam.tags });
+            if (missing.length === 1) {
+              pushPath({
+                id: 'std_1_' + cfg.trId,
+                title: cfg.tag + ' (Magic Base Roll)',
+                badges: [{ t: 'ORBS', c: 'b-cyan' }],
+                steps: steps,
+                prob: pStage1,
+                estCostEx: stage1Cost,
+                note: 'Fastest way to land a single target mod cleanly on a Magic base before Regal/Essence.',
+                loadToolTab: 'orbs',
+                loadToolId: cfg.trId,
+                loadOmens: []
+              });
+              return;
+            }
+
+            // Stage 2: Regal (+ Sinistral/Dextral Coronation) + up to 2 Exalts for Target 2
+            var gB = missing[1];
+            var corOmen = gB.fam.slot === 'Prefix' ? 'omen_sin_cor' : 'omen_dex_cor';
+            var pRegal = singleRollHitProb(hStage2, gB, cfg.minLvl, gB.fam.slot, null, 'Rare', null);
+            var hStage3 = cloneItem(hStage2); hStage3.rarity = 'Rare';
+            hStage3.mods.push({ group: '_filler_reg', slot: gB.fam.slot, tags: [] });
+            var pEx1 = singleRollHitProb(hStage3, gB, cfg.minLvl, gB.fam.slot, null, 'Rare', null);
+            var pHitB = Math.min(1, pRegal + (1 - pRegal) * pEx1);
+            if (pHitB <= 0) return;
+
+            var exOmen = gB.fam.slot === 'Prefix' ? 'omen_sin_ex' : 'omen_dex_ex';
+            var stage2Cost = CURRENCY_COST_EX[cfg.regId] + CURRENCY_COST_EX[corOmen] + (1 - pRegal) * (CURRENCY_COST_EX[cfg.exId] + CURRENCY_COST_EX[exOmen]);
+            steps.push({ lbl: '2. ' + getTool(cfg.regId).name + ' + ' + (gB.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Cor.', cls: '' });
+            steps.push({ lbl: '3. ' + getTool(cfg.exId).name + ' (' + fmtPct(pHitB * 100) + ')', cls: '' });
+
+            var pFinal = pStage1 * pHitB;
+            var totalExpected = (stage1Cost + stage2Cost) / Math.max(1e-6, pHitB);
+
+            if (thirdG) {
+              var hStage4 = cloneItem(hStage3);
+              hStage4.mods.push({ group: gB.group, slot: gB.fam.slot, tags: gB.fam.tags });
+              var pHitC = singleRollHitProb(hStage4, thirdG, cfg.minLvl, thirdG.fam.slot, null, 'Rare', null);
+              if (pHitC <= 0) return;
+              var exOmenC = thirdG.fam.slot === 'Prefix' ? 'omen_sin_ex' : 'omen_dex_ex';
+              steps.push({ lbl: '4. ' + getTool(cfg.exId).name + ' + Slot Omen (' + fmtPct(pHitC * 100) + ')', cls: '' });
+              totalExpected = (totalExpected + CURRENCY_COST_EX[cfg.exId] + CURRENCY_COST_EX[exOmenC]) / Math.max(1e-6, pHitC);
+              pFinal *= pHitC;
+            }
+
+            pushPath({
+              id: 'std_full_' + cfg.exId,
+              title: cfg.tag + ' + Slot Omens',
+              badges: [{ t: 'ORBS', c: 'b-cyan' }],
+              steps: steps,
+              prob: pFinal,
+              estCostEx: totalExpected,
+              note: 'Targets each mod slot with Sinistral/Dextral Omens. Expected cost includes restarting Magic bases on Regal/Exalt misses.',
+              loadToolTab: 'orbs',
+              loadToolId: cfg.trId,
+              loadOmens: []
+            });
+          } else {
+            // Starting from Current Rare/Magic Item: Exalt slam path
+            var slCur = countSlots(hypo);
+            if (hypo.rarity === 'Rare' && slCur.total < (hypo.maxRareEach || 3) * 2) {
+              var g0 = missing[0];
+              var canSlot = (g0.fam.slot === 'Prefix' && slCur.openP > 0) || (g0.fam.slot === 'Suffix' && slCur.openS > 0);
+              if (canSlot) {
+                var exOm = g0.fam.slot === 'Prefix' ? 'omen_sin_ex' : 'omen_dex_ex';
+                var pEx = singleRollHitProb(hypo, g0, cfg.minLvl, g0.fam.slot, null, 'Rare', null);
+                if (pEx > 0) {
+                  var cOne = CURRENCY_COST_EX[cfg.exId] + CURRENCY_COST_EX[exOm];
+                  pushPath({
+                    id: 'cur_ex_' + cfg.exId,
+                    title: getTool(cfg.exId).name + ' + ' + (g0.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Exaltation',
+                    badges: [{ t: 'EXALT SLAM', c: 'b-cyan' }],
+                    steps: [{ lbl: '1. ' + getTool(cfg.exId).name + ' + ' + (g0.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Exaltation', cls: '' }],
+                    prob: pEx,
+                    estCostEx: cOne / pEx,
+                    note: 'Direct slot-targeted slam onto your current open ' + g0.fam.slot + ' slot (' + fmtCost(cOne) + ' per try).',
+                    loadToolTab: 'orbs',
+                    loadToolId: cfg.exId,
+                    loadOmens: [exOm]
+                  });
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------
+      // PATH 3: Homogenising Exaltation / Coronation (shared tag boost!)
+      // -------------------------------------------------------------
+      if (baseItem.allowRare !== false && stdMissing.length === missing.length) {
+        var checkTagBase = cloneItem(baseItem);
+        if (state.pathStart === 'blank' && missing.length >= 2) {
+          var sharedTags = missing[0].fam.tags.filter(function (t) { return missing[1].fam.tags.indexOf(t) !== -1; });
+          if (sharedTags.length) {
+            var pBase1 = singleRollHitProb(checkTagBase, missing[0], 1, null, null, 'Magic', null);
+            var hHom = cloneItem(checkTagBase); hHom.rarity = 'Magic';
+            hHom.mods.push({ group: missing[0].group, slot: missing[0].fam.slot, tags: missing[0].fam.tags });
+            var tagSet = new Set(missing[0].fam.tags);
+            var pHomCor = singleRollHitProb(hHom, missing[1], 50, missing[1].fam.slot, tagSet, 'Rare', null);
+            if (pBase1 > 0 && pHomCor > 0) {
+              var s1c = CURRENCY_COST_EX.transmute / pBase1;
+              var s2c = CURRENCY_COST_EX.regal_p + CURRENCY_COST_EX.omen_hom_cor + CURRENCY_COST_EX[missing[1].fam.slot === 'Prefix' ? 'omen_sin_cor' : 'omen_dex_cor'];
+              pushPath({
+                id: 'hom_cor_blank',
+                title: 'Tag-Matched Homogenising Coronation (' + sharedTags[0] + ')',
+                badges: [{ t: 'TAG BOOST', c: 'b-green' }],
+                steps: [
+                  { lbl: '1. Transmute → hit ' + missing[0].fam.slot, cls: '' },
+                  { lbl: '2. Perfect Regal + Homogenising + Slot Omen (' + fmtPct(pHomCor * 100) + ')', cls: '' }
+                ],
+                prob: pBase1 * pHomCor,
+                estCostEx: (s1c + s2c) / pHomCor,
+                note: 'Both targets share the [' + sharedTags.join(', ') + '] tag, cutting out non-matching mods on Regal.',
+                loadToolTab: 'orbs',
+                loadToolId: 'regal_p',
+                loadOmens: ['omen_hom_cor', missing[1].fam.slot === 'Prefix' ? 'omen_sin_cor' : 'omen_dex_cor']
+              });
+            }
+          }
+        } else if (state.pathStart === 'current' && baseItem.rarity === 'Rare' && baseItem.mods.length) {
+          var curTags = new Set(baseItem.mods.reduce(function (a, m) { return a.concat(m.tags || []); }, []));
+          var gH = missing[0];
+          var slH = countSlots(baseItem);
+          var openSlotH = (gH.fam.slot === 'Prefix' && slH.openP > 0) || (gH.fam.slot === 'Suffix' && slH.openS > 0);
+          if (openSlotH && gH.fam.tags.some(function (t) { return curTags.has(t); })) {
+            var pHomEx = singleRollHitProb(baseItem, gH, 50, gH.fam.slot, curTags, 'Rare', null);
+            if (pHomEx > 0) {
+              var exOmH = gH.fam.slot === 'Prefix' ? 'omen_sin_ex' : 'omen_dex_ex';
+              var costHom = CURRENCY_COST_EX.exalt_p + CURRENCY_COST_EX.omen_hom_ex + CURRENCY_COST_EX[exOmH];
+              pushPath({
+                id: 'hom_ex_cur',
+                title: 'Perfect Exalt + Homogenising Exaltation',
+                badges: [{ t: 'TAG BOOST', c: 'b-green' }],
+                steps: [{ lbl: '1. Perfect Exalt + Homogenising + ' + (gH.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Exalt', cls: '' }],
+                prob: pHomEx,
+                estCostEx: costHom / pHomEx,
+                note: 'Uses existing item tags to narrow the Exalt pool dramatically (' + fmtCost(costHom) + '/try).',
+                loadToolTab: 'orbs',
+                loadToolId: 'exalt_p',
+                loadOmens: ['omen_hom_ex', exOmH]
+              });
+            }
+          }
+        }
+      }
+
+      // -------------------------------------------------------------
+      // PATH 4: Essence Anchor (100% Guarantee on 1 Target!)
+      // -------------------------------------------------------------
+      if (baseItem.allowEssence !== false && baseItem.allowRare !== false) {
+        missing.forEach(function (gEss) {
+          var ess = findEssencesFor(gEss.group);
+          var others = missing.filter(function (x) { return x.group !== gEss.group; });
+
+          // Greater Essence (Magic -> Rare 100%)
+          if (ess.greater && (!gEss.minVal || ess.greater.max >= gEss.minVal)) {
+            var pEssRoll = !gEss.minVal || ess.greater.min >= gEss.minVal ? 1 : Math.min(1, (ess.greater.max - gEss.minVal + 1) / Math.max(1, ess.greater.max - ess.greater.min + 1));
+            if (others.length === 0) {
+              pushPath({
+                id: 'ess_g_only_' + gEss.group,
+                title: ess.greater.name + ' (100% Deterministic)',
+                badges: [{ t: 'ESSENCE 100%', c: 'b-amber' }],
+                steps: [
+                  { lbl: '1. Transmute Magic base', cls: '' },
+                  { lbl: '2. ' + ess.greater.name + ' (100% hit)', cls: 'sp-ess' }
+                ],
+                prob: pEssRoll,
+                estCostEx: (CURRENCY_COST_EX.transmute + CURRENCY_COST_EX.ess_greater) / Math.max(1e-6, pEssRoll),
+                note: 'Guarantees ' + ess.greater.label.replace('#', ess.greater.min + '–' + ess.greater.max) + ' on upgrade to Rare.',
+                loadToolTab: 'essences',
+                loadToolId: ess.greater.id,
+                loadOmens: []
+              });
+            } else if (others.length === 1 && others[0].source === 'standard') {
+              var gOther = others[0];
+              var hBlank = makeBlankItem(baseItem.baseId, baseItem.ilvl);
+              var pOther = singleRollHitProb(hBlank, gOther, 1, null, null, 'Magic', null);
+              if (pOther > 0) {
+                var cOther = (CURRENCY_COST_EX.transmute / pOther) + CURRENCY_COST_EX.ess_greater;
+                pushPath({
+                  id: 'ess_g_combo_' + gEss.group,
+                  title: 'Magic Roll + ' + ess.greater.name + ' Anchor',
+                  badges: [{ t: 'ESSENCE ANCHOR', c: 'b-amber' }],
+                  steps: [
+                    { lbl: '1. Transmute → hit ' + gOther.fam.slot + ' (' + fmtPct(pOther * 100) + ')', cls: '' },
+                    { lbl: '2. ' + ess.greater.name + ' (100% ' + gEss.fam.slot + ')', cls: 'sp-ess' }
+                  ],
+                  prob: pOther * pEssRoll,
+                  estCostEx: cOther / Math.max(1e-6, pEssRoll),
+                  note: 'Lock the harder modifier first on a Magic base, then deterministically add the second mod via Greater Essence!',
+                  loadToolTab: 'orbs',
+                  loadToolId: 'transmute',
+                  loadOmens: []
+                });
+              }
+            }
+          }
+
+          // Perfect Essence (Rare strip 1 + 100% T1)
+          if (ess.perfect && (!gEss.minVal || ess.perfect.max >= gEss.minVal)) {
+            var pPerfRoll = !gEss.minVal || ess.perfect.min >= gEss.minVal ? 1 : Math.min(1, (ess.perfect.max - gEss.minVal + 1) / Math.max(1, ess.perfect.max - ess.perfect.min + 1));
+            var cryOmen = gEss.fam.slot === 'Suffix' ? 'omen_dex_cry' : 'omen_sin_cry';
+            var costPerf = CURRENCY_COST_EX.ess_perfect + CURRENCY_COST_EX[cryOmen];
+            if (others.length === 0 && (state.pathStart === 'current' && baseItem.rarity === 'Rare')) {
+              pushPath({
+                id: 'ess_p_cur_' + gEss.group,
+                title: ess.perfect.name + ' + Crystallisation Omen',
+                badges: [{ t: 'T1 DETERMINISTIC', c: 'b-amber' }],
+                steps: [
+                  { lbl: '1. ' + ess.perfect.name + ' + ' + (cryOmen === 'omen_dex_cry' ? 'Dextral' : 'Sinistral') + ' Crystallisation', cls: 'sp-ess' }
+                ],
+                prob: pPerfRoll,
+                estCostEx: costPerf / Math.max(1e-6, pPerfRoll),
+                note: 'Strips an unwanted ' + gEss.fam.slot + ' and guarantees T1 (' + ess.perfect.min + '–' + ess.perfect.max + ') without touching the opposite slot.',
+                loadToolTab: 'essences',
+                loadToolId: ess.perfect.id,
+                loadOmens: [cryOmen]
+              });
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------
+      // PATH 5: Abyssal Bone + Well of Souls (2x3 Abyssal Echoes!)
+      // -------------------------------------------------------------
+      if (baseItem.boneGroup && baseItem.boneGroup !== 'none' && baseItem.allowRare !== false) {
+        missing.forEach(function (gAb) {
+          if (gAb.source === 'blood') return;
+          var othersAb = missing.filter(function (x) { return x.group !== gAb.group; });
+          var faction = gAb.fam.faction || null;
+          var factionOmen = faction === 'Amanamu' ? 'omen_liege' : (faction === 'Ulaman' ? 'omen_sovereign' : (faction === 'Kurgal' ? 'omen_blackblooded' : null));
+          var necOmen = gAb.fam.slot === 'Prefix' ? 'omen_sin_nec' : 'omen_dex_nec';
+
+          [false, true].forEach(function (isAncient) {
+            var bId = boneToolIdFor(baseItem.boneGroup, isAncient);
+            var bTool = getTool(bId);
+            var hAb = cloneItem(baseItem);
+            hAb.rarity = 'Rare';
+            othersAb.forEach(function (o) {
+              if (!hAb.mods.some(function (m) { return m.group === o.group; })) {
+                hAb.mods.push({ group: o.group, slot: o.fam.slot, tags: o.fam.tags });
+              }
+            });
+            var pEcho = wellOfSoulsHitProb(hAb, gAb, bTool.minLvl, gAb.fam.slot, faction, true);
+            if (pEcho <= 0) return;
+
+            var omList = [necOmen, 'omen_echoes'];
+            if (factionOmen) omList.push(factionOmen);
+            var boneAttemptCost = CURRENCY_COST_EX[bTool.costKey] + CURRENCY_COST_EX[necOmen] + CURRENCY_COST_EX.omen_echoes + (factionOmen ? CURRENCY_COST_EX[factionOmen] : 0);
+            var resetCost = CURRENCY_COST_EX.annul + CURRENCY_COST_EX.omen_light;
+
+            if (othersAb.length === 0) {
+              // Single missing mod -> Desecrate + Well of Souls (retry with Omen of Light + Annul if missed)
+              var expectedAbCost = boneAttemptCost + ((1 - pEcho) / pEcho) * (boneAttemptCost + resetCost);
+              pushPath({
+                id: 'abyss_' + bId + '_' + gAb.group,
+                title: bTool.name + ' + Well of Souls (2×3 Echoes)',
+                badges: [{ t: 'ABYSS WELL', c: 'b-abyss' }],
+                steps: [
+                  { lbl: '1. ' + bTool.name + ' + ' + (gAb.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Nec.' + (factionOmen ? ' + ' + faction : ''), cls: 'sp-abyss' },
+                  { lbl: '2. Reveal 2×3 (Abyssal Echoes: ' + fmtPct(pEcho * 100) + ')', cls: 'sp-abyss' },
+                  { lbl: 'If miss: Omen of Light + Annul → repeat', cls: '' }
+                ],
+                prob: pEcho,
+                estCostEx: expectedAbCost,
+                note: '3-choice Well of Souls with Abyssal Echoes gives ' + fmtPct(pEcho * 100) + ' per reveal; Omen of Light safely strips misses without bricking your other mods.',
+                loadToolTab: 'abyss',
+                loadToolId: bId,
+                loadOmens: omList
+              });
+            } else if (othersAb.length === 1 && othersAb[0].source === 'standard' && state.pathStart === 'blank') {
+              // 2-mod goal from Blank: roll Other on Magic base -> Regal -> Abyssal Bone + Echoes for gAb!
+              var gFirst = othersAb[0];
+              var hB0 = makeBlankItem(baseItem.baseId, baseItem.ilvl);
+              var pFirst = singleRollHitProb(hB0, gFirst, 1, null, null, 'Magic', null);
+              if (pFirst > 0) {
+                var baseSetupCost = (CURRENCY_COST_EX.transmute / pFirst) + CURRENCY_COST_EX.regal;
+                // Cheap retry: either buy new base or Light+Annul — pick cheaper!
+                var retryCost = Math.min(baseSetupCost, resetCost);
+                var totalAb2 = baseSetupCost + boneAttemptCost + ((1 - pEcho) / pEcho) * (boneAttemptCost + retryCost);
+                pushPath({
+                  id: 'abyss_2mod_' + bId + '_' + gAb.group,
+                  title: 'Magic Roll → Regal → ' + bTool.name + ' (2×3 Well)',
+                  badges: [{ t: 'ABYSS FINISH', c: 'b-abyss' }],
+                  steps: [
+                    { lbl: '1. Transmute → ' + gFirst.fam.slot + ' (' + fmtPct(pFirst * 100) + ')', cls: '' },
+                    { lbl: '2. Regal to Rare', cls: '' },
+                    { lbl: '3. ' + bTool.name + ' + Echoes (' + fmtPct(pEcho * 100) + ')', cls: 'sp-abyss' }
+                  ],
+                  prob: pEcho,
+                  estCostEx: totalAb2,
+                  note: 'Isolates ' + gFirst.fam.slot + ' cheaply on a Magic base, then finishes ' + gAb.fam.slot + ' with 2×3 Well of Souls odds (retrying via ' + (retryCost === resetCost ? 'Omen of Light' : 'fresh base') + ').',
+                  loadToolTab: 'orbs',
+                  loadToolId: 'transmute',
+                  loadOmens: []
+                });
+              }
+            }
+          });
+        });
+      }
+
+      // -------------------------------------------------------------
+      // PATH 6: Chaos + Sinistral/Dextral Erasure (on Current Rare Item)
+      // -------------------------------------------------------------
+      if (state.pathStart === 'current' && baseItem.rarity === 'Rare' && baseItem.allowRare !== false && stdMissing.length > 0) {
+        var gCh = stdMissing[0];
+        var eraOmen = gCh.fam.slot === 'Prefix' ? 'omen_sin_era' : 'omen_dex_era';
+        var remCheck = baseItem.mods.filter(function (m) { return !m.fractured && m.slot === gCh.fam.slot && !goals.some(function (gg) { return gg.group === m.group; }); });
+        if (remCheck.length > 0) {
+          var hCh = cloneItem(baseItem);
+          hCh.mods = hCh.mods.filter(function (m) { return m.id !== remCheck[0].id; });
+          ['chaos', 'chaos_g', 'chaos_p'].forEach(function (cid) {
+            var ct = getTool(cid);
+            var pCh = singleRollHitProb(hCh, gCh, ct.minLvl, null, null, 'Rare', null);
+            if (pCh > 0) {
+              var cCh = CURRENCY_COST_EX[cid] + CURRENCY_COST_EX[eraOmen];
+              pushPath({
+                id: 'chaos_era_' + cid,
+                title: ct.name + ' + ' + (gCh.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Erasure',
+                badges: [{ t: 'DECRAFT + ROLL', c: 'b-rose' }],
+                steps: [{ lbl: '1. ' + ct.name + ' + ' + (gCh.fam.slot === 'Prefix' ? 'Sinistral' : 'Dextral') + ' Erasure', cls: '' }],
+                prob: pCh,
+                estCostEx: cCh / pCh,
+                note: 'Strips an unwanted ' + gCh.fam.slot + ' while protecting the opposite slot (' + fmtCost(cCh) + '/try).',
+                loadToolTab: 'orbs',
+                loadToolId: cid,
+                loadOmens: [eraOmen]
+              });
+            }
+          });
+        }
+      }
+
+      // -------------------------------------------------------------
+      // PATH 7: Sanguar Bloodvial (if any target is a Bloodmark suffix)
+      // -------------------------------------------------------------
+      var bloodGoal = missing.find(function (g) { return g.source === 'blood'; });
+      if (bloodGoal) {
+        var bPool = BLOODMARK_POOLS[bloodGoal.bloodToolId] || [];
+        var bTot = bPool.reduce(function (a, f) { return a + f.tiers[0].w; }, 0);
+        var pBlood = bTot > 0 ? (bloodGoal.fam.tiers[0].w / bTot) : 0;
+        if (pBlood > 0) {
+          pushPath({
+            id: 'blood_' + bloodGoal.group,
+            title: bloodGoal.bloodToolName + ' → Reforging Bench',
+            badges: [{ t: 'BLOODMARK', c: 'b-forge' }],
+            steps: [
+              { lbl: '1. Mark any non-fractured Suffix with ' + bloodGoal.bloodToolName, cls: 'sp-forge' },
+              { lbl: '2. Reforge Bench (' + fmtPct(pBlood * 100) + ' Fractured Bloodmark)', cls: 'sp-forge' }
+            ],
+            prob: pBlood,
+            estCostEx: CURRENCY_COST_EX.bloodvial / pBlood,
+            note: 'Replaces a chosen Suffix with a Fractured Sanguar Bloodmark suffix at the Reforging Bench.',
+            loadToolTab: 'forgemarks',
+            loadToolId: bloodGoal.bloodToolId,
+            loadOmens: []
+          });
+        }
+      }
+
+      // Sort paths
+      if (state.pathSort === 'odds') {
+        paths.sort(function (a, b) { return b.prob - a.prob || a.estCostEx - b.estCostEx; });
+      } else {
+        paths.sort(function (a, b) { return a.estCostEx - b.estCostEx || b.prob - a.prob; });
+      }
+
+      // Mark CHEAPEST and HIGHEST ODDS badges
+      if (paths.length > 1) {
+        var cheapest = paths.reduce(function (a, b) { return b.estCostEx < a.estCostEx ? b : a; });
+        var bestOdds = paths.reduce(function (a, b) { return b.prob > a.prob ? b : a; });
+        cheapest.isBest = true;
+        if (!cheapest.badges.some(function (x) { return x.t === 'CHEAPEST'; })) cheapest.badges.unshift({ t: 'CHEAPEST', c: 'b-green' });
+        if (bestOdds !== cheapest && !bestOdds.badges.some(function (x) { return x.t === 'HIGHEST ODDS'; })) bestOdds.badges.unshift({ t: 'HIGHEST ODDS', c: 'b-cyan' });
+      } else if (paths.length === 1) {
+        paths[0].isBest = true;
+      }
+      return paths.slice(0, 8);
+    }
+
+    var goalDropIdx = -1;
+    var goalDropItems = [];
+    function renderGoalSearchDrop(rawQ) {
+      var drop = document.getElementById('cr_goalDrop');
+      if (!drop || !state.item) return;
+      var q = String(rawQ || '').trim().toLowerCase();
+      var chosenSet = new Set(state.pathGoals.map(function (g) { return g.group; }));
+      var words = q.split(/\s+/).filter(Boolean);
+      var all = getAllFamiliesForItem(state.item).filter(function (entry) {
+        if (chosenSet.has(entry.fam.group)) return false;
+        var txt = (entry.fam.label + ' ' + entry.fam.slot + ' ' + (entry.fam.tags || []).join(' ')).toLowerCase();
+        return !words.length || words.every(function (w) { return txt.indexOf(w) !== -1; });
+      });
+      goalDropItems = all.slice(0, 35);
+      goalDropIdx = goalDropItems.length ? 0 : -1;
+
+      if (!goalDropItems.length) {
+        drop.innerHTML = '<div class="cr-bs-empty">No matching modifiers on ' + esc(state.item.itemClass) + '.</div>';
+      } else {
+        drop.innerHTML = goalDropItems.map(function (e, i) {
+          var qInfo = getGoalQualifyingWeight(e.fam, state.item.ilvl, 1, 0);
+          var srcTag = e.source === 'abyss' ? '<span class="badge b-abyss" style="font-size:8px;">ABYSS</span>'
+            : (e.source === 'blood' ? '<span class="badge b-forge" style="font-size:8px;">BLOOD</span>' : '');
+          var maxTxt = qInfo.maxRoll > 0 ? '<span class="mono" style="font-size:9px;color:var(--dim);">max ' + qInfo.maxRoll + '</span>' : '';
+          return '<button type="button" class="pr-ms-opt' + (i === goalDropIdx ? ' active' : '') + '" data-idx="' + i + '">' +
+            '<span class="trunc"><span class="badge ' + (e.fam.slot === 'Prefix' ? 'b-cyan' : 'b-green') + '" style="font-size:8px;margin-right:4px;">' + e.fam.slot[0] + '</span>' + srcTag + ' ' + esc(e.fam.label) + '</span>' +
+            maxTxt +
+          '</button>';
+        }).join('');
+        drop.querySelectorAll('.pr-ms-opt').forEach(function (btn) {
+          btn.addEventListener('mousedown', function (ev) {
+            ev.preventDefault();
+            var picked = goalDropItems[Number(btn.dataset.idx)];
+            if (picked) addGoalToPlanner(picked);
+          });
+        });
+      }
+      drop.classList.remove('hidden');
+    }
+
+    function addGoalToPlanner(entry) {
+      if (!entry || !entry.fam) return;
+      if (state.pathGoals.length >= 3) { toast('Up to 3 target modifiers supported at once'); return; }
+      if (state.pathGoals.some(function (g) { return g.group === entry.fam.group; })) return;
+      state.pathGoals.push({ group: entry.fam.group, minVal: '' });
+      var inp = document.getElementById('cr_goalSearchIn');
+      var drop = document.getElementById('cr_goalDrop');
+      if (inp) inp.value = '';
+      if (drop) drop.classList.add('hidden');
+      renderPathsPane();
+    }
+
+    function renderPathsPane() {
+      var oddsPane = document.getElementById('cr_oddsPane');
+      var pathsPane = document.getElementById('cr_pathsPane');
+      var isPaths = state.rightMode === 'paths';
+      if (oddsPane) oddsPane.classList.toggle('hidden', isPaths);
+      if (pathsPane) pathsPane.classList.toggle('hidden', !isPaths);
+      document.querySelectorAll('.cr-rmode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.rm === state.rightMode); });
+      document.querySelectorAll('.cr-pstart-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.ps === state.pathStart); });
+      document.querySelectorAll('.cr-psort-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.pso === state.pathSort); });
+      if (!isPaths || !state.item) return;
+
+      // Filter out any goals that don't exist on the newly selected item class
+      var allFams = getAllFamiliesForItem(state.item);
+      var validMap = {};
+      allFams.forEach(function (e) { validMap[e.fam.group] = e; });
+      state.pathGoals = state.pathGoals.filter(function (g) { return !!validMap[g.group]; });
+
+      var gList = document.getElementById('cr_goalList');
+      if (!state.pathGoals.length) {
+        gList.innerHTML = '<div class="cr-empty-box" style="padding:10px;">Add 1&ndash;3 desired modifiers above (or click <strong>Import &#9733; Targets</strong>) to see ranked crafting routes, hit odds, and live cost.</div>';
+      } else {
+        gList.innerHTML = state.pathGoals.map(function (g, idx) {
+          var ent = validMap[g.group];
+          var fam = ent.fam;
+          var q = getGoalQualifyingWeight(fam, state.item.ilvl, 1, Number(g.minVal) || 0);
+          var warnHtml = '';
+          if (q.impossibleAtIlvl) warnHtml = '<div class="cr-goal-warn">⚠ Requires higher iLvl than ' + state.item.ilvl + '.</div>';
+          else if (q.exceedsMax) warnHtml = '<div class="cr-goal-warn">⚠ Max roll on ' + esc(state.item.itemClass) + ' at iLvl ' + state.item.ilvl + ' is <strong>' + q.maxRoll + '</strong> — lower min value to see paths.</div>';
+          return '<div class="cr-goal-chip">' +
+            '<div class="cr-goal-chip-top">' +
+              '<span style="font-size:11.5px;font-weight:700;color:#ecfdf5;display:inline-flex;align-items:center;gap:5px;min-width:0;">' +
+                '<span class="badge ' + (fam.slot === 'Prefix' ? 'b-cyan' : 'b-green') + '">' + fam.slot[0] + '</span>' +
+                '<span class="trunc">' + esc(fam.label) + '</span>' +
+              '</span>' +
+              '<button type="button" class="mod-del-btn cr-g-del" data-idx="' + idx + '" title="Remove target">&times;</button>' +
+            '</div>' +
+            '<div class="cr-goal-chip-bot">' +
+              '<span>Min value (optional):</span>' +
+              '<input type="number" step="any" min="0" class="input cr-goal-val-in" data-idx="' + idx + '" value="' + esc(g.minVal) + '" placeholder="any" />' +
+              '<span>Max at iLvl ' + state.item.ilvl + ': <strong>' + q.maxRoll + '</strong></span>' +
+            '</div>' +
+            warnHtml +
+          '</div>';
+        }).join('');
+        gList.querySelectorAll('.cr-g-del').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.pathGoals.splice(Number(b.dataset.idx), 1);
+            renderPathsPane();
+          });
+        });
+        gList.querySelectorAll('.cr-goal-val-in').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var g = state.pathGoals[Number(inp.dataset.idx)];
+            if (g) { g.minVal = inp.value; renderPathCardsOnly(); }
+          });
+        });
+      }
+      renderPathCardsOnly();
+    }
+
+    function renderPathCardsOnly() {
+      var paths = computeCraftPaths();
+      var cntBadge = document.getElementById('cr_pathsCountBadge');
+      if (cntBadge) cntBadge.textContent = paths.length + ' path' + (paths.length === 1 ? '' : 's');
+      var listEl = document.getElementById('cr_pathList');
+      if (!listEl) return;
+      if (!state.pathGoals.length) {
+        listEl.innerHTML = '';
+        return;
+      }
+      if (!paths.length) {
+        listEl.innerHTML = '<div class="cr-empty-box">No legal crafting paths found for this combination at iLvl ' + state.item.ilvl + '. Check the amber warning above (raise iLvl or lower min roll).</div>';
+        return;
+      }
+      listEl.innerHTML = paths.map(function (p, i) {
+        var bHtml = (p.badges || []).map(function (b) { return '<span class="badge ' + b.c + '">' + esc(b.t) + '</span>'; }).join('');
+        var sHtml = p.steps.map(function (st, si) {
+          return (si > 0 ? '<span class="cr-step-arrow">&rarr;</span>' : '') + '<span class="cr-step-pill ' + (st.cls || '') + '">' + esc(st.lbl) + '</span>';
+        }).join('');
+        return '<div class="cr-path-card' + (p.isBest ? ' is-best' : '') + '">' +
+          '<div class="cr-path-head"><span class="cr-path-title">' + esc(p.title) + '</span><span class="grp" style="gap:4px;">' + bHtml + '</span></div>' +
+          '<div class="cr-path-steps">' + sHtml + '</div>' +
+          '<div class="cr-path-metrics">' +
+            '<div class="cr-pm-cell"><span class="cr-pm-lbl">Hit Chance</span><span class="cr-pm-val" style="color:var(--emerald);">' + fmtPct(p.prob * 100) + '</span></div>' +
+            '<div class="cr-pm-cell"><span class="cr-pm-lbl">Avg / 90% Tries</span><span class="cr-pm-val">' + (p.avgTries >= 10 ? p.avgTries.toFixed(1) : p.avgTries.toFixed(2)) + ' / ' + p.tries90 + '</span></div>' +
+            '<div class="cr-pm-cell"><span class="cr-pm-lbl">Est. Total Cost</span><span class="cr-pm-val" style="color:var(--amber);">' + fmtCost(p.estCostEx) + '</span></div>' +
+          '</div>' +
+          '<div class="cr-path-note">' + esc(p.note) + '</div>' +
+          '<div class="cr-path-foot">' +
+            '<span class="mono" style="font-size:9.5px;color:var(--dim);">Live FX synced</span>' +
+            '<button type="button" class="btn btn-xs btn-cyan cr-load-path" data-pidx="' + i + '">Load Step 1 &rarr;</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      listEl.querySelectorAll('.cr-load-path').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = paths[Number(btn.dataset.pidx)];
+          if (!p) return;
+          if (state.pathStart === 'blank' && state.item.rarity !== 'Normal') {
+            state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
+            state.item = makeBlankItem(state.item.baseId, state.item.ilvl);
+          }
+          state.toolTab = p.loadToolTab || 'orbs';
+          state.selectedToolId = p.loadToolId || 'transmute';
+          state.activeOmens = new Set(p.loadOmens || []);
+          // Also star the goal groups in Live Odds
+          state.targetGroups = new Set(state.pathGoals.map(function (g) { return g.group; }));
+          state.rightMode = 'odds';
+          renderAll(true);
+          toast('Armed Step 1: ' + p.title);
+        });
+      });
+    }
+
     function renderLog() {
       var el = document.getElementById('cr_craftLog');
       if (!state.log.length) { el.innerHTML = '<div style="font-size:11px;color:var(--dim);padding:6px;">No crafts executed yet.</div>'; return; }
@@ -7261,7 +8770,7 @@
         return '<div class="cr-log-item ' + l.kind + '"><span>' + esc(l.text) + '</span><span style="color:var(--dim);flex-shrink:0;">' + esc(l.t) + '</span></div>';
       }).join('');
     }
-    function renderAll(keepEmptyTab) { renderToolbox(keepEmptyTab); renderItemAndPreview(); }
+    function renderAll(keepEmptyTab) { renderToolbox(keepEmptyTab); renderItemAndPreview(); renderPathsPane(); }
 
     // ==================== PASTE PARSER ====================
     function parsePastedItem(raw) {
@@ -7532,19 +9041,103 @@
         toast('Reset default weights'); renderAll();
       });
 
+      // Craft Paths Planner Events (WCTa1.0.3)
+      document.querySelectorAll('.cr-rmode-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.rightMode = b.dataset.rm;
+          if (state.rightMode === 'paths' && !state.pathGoals.length && state.targetGroups.size) {
+            var allF = getAllFamiliesForItem(state.item);
+            state.targetGroups.forEach(function (grp) {
+              if (state.pathGoals.length < 3 && allF.some(function (e) { return e.fam.group === grp; })) {
+                state.pathGoals.push({ group: grp, minVal: '' });
+              }
+            });
+          }
+          renderPathsPane();
+        });
+      });
+      document.querySelectorAll('.cr-pstart-btn').forEach(function (b) {
+        b.addEventListener('click', function () { state.pathStart = b.dataset.ps; renderPathsPane(); });
+      });
+      document.querySelectorAll('.cr-psort-btn').forEach(function (b) {
+        b.addEventListener('click', function () { state.pathSort = b.dataset.pso; renderPathsPane(); });
+      });
+      var gIn = document.getElementById('cr_goalSearchIn');
+      var gDrop = document.getElementById('cr_goalDrop');
+      if (gIn && gDrop) {
+        gIn.addEventListener('focus', function () { renderGoalSearchDrop(gIn.value); });
+        gIn.addEventListener('input', function () { renderGoalSearchDrop(gIn.value); });
+        gIn.addEventListener('keydown', function (e) {
+          if (gDrop.classList.contains('hidden')) {
+            if (e.key === 'ArrowDown') { renderGoalSearchDrop(gIn.value); e.preventDefault(); }
+            return;
+          }
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (goalDropItems.length) {
+              goalDropIdx = (goalDropIdx + 1) % goalDropItems.length;
+              gDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === goalDropIdx); });
+              var a1 = gDrop.querySelector('.pr-ms-opt.active'); if (a1) a1.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (goalDropItems.length) {
+              goalDropIdx = (goalDropIdx - 1 + goalDropItems.length) % goalDropItems.length;
+              gDrop.querySelectorAll('.pr-ms-opt').forEach(function (el, idx) { el.classList.toggle('active', idx === goalDropIdx); });
+              var a2 = gDrop.querySelector('.pr-ms-opt.active'); if (a2) a2.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (goalDropIdx >= 0 && goalDropItems[goalDropIdx]) addGoalToPlanner(goalDropItems[goalDropIdx]);
+          } else if (e.key === 'Escape') {
+            gDrop.classList.add('hidden'); gIn.blur();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!gIn.contains(e.target) && !gDrop.contains(e.target)) gDrop.classList.add('hidden');
+        });
+      }
+      var btnImpStars = document.getElementById('cr_btnImportStars');
+      if (btnImpStars) {
+        btnImpStars.addEventListener('click', function () {
+          var allF = getAllFamiliesForItem(state.item);
+          var added = 0;
+          state.targetGroups.forEach(function (grp) {
+            if (state.pathGoals.length < 3 && !state.pathGoals.some(function (g) { return g.group === grp; }) && allF.some(function (e) { return e.fam.group === grp; })) {
+              state.pathGoals.push({ group: grp, minVal: '' });
+              added++;
+            }
+          });
+          renderPathsPane();
+          toast(added ? ('Imported ' + added + ' starred target(s)') : 'Starred targets already added (or none starred)');
+        });
+      }
+      var btnClrG = document.getElementById('cr_btnClearGoals');
+      if (btnClrG) btnClrG.addEventListener('click', function () { state.pathGoals = []; renderPathsPane(); });
+
+      var btnReloadPools = document.getElementById('cr_reloadOnlinePoolsBtn');
+      if (btnReloadPools) {
+        btnReloadPools.addEventListener('click', async function () {
+          var ok = await loadExternalModPools(true);
+          if (ok) document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(state.item.itemClass), null, 2);
+        });
+      }
+
+      loadCachedModPools();
       loadFoeBanePreset();
+      loadExternalModPools(false);
     }
 
 
     // ==================== LIVE PRICE SYNC & INTEGRATION BRIDGE ====================
-    function syncLivePrices(currencies, fx, isLive) {
+    function syncLivePrices(currencies, fx, isLive, extraCraft) {
       if (fx && fx.cInEx > 0 && fx.divInEx > 0) {
         FX.exPerC = fx.cInEx;
         FX.exPerDiv = fx.divInEx;
       }
       var fxBadge = document.getElementById('cr_fxBadge');
+      var byId = {}, bySlug = {}, byName = {};
       if (Array.isArray(currencies) && currencies.length) {
-        var byId = {}, bySlug = {}, byName = {};
         currencies.forEach(function (c) {
           if (!c || !c.sources || !c.sources.length) return;
           var ns = c.sources.find(function (s) { return String(s.name || '').toLowerCase().indexOf('poe.ninja') !== -1; }) || c.sources[0];
@@ -7554,46 +9147,101 @@
           if (c.ninjaSlug) bySlug[String(c.ninjaSlug).toLowerCase()] = exVal;
           byName[String(c.name || '').toLowerCase()] = exVal;
         });
-        var mapKeys = {
-          divine: byId.DIV,
-          chaos: byId.C,
-          exalt: byId.EX || 1,
-          annul: byId.ANNUL,
-          exalt_p: byId.PEX || bySlug['perfect-exalted-orb'],
-          exalt_g: bySlug['greater-exalted-orb'],
-          chaos_p: byId.PCA || bySlug['perfect-chaos-orb'],
-          chaos_g: bySlug['greater-chaos-orb'],
-          fracture: byId.FRACT || bySlug['fracturing-orb'],
-          vaal: byId.VAAL || bySlug['vaal'],
-          alchemy: bySlug['alchemy'] || bySlug['alch'],
-          regal: bySlug['regal'],
-          regal_p: bySlug['perfect-regal-orb'],
-          transmute: bySlug['transmutation'],
-          transmute_p: bySlug['perfect-orb-of-transmutation'],
-          augment: bySlug['augmentation'],
-          augment_p: bySlug['perfect-orb-of-augmentation'],
-          artificer: bySlug['artificers-orb'],
-          omen_whittle: bySlug['omen-of-whittling'] || byName['omen of whittling'],
-          omen_sin_era: bySlug['omen-of-sinistral-erasure'] || byName['omen of sinistral erasure'],
-          omen_dex_era: bySlug['omen-of-dextral-erasure'] || byName['omen of dextral erasure'],
-          omen_sin_ann: bySlug['omen-of-sinistral-annulment'] || byName['omen of sinistral annulment'],
-          omen_dex_ann: bySlug['omen-of-dextral-annulment'] || byName['omen of dextral annulment'],
-          omen_gr_ann: bySlug['omen-of-greater-annulment'] || byName['omen of greater annulment'],
-          omen_sin_ex: bySlug['omen-of-sinistral-exaltation'] || byName['omen of sinistral exaltation'],
-          omen_dex_ex: bySlug['omen-of-dextral-exaltation'] || byName['omen of dextral exaltation'],
-          omen_gr_ex: bySlug['omen-of-greater-exaltation'] || byName['omen of greater exaltation'],
-          omen_light: bySlug['omen-of-light'] || byName['omen of light'],
-          omen_echoes: bySlug['omen-of-abyssal-echoes'] || byName['omen of abyssal echoes']
-        };
-        Object.keys(mapKeys).forEach(function (k) {
-          if (Number.isFinite(mapKeys[k]) && mapKeys[k] > 0) CURRENCY_COST_EX[k] = mapKeys[k];
-        });
       }
+      if (extraCraft) {
+        if (extraCraft.bySlug) Object.keys(extraCraft.bySlug).forEach(function (k) { bySlug[k] = extraCraft.bySlug[k]; });
+        if (extraCraft.byName) Object.keys(extraCraft.byName).forEach(function (k) { byName[k] = extraCraft.byName[k]; });
+      }
+      function lookup() {
+        for (var i = 0; i < arguments.length; i++) {
+          var k = String(arguments[i] || '').toLowerCase();
+          if (bySlug[k] > 0) return bySlug[k];
+          if (byName[k] > 0) return byName[k];
+        }
+        return undefined;
+      }
+      function avgMatches(re) {
+        var vals = [];
+        Object.keys(byName).forEach(function (nm) { if (re.test(nm) && byName[nm] > 0) vals.push(byName[nm]); });
+        if (!vals.length) return undefined;
+        vals.sort(function (a, b) { return a - b; });
+        return vals[Math.floor(vals.length / 2)];
+      }
+      var mapKeys = {
+        divine: byId.DIV,
+        chaos: byId.C,
+        exalt: byId.EX || 1,
+        annul: byId.ANNUL,
+        exalt_p: byId.PEX || lookup('perfect-exalted-orb', 'perfect exalted orb'),
+        exalt_g: lookup('greater-exalted-orb', 'greater exalted orb'),
+        chaos_p: byId.PCA || lookup('perfect-chaos-orb', 'perfect chaos orb'),
+        chaos_g: lookup('greater-chaos-orb', 'greater chaos orb'),
+        fracture: byId.FRACT || lookup('fracturing-orb', 'fracturing orb'),
+        vaal: byId.VAAL || lookup('vaal', 'vaal orb'),
+        alchemy: lookup('alchemy', 'alch', 'orb of alchemy'),
+        regal: lookup('regal', 'regal orb'),
+        regal_p: lookup('perfect-regal-orb', 'perfect regal orb'),
+        transmute: lookup('transmutation', 'orb of transmutation'),
+        transmute_p: lookup('perfect-orb-of-transmutation', 'perfect orb of transmutation'),
+        augment: lookup('augmentation', 'orb of augmentation'),
+        augment_p: lookup('perfect-orb-of-augmentation', 'perfect orb of augmentation'),
+        artificer: lookup('artificers-orb', "artificer's orb"),
+        // Essences (poe.ninja Essences)
+        ess_abyss: lookup('essence-of-the-abyss', 'essence of the abyss'),
+        ess_greater: lookup('greater-essence-of-haste', 'greater essence of haste', 'greater essence of sorcery') || avgMatches(/^greater essence of /i),
+        ess_perfect: lookup('perfect-essence-of-haste', 'perfect essence of haste', 'perfect essence of sorcery') || avgMatches(/^perfect essence of /i),
+        // Abyssal Bones (poe.ninja Abyss)
+        bone_gnawed: lookup('gnawed-jawbone', 'gnawed jawbone', 'gnawed rib', 'gnawed collarbone') || avgMatches(/^gnawed (jawbone|rib|collarbone)/i),
+        bone_preserved: lookup('preserved-jawbone', 'preserved jawbone', 'preserved rib', 'preserved collarbone') || avgMatches(/^preserved (jawbone|rib|collarbone)/i),
+        bone_ancient: lookup('ancient-jawbone', 'ancient jawbone', 'ancient rib', 'ancient collarbone') || avgMatches(/^ancient (jawbone|rib|collarbone)/i),
+        // Forgemarks & Bloodvials (poe.ninja Forgemarks)
+        fm_base: lookup('crimson-iron', 'crimson iron', 'scarlet hide', 'vermilion gold'),
+        fm_greater: lookup('sanguine-iron', 'sanguine iron', 'greater scarlet hide'),
+        fm_perfect: lookup('perfect-crimson-iron', 'perfect crimson iron'),
+        fm_upgrade: lookup('crimson-copper', 'crimson copper', 'crimson leather', 'crimson silver'),
+        bloodvial: lookup('bloodvial-of-komaki', 'bloodvial of komaki', 'bloodvial of eldra') || avgMatches(/^bloodvial of /i),
+        // Runes & Soul Cores
+        rune: lookup('greater-iron-rune', 'greater iron rune', 'iron rune') || avgMatches(/rune$/i),
+        rune_rare: lookup('soul-core-of-azcapa', 'soul core of azcapa', 'soul core of citaqualotl') || avgMatches(/^soul core of /i),
+        // Ritual & Abyss Omens (poe.ninja Ritual)
+        omen_whittle: lookup('omen-of-whittling', 'omen of whittling'),
+        omen_sin_era: lookup('omen-of-sinistral-erasure', 'omen of sinistral erasure'),
+        omen_dex_era: lookup('omen-of-dextral-erasure', 'omen of dextral erasure'),
+        omen_sin_ann: lookup('omen-of-sinistral-annulment', 'omen of sinistral annulment'),
+        omen_dex_ann: lookup('omen-of-dextral-annulment', 'omen of dextral annulment'),
+        omen_gr_ann: lookup('omen-of-greater-annulment', 'omen of greater annulment'),
+        omen_sin_ex: lookup('omen-of-sinistral-exaltation', 'omen of sinistral exaltation'),
+        omen_dex_ex: lookup('omen-of-dextral-exaltation', 'omen of dextral exaltation'),
+        omen_gr_ex: lookup('omen-of-greater-exaltation', 'omen of greater exaltation'),
+        omen_hom_ex: lookup('omen-of-homogenising-exaltation', 'omen of homogenising exaltation'),
+        omen_sin_cor: lookup('omen-of-sinistral-coronation', 'omen of sinistral coronation'),
+        omen_dex_cor: lookup('omen-of-dextral-coronation', 'omen of dextral coronation'),
+        omen_hom_cor: lookup('omen-of-homogenising-coronation', 'omen of homogenising coronation'),
+        omen_sin_cry: lookup('omen-of-sinistral-crystallisation', 'omen of sinistral crystallisation'),
+        omen_dex_cry: lookup('omen-of-dextral-crystallisation', 'omen of dextral crystallisation'),
+        omen_sanct: lookup('omen-of-sanctification', 'omen of sanctification'),
+        omen_corrupt: lookup('omen-of-corruption', 'omen of corruption'),
+        omen_sin_nec: lookup('omen-of-sinistral-necromancy', 'omen of sinistral necromancy'),
+        omen_dex_nec: lookup('omen-of-dextral-necromancy', 'omen of dextral necromancy'),
+        omen_light: lookup('omen-of-light', 'omen of light'),
+        omen_echoes: lookup('omen-of-abyssal-echoes', 'omen of abyssal echoes'),
+        omen_liege: lookup('omen-of-the-liege', 'omen of the liege'),
+        omen_sovereign: lookup('omen-of-the-sovereign', 'omen of the sovereign'),
+        omen_blackblooded: lookup('omen-of-the-blackblooded', 'omen of the blackblooded'),
+        omen_putref: lookup('omen-of-putrefaction', 'omen of putrefaction')
+      };
+      var liveCraftCount = 0;
+      Object.keys(mapKeys).forEach(function (k) {
+        if (Number.isFinite(mapKeys[k]) && mapKeys[k] > 0) {
+          CURRENCY_COST_EX[k] = mapKeys[k];
+          liveCraftCount++;
+        }
+      });
       if (fxBadge) {
-        fxBadge.textContent = isLive ? 'LIVE FX' : 'Seed FX';
+        fxBadge.textContent = isLive ? ('LIVE FX (' + liveCraftCount + ')') : 'Seed FX';
         fxBadge.className = 'badge ' + (isLive ? 'b-green' : 'b-slate');
       }
-      if (state.item) renderAll();
+      if (state.item) renderAll(true);
     }
 
     function importRawItem(raw) {
