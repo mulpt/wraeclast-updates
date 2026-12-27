@@ -1,6 +1,7 @@
 {
-  "version": "7.6.1",
+  "version": "7.6.0",
+  "displayVersion": "WCTa1.0.1",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "",
-  "notes": "Initial OTA UI sync \u2014 click Update Now to apply in 1 second!"
+  "sha256": "0b11041c05f2e1bcbfab066bad55d071c5cf156f1913fa8142d8e2bcadcdaab5",
+  "notes": "WCTa1.0.1 \u2014 Instant Crafter base search, eligible-only tools & omens (+ Show all toggle), and full PoE 2 categories (Sceptres, Maces, Spears, Jewels, Flasks, Charms, Waystones)."
 }

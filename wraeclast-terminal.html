@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wraeclast Terminal — PoE 2 Market, Item Pricer &amp; Crafter</title>
+  <title>Wraeclast Terminal WCTa1.0.1 — PoE 2 Market, Item Pricer &amp; Crafter</title>
   <style>
     :root {
       --bg: #070b14;
@@ -808,6 +808,55 @@
     .cr-ht-ok { color: #6ee7b7; font-weight: 700; }
     .cr-ht-warn { color: #fcd34d; font-weight: 700; }
 
+    /* ==================== WCTa1.0.1: BASE SEARCH, ELIGIBLE-ONLY TOOLS & DIMMED TABS ==================== */
+    .cr-base-search-wrap { position: relative; min-width: 195px; flex: 0 1 235px; }
+    .cr-base-search-in { width: 100%; padding-right: 26px; font-size: 11.5px; }
+    .cr-base-search-clear {
+      position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font-size: 15px; line-height: 1; padding: 2px 5px; cursor: pointer;
+    }
+    .cr-base-search-clear:hover { color: #fff; }
+    .cr-base-search-drop {
+      position: absolute; left: 0; top: calc(100% + 4px); width: 340px; max-width: min(360px, 90vw);
+      max-height: 320px; overflow-y: auto; z-index: 85;
+      background: var(--surf); border: 1px solid rgba(34, 211, 238, 0.5);
+      border-radius: 9px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88);
+      padding: 4px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .cr-bs-item {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--text);
+      text-align: left; width: 100%; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px;
+    }
+    .cr-bs-item:hover, .cr-bs-item.active {
+      background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.4);
+    }
+    .cr-bs-name { font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cr-bs-meta { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .cr-bs-empty { padding: 10px 8px; font-size: 11px; color: var(--muted); text-align: center; }
+
+    .cr-tab-tool.is-empty { opacity: 0.4; }
+    .cr-tab-tool.is-empty:hover { opacity: 0.72; }
+    .cr-tab-cnt { font-family: var(--mono); font-size: 9.5px; opacity: 0.82; margin-left: 2px; }
+    .cr-tool-btn.is-inelig { opacity: 0.44; border-style: dashed; }
+    .cr-tool-btn.is-inelig:hover { opacity: 0.72; }
+    .cr-omen-chip.is-inelig { opacity: 0.36; border-style: dashed; }
+    .cr-omen-chip.is-inelig:hover { opacity: 0.68; }
+    .cr-showall-lbl {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; text-transform: none; letter-spacing: 0;
+      color: var(--muted); cursor: pointer; user-select: none;
+      padding: 2px 7px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .cr-showall-lbl:hover { color: #e2e8f0; border-color: var(--border-hi); }
+    .cr-showall-lbl input { margin: 0; accent-color: var(--cyan); cursor: pointer; }
+    .cr-empty-box {
+      grid-column: 1 / -1; padding: 14px 12px; border-radius: 8px; text-align: center;
+      background: var(--bg-2); border: 1px dashed var(--border-hi);
+      color: var(--muted); font-size: 11px; line-height: 1.45;
+    }
+
   </style>
 </head>
 <body class="has-ticker">
@@ -833,7 +882,7 @@
         </div>
         <div>
           <h1 class="brand-title">Wraeclast Terminal</h1>
-          <div class="brand-sub"><span class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; v7.5 &middot; macOS &amp; Desktop</span></div>
+          <div class="brand-sub"><span class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.1 &middot; Desktop</span></div>
         </div>
       </div>
 
@@ -1186,6 +1235,11 @@
     <section id="view-crafter" class="hidden">
       <div class="panel subbar">
         <div class="grp">
+          <div class="cr-base-search-wrap">
+            <input id="cr_baseSearchIn" type="text" class="input cr-base-search-in" placeholder="Search item base or type..." autocomplete="off" aria-label="Search craftable item base or type" />
+            <button type="button" id="cr_baseSearchClear" class="cr-base-search-clear hidden" title="Clear search">&times;</button>
+            <div id="cr_baseSearchDrop" class="cr-base-search-drop hidden" role="listbox"></div>
+          </div>
           <label class="mono" style="font-size:10.5px;color:var(--muted);">Type:</label>
           <select id="cr_typeSel" class="select" aria-label="Item Type"></select>
           <label class="mono" style="font-size:10.5px;color:var(--muted);margin-left:2px;">Base:</label>
@@ -1214,7 +1268,13 @@
         <!-- LEFT: TOOLBOX & OMENS -->
         <div class="cr-stack">
           <div class="panel pad">
-            <div class="cr-sec-h"><span>1. Select Craft / Decraft Tool</span></div>
+            <div class="cr-sec-h">
+              <span>1. Select Craft / Decraft Tool</span>
+              <label class="cr-showall-lbl" title="Show ineligible currencies &amp; omens dimmed with lock reasons">
+                <input type="checkbox" id="cr_showAllChk" />
+                <span>Show all</span>
+              </label>
+            </div>
             <div class="seg" role="tablist" style="width:100%;margin-bottom:8px;">
               <button type="button" class="seg-btn cr-tab-tool active" data-tt="orbs" style="flex:1;">Orbs</button>
               <button type="button" class="seg-btn cr-tab-tool" data-tt="essences" style="flex:1;">Essences</button>
@@ -1230,8 +1290,8 @@
               <span>2. Active Omens (Ritual &amp; Abyss)</span>
               <button type="button" id="cr_btnClearOmens" class="btn btn-xs">Clear</button>
             </div>
-            <div style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
-              Relevant Omens stay bright. Toggle Omens to recalculate exact odds and live currency cost immediately.
+            <div id="cr_omenHelpTxt" style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+              Showing eligible Omens for the selected tool &amp; item. Toggle Omens to recalculate exact odds and live cost.
             </div>
             <div id="cr_omenGrid" class="cr-omen-grid"></div>
           </div>
@@ -4376,9 +4436,16 @@
       omen_liege: 95, omen_sovereign: 110, omen_blackblooded: 95, omen_putref: 85
     };
 
-    // ==================== 16 POE 2 BASES ACROSS 13 ITEM CLASSES ====================
-    // boneGroup: 'weapon' (Jawbone), 'armour' (Rib), 'jewellery' (Collarbone)
-    // fmGroup: 'weapon' (Crimson Iron/Copper), 'armour' (Scarlet Hide/Crimson Leather), 'jewellery' (Vermilion Gold/Crimson Silver)
+    // ==================== POE 2 1.0 CRAFTABLE BASES & CATEGORY GROUPS (WCTa1.0.1) ====================
+    var CATEGORY_GROUPS = [
+      { label: 'One-Handed Weapons', classes: ['Wands', 'Sceptres', 'Daggers', 'One Hand Maces', 'Spears', 'One Hand Swords', 'One Hand Axes', 'Claws', 'Flails'] },
+      { label: 'Two-Handed Weapons', classes: ['Staves', 'Quarterstaves', 'Bows', 'Crossbows', 'Two Hand Maces', 'Two Hand Swords', 'Two Hand Axes'] },
+      { label: 'Off-Hand', classes: ['Quivers', 'Focuses', 'Shields'] },
+      { label: 'Armour', classes: ['Body Armours', 'Helmets', 'Gloves', 'Boots'] },
+      { label: 'Jewellery', classes: ['Rings', 'Amulets', 'Belts'] },
+      { label: 'Jewels, Flasks & Endgame', classes: ['Jewels', 'Life Flasks', 'Mana Flasks', 'Charms', 'Waystones'] }
+    ];
+
     var BASES = [
       // Wands
       { id: 'withered_wand', name: 'Withered Wand', itemClass: 'Wands', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Chaos Bolt', min: 1, max: 1 } },
@@ -4387,6 +4454,36 @@
       { id: 'attuned_wand', name: 'Attuned Wand', itemClass: 'Wands', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Mana Drain', min: 1, max: 1 } },
       { id: 'volatile_wand', name: 'Volatile Wand', itemClass: 'Wands', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Volatile Dead', min: 1, max: 1 } },
       { id: 'galvanic_wand', name: 'Galvanic Wand', itemClass: 'Wands', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Galvanic Field', min: 1, max: 1 } },
+      // Sceptres
+      { id: 'rattling_sceptre', name: 'Rattling Sceptre', itemClass: 'Sceptres', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Skeletal Warrior', min: 1, max: 1 } },
+      { id: 'stoic_sceptre', name: 'Stoic Sceptre', itemClass: 'Sceptres', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Discipline', min: 1, max: 1 } },
+      { id: 'omen_sceptre', name: 'Omen Sceptre', itemClass: 'Sceptres', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Malice', min: 1, max: 1 } },
+      { id: 'shrine_sceptre', name: 'Shrine Sceptre', itemClass: 'Sceptres', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Purity of Fire / Ice / Lightning', min: 1, max: 1 } },
+      // Daggers
+      { id: 'plate_piercer', name: 'Plate Piercer', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Critical Hit Chance', min: 20, max: 30 } },
+      { id: 'glass_shank', name: 'Glass Shank', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Critical Hit Chance', min: 15, max: 25 } },
+      { id: 'crone_knife', name: 'Crone Knife', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Spell Damage', min: 20, max: 30 } },
+      { id: 'gutting_knife', name: 'Gutting Knife', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Bleed Magnitude', min: 20, max: 30 } },
+      { id: 'cinquedea', name: 'Cinquedea', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Attack Speed', min: 8, max: 12 } },
+      // One Hand Maces
+      { id: 'brigand_mace', name: 'Brigand Mace', itemClass: 'One Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Stun Buildup', min: 15, max: 25 } },
+      { id: 'construct_hammer', name: 'Construct Hammer', itemClass: 'One Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Causes Daze buildup on Hit', min: 1, max: 1 } },
+      { id: 'warpick', name: 'Warpick', itemClass: 'One Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '+#% to Critical Damage Bonus', min: 10, max: 15 } },
+      { id: 'torment_club', name: 'Torment Club', itemClass: 'One Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Stun Duration', min: 15, max: 25 } },
+      // Spears
+      { id: 'winged_spear', name: 'Winged Spear', itemClass: 'Spears', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Spear Throw', min: 1, max: 1 } },
+      { id: 'forked_spear', name: 'Forked Spear', itemClass: 'Spears', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Spear Throw', min: 1, max: 1 } },
+      { id: 'seaglass_spear', name: 'Seaglass Spear', itemClass: 'Spears', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '+#% to Critical Hit Chance', min: 1.5, max: 2.0 } },
+      { id: 'hunting_spear', name: 'Hunting Spear', itemClass: 'Spears', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Maim on Hit chance', min: 15, max: 25 } },
+      // One Hand Swords
+      { id: 'broad_sword', name: 'Broad Sword', itemClass: 'One Hand Swords', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '+# to Accuracy Rating', min: 120, max: 180 } },
+      { id: 'scimitar', name: 'Scimitar', itemClass: 'One Hand Swords', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Attack Speed', min: 6, max: 10 } },
+      // One Hand Axes
+      { id: 'cleaver', name: 'Cleaver', itemClass: 'One Hand Axes', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Bleed Magnitude', min: 15, max: 25 } },
+      { id: 'bearded_axe', name: 'Bearded Axe', itemClass: 'One Hand Axes', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Physical Damage', min: 12, max: 18 } },
+      // Claws & Flails
+      { id: 'gemini_claw', name: 'Gemini Claw', itemClass: 'Claws', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Gain # Life and Mana on Hit', min: 14, max: 22 } },
+      { id: 'spiked_flail', name: 'Spiked Flail', itemClass: 'Flails', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Critical Hit Chance', min: 15, max: 25 } },
       // Staves
       { id: 'roaring_staff', name: 'Roaring Staff', itemClass: 'Staves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Unleash', min: 1, max: 1 } },
       { id: 'pyrophyte_staff', name: 'Pyrophyte Staff', itemClass: 'Staves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Living Bomb', min: 1, max: 1 } },
@@ -4395,12 +4492,6 @@
       { id: 'voltaic_staff', name: 'Voltaic Staff', itemClass: 'Staves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Lightning Bolt', min: 1, max: 1 } },
       { id: 'ashen_staff', name: 'Ashen Staff', itemClass: 'Staves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Firebolt', min: 1, max: 1 } },
       { id: 'druidic_staff', name: 'Druidic Staff', itemClass: 'Staves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Grants Skill: Crushing Earth', min: 1, max: 1 } },
-      // Daggers
-      { id: 'plate_piercer', name: 'Plate Piercer', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Critical Hit Chance', min: 20, max: 30 } },
-      { id: 'glass_shank', name: 'Glass Shank', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Critical Hit Chance', min: 15, max: 25 } },
-      { id: 'crone_knife', name: 'Crone Knife', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Spell Damage', min: 20, max: 30 } },
-      { id: 'gutting_knife', name: 'Gutting Knife', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Bleed Magnitude', min: 20, max: 30 } },
-      { id: 'cinquedea', name: 'Cinquedea', itemClass: 'Daggers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Attack Speed', min: 8, max: 12 } },
       // Quarterstaves
       { id: 'crescent_qstaff', name: 'Crescent Quarterstaff', itemClass: 'Quarterstaves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '+#% to Critical Hit Chance', min: 1.0, max: 1.5 } },
       { id: 'gothic_qstaff', name: 'Gothic Quarterstaff', itemClass: 'Quarterstaves', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Stun Buildup', min: 20, max: 30 } },
@@ -4415,6 +4506,13 @@
       { id: 'bombard_xbow', name: 'Bombard Crossbow', itemClass: 'Crossbows', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Fires an additional Grenade', min: 1, max: 1 } },
       { id: 'dyad_xbow', name: 'Dyad Crossbow', itemClass: 'Crossbows', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Loads an additional Bolt', min: 1, max: 1 } },
       { id: 'forlorn_xbow', name: 'Forlorn Crossbow', itemClass: 'Crossbows', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Reload Speed', min: 15, max: 25 } },
+      // Two Hand Maces
+      { id: 'cultist_greathammer', name: 'Cultist Greathammer', itemClass: 'Two Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Strikes deal Splash Damage', min: 1, max: 1 } },
+      { id: 'crumbling_maul', name: 'Crumbling Maul', itemClass: 'Two Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: 'Breaks Armour on Heavy Stun', min: 1, max: 1 } },
+      { id: 'temple_maul', name: 'Temple Maul', itemClass: 'Two Hand Maces', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Stun Buildup', min: 25, max: 35 } },
+      // Two Hand Swords & Axes
+      { id: 'greatsword', name: 'Greatsword', itemClass: 'Two Hand Swords', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '+# to Accuracy Rating', min: 180, max: 260 } },
+      { id: 'sundering_axe', name: 'Sundering Axe', itemClass: 'Two Hand Axes', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, implicit: { text: '#% increased Bleed Magnitude', min: 20, max: 30 } },
       // Quivers
       { id: 'visceral_quiver', name: 'Visceral Quiver', itemClass: 'Quivers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'none', maxSockets: 0, implicit: { text: '#% increased Critical Hit Chance for Attacks', min: 20, max: 30 } },
       { id: 'primed_quiver', name: 'Primed Quiver', itemClass: 'Quivers', boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'none', maxSockets: 0, implicit: { text: '#% increased Attack Speed', min: 7, max: 10 } },
@@ -4427,6 +4525,7 @@
       { id: 'omen_shield', name: 'Omen Crest Shield', itemClass: 'Shields', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1, implicit: { text: 'Grants Skill: Raise Shield', min: 1, max: 1 } },
       { id: 'stone_tower_shield', name: 'Stone Tower Shield', itemClass: 'Shields', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1, implicit: { text: 'Grants Skill: Raise Shield', min: 1, max: 1 } },
       { id: 'emblem_crest_shield', name: 'Emblem Crest Shield', itemClass: 'Shields', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1, implicit: { text: 'Grants Skill: Raise Shield', min: 1, max: 1 } },
+      { id: 'pelta_buckler', name: 'Pelta Buckler', itemClass: 'Shields', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1, implicit: { text: 'Grants Skill: Parry', min: 1, max: 1 } },
       // Body Armours
       { id: 'hexer_robe', name: "Hexer's Robe", itemClass: 'Body Armours', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 2, implicit: null },
       { id: 'waxed_jacket', name: 'Waxed Jacket', itemClass: 'Body Armours', boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 2, implicit: null },
@@ -4449,6 +4548,9 @@
       { id: 'breach_ring', name: 'Breach Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: 'Maximum Quality is 50%', min: 50, max: 50 } },
       { id: 'amethyst_ring', name: 'Amethyst Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: '+#% to Chaos Resistance', min: 7, max: 13 } },
       { id: 'prismatic_ring', name: 'Prismatic Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: '+#% to all Elemental Resistances', min: 7, max: 10 } },
+      { id: 'sapphire_ring', name: 'Sapphire Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: '+#% to Cold Resistance', min: 20, max: 30 } },
+      { id: 'ruby_ring', name: 'Ruby Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: '+#% to Fire Resistance', min: 20, max: 30 } },
+      { id: 'topaz_ring', name: 'Topaz Ring', itemClass: 'Rings', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, implicit: { text: '+#% to Lightning Resistance', min: 20, max: 30 } },
       // Amulets
       { id: 'azure_amulet', name: 'Azure Amulet', itemClass: 'Amulets', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'amulet', maxSockets: 0, implicit: { text: '#% increased Mana Regeneration Rate', min: 20, max: 30 } },
       { id: 'solar_amulet', name: 'Solar Amulet', itemClass: 'Amulets', boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'amulet', maxSockets: 0, implicit: { text: '+# to Spirit', min: 10, max: 15 } },
@@ -4457,7 +4559,34 @@
       // Belts
       { id: 'utility_belt', name: 'Utility Belt', itemClass: 'Belts', boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0, implicit: { text: '+# Charm Slots', min: 2, max: 3 } },
       { id: 'heavy_belt', name: 'Heavy Belt', itemClass: 'Belts', boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0, implicit: { text: '+# to Strength', min: 20, max: 30 } },
-      { id: 'fine_belt', name: 'Fine Belt', itemClass: 'Belts', boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0, implicit: { text: '#% increased Flask Mana Recovery rate', min: 20, max: 30 } }
+      { id: 'fine_belt', name: 'Fine Belt', itemClass: 'Belts', boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0, implicit: { text: '#% increased Flask Mana Recovery rate', min: 20, max: 30 } },
+      // Jewels (Rare caps at 4 mods: 2P/2S)
+      { id: 'ruby_jewel', name: 'Ruby', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      { id: 'emerald_jewel', name: 'Emerald', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      { id: 'sapphire_jewel', name: 'Sapphire', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      { id: 'timelost_ruby', name: 'Time-Lost Ruby', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      { id: 'timelost_emerald', name: 'Time-Lost Emerald', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      { id: 'timelost_sapphire', name: 'Time-Lost Sapphire', itemClass: 'Jewels', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true, implicit: null },
+      // Life Flasks (Magic only: 1P/1S)
+      { id: 'ultimate_life_flask', name: 'Ultimate Life Flask', itemClass: 'Life Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Life over 3 Seconds', min: 920, max: 920 } },
+      { id: 'gargantuan_life_flask', name: 'Gargantuan Life Flask', itemClass: 'Life Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Life over 3 Seconds', min: 730, max: 730 } },
+      { id: 'colossal_life_flask', name: 'Colossal Life Flask', itemClass: 'Life Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Life over 3 Seconds', min: 550, max: 550 } },
+      // Mana Flasks (Magic only: 1P/1S)
+      { id: 'ultimate_mana_flask', name: 'Ultimate Mana Flask', itemClass: 'Mana Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Mana over 3 Seconds', min: 310, max: 310 } },
+      { id: 'gargantuan_mana_flask', name: 'Gargantuan Mana Flask', itemClass: 'Mana Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Mana over 3 Seconds', min: 240, max: 240 } },
+      { id: 'colossal_mana_flask', name: 'Colossal Mana Flask', itemClass: 'Mana Flasks', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Recovers # Mana over 3 Seconds', min: 175, max: 175 } },
+      // Charms (Magic only: 1P/1S)
+      { id: 'thawing_charm', name: 'Thawing Charm', itemClass: 'Charms', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Used when you become Frozen (Immune to Freeze)', min: 1, max: 1 } },
+      { id: 'staunching_charm', name: 'Staunching Charm', itemClass: 'Charms', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Used when you start Bleeding (Immune to Bleeding)', min: 1, max: 1 } },
+      { id: 'stone_charm', name: 'Stone Charm', itemClass: 'Charms', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Used when you are Stunned (Cannot be Stunned)', min: 1, max: 1 } },
+      { id: 'golden_charm', name: 'Golden Charm', itemClass: 'Charms', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Used when you kill a Rare or Unique Enemy (+20% Rarity)', min: 20, max: 20 } },
+      { id: 'amethyst_charm', name: 'Amethyst Charm', itemClass: 'Charms', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false, implicit: { text: 'Used when you take Chaos Damage (+25% Chaos Res)', min: 25, max: 25 } },
+      // Waystones (Normal/Magic/Rare 3P/3S, no Bones/Forgemarks/Essences/Sockets)
+      { id: 'waystone_t15', name: 'Waystone (Tier 15)', itemClass: 'Waystones', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false, implicit: { text: 'Area Level # (Endgame Atlas Map)', min: 79, max: 79 } },
+      { id: 'waystone_t16', name: 'Waystone (Tier 16)', itemClass: 'Waystones', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false, implicit: { text: 'Area Level # (Irradiated Atlas Map)', min: 80, max: 80 } },
+      { id: 'waystone_t14', name: 'Waystone (Tier 14)', itemClass: 'Waystones', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false, implicit: { text: 'Area Level # (Endgame Atlas Map)', min: 78, max: 78 } },
+      { id: 'waystone_t10', name: 'Waystone (Tier 10)', itemClass: 'Waystones', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false, implicit: { text: 'Area Level # (Mid Atlas Map)', min: 74, max: 74 } },
+      { id: 'waystone_t1', name: 'Waystone (Tier 1)', itemClass: 'Waystones', boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false, implicit: { text: 'Area Level # (Entry Atlas Map)', min: 65, max: 65 } }
     ];
 
     // ==================== MOD POOLS BY ITEM CLASS ====================
@@ -4760,11 +4889,186 @@
         ]}
       ];
 
+      var sceptres = [
+        { group: 'spirit_pct', slot: 'Prefix', label: '#% increased Spirit', tags: ['Spirit'], tiers: [
+          { t: 1, req: 78, w: 120, min: 50, max: 60 }, { t: 2, req: 58, w: 280, min: 36, max: 49 }, { t: 3, req: 34, w: 520, min: 22, max: 35 }
+        ]},
+        { group: 'ally_dmg', slot: 'Prefix', label: 'Allies in your Presence deal #% increased Damage', tags: ['Damage','Minion'], tiers: [
+          { t: 1, req: 76, w: 200, min: 45, max: 59 }, { t: 2, req: 52, w: 460, min: 30, max: 44 }, { t: 3, req: 24, w: 800, min: 15, max: 29 }
+        ]},
+        { group: 'ally_flat_phys', slot: 'Prefix', label: 'Allies in your Presence deal # additional Physical Damage', tags: ['Damage','Physical','Minion'], tiers: [
+          { t: 1, req: 74, w: 220, min: 22, max: 34 }, { t: 2, req: 50, w: 480, min: 13, max: 21 }, { t: 3, req: 24, w: 820, min: 6, max: 12 }
+        ]},
+        { group: 'ally_flat_fire', slot: 'Prefix', label: 'Allies in your Presence deal # additional Fire Damage', tags: ['Damage','Elemental','Fire','Minion'], tiers: [
+          { t: 1, req: 74, w: 220, min: 28, max: 42 }, { t: 2, req: 50, w: 480, min: 16, max: 27 }
+        ]},
+        { group: 'max_mana', slot: 'Prefix', label: '+# to maximum Mana', tags: ['Mana'], tiers: [
+          { t: 1, req: 74, w: 300, min: 110, max: 139 }, { t: 2, req: 52, w: 600, min: 70, max: 109 }
+        ]},
+        { group: 'minion_lvl', slot: 'Suffix', label: '+# to Level of all Minion Skills', tags: ['Minion','Gem'], tiers: [
+          { t: 1, req: 81, w: 55, min: 5, max: 5 }, { t: 2, req: 72, w: 120, min: 4, max: 4 }, { t: 3, req: 54, w: 260, min: 3, max: 3 }, { t: 4, req: 30, w: 480, min: 2, max: 2 }
+        ]},
+        { group: 'ally_speed', slot: 'Suffix', label: 'Allies in your Presence have #% increased Attack Speed', tags: ['Speed','Minion'], tiers: [
+          { t: 1, req: 74, w: 220, min: 20, max: 25 }, { t: 2, req: 50, w: 480, min: 13, max: 19 }, { t: 3, req: 22, w: 820, min: 7, max: 12 }
+        ]},
+        { group: 'ally_cast_spd', slot: 'Suffix', label: 'Allies in your Presence have #% increased Cast Speed', tags: ['Caster','Speed','Minion'], tiers: [
+          { t: 1, req: 74, w: 220, min: 20, max: 25 }, { t: 2, req: 50, w: 480, min: 13, max: 19 }
+        ]},
+        { group: 'ally_res', slot: 'Suffix', label: 'Allies in your Presence have +#% to all Elemental Resistances', tags: ['Elemental','Resistance','Minion'], tiers: [
+          { t: 1, req: 72, w: 240, min: 24, max: 30 }, { t: 2, req: 46, w: 540, min: 15, max: 23 }
+        ]},
+        { group: 'intelligence', slot: 'Suffix', label: '+# to Intelligence', tags: ['Attribute'], tiers: [
+          { t: 1, req: 74, w: 320, min: 28, max: 33 }, { t: 2, req: 50, w: 620, min: 19, max: 27 }
+        ]},
+        { group: 'presence_aoe', slot: 'Suffix', label: '#% increased Presence Area of Effect', tags: ['Minion'], tiers: [
+          { t: 1, req: 68, w: 300, min: 32, max: 42 }, { t: 2, req: 38, w: 640, min: 18, max: 31 }
+        ]}
+      ];
+
+      var jewels = [
+        { group: 'jw_es_pct', slot: 'Prefix', label: '#% increased maximum Energy Shield', tags: ['Defence','Energy Shield'], tiers: [
+          { t: 1, req: 60, w: 350, min: 15, max: 20 }, { t: 2, req: 1, w: 650, min: 10, max: 14 }
+        ]},
+        { group: 'jw_spell_dmg', slot: 'Prefix', label: '#% increased Spell Damage', tags: ['Damage','Caster'], tiers: [
+          { t: 1, req: 60, w: 380, min: 14, max: 18 }, { t: 2, req: 1, w: 680, min: 9, max: 13 }
+        ]},
+        { group: 'jw_chaos_dmg', slot: 'Prefix', label: '#% increased Chaos Damage', tags: ['Damage','Chaos'], tiers: [
+          { t: 1, req: 60, w: 340, min: 14, max: 18 }, { t: 2, req: 1, w: 640, min: 9, max: 13 }
+        ]},
+        { group: 'jw_atk_dmg', slot: 'Prefix', label: '#% increased Attack Damage', tags: ['Damage','Attack'], tiers: [
+          { t: 1, req: 60, w: 380, min: 14, max: 18 }, { t: 2, req: 1, w: 680, min: 9, max: 13 }
+        ]},
+        { group: 'jw_ele_dmg', slot: 'Prefix', label: '#% increased Elemental Damage', tags: ['Damage','Elemental'], tiers: [
+          { t: 1, req: 60, w: 380, min: 14, max: 18 }, { t: 2, req: 1, w: 680, min: 9, max: 13 }
+        ]},
+        { group: 'jw_block', slot: 'Prefix', label: '#% increased Block Chance', tags: ['Defence'], tiers: [
+          { t: 1, req: 50, w: 320, min: 8, max: 12 }, { t: 2, req: 1, w: 600, min: 4, max: 7 }
+        ]},
+        { group: 'jw_crit_chance', slot: 'Suffix', label: '#% increased Critical Hit Chance', tags: ['Critical'], tiers: [
+          { t: 1, req: 60, w: 360, min: 14, max: 18 }, { t: 2, req: 1, w: 660, min: 9, max: 13 }
+        ]},
+        { group: 'jw_crit_dmg', slot: 'Suffix', label: '+#% to Critical Damage Bonus', tags: ['Critical'], tiers: [
+          { t: 1, req: 60, w: 340, min: 14, max: 18 }, { t: 2, req: 1, w: 640, min: 9, max: 13 }
+        ]},
+        { group: 'jw_cast_spd', slot: 'Suffix', label: '#% increased Cast Speed', tags: ['Caster','Speed'], tiers: [
+          { t: 1, req: 60, w: 320, min: 4, max: 6 }, { t: 2, req: 1, w: 620, min: 2, max: 3 }
+        ]},
+        { group: 'jw_atk_spd', slot: 'Suffix', label: '#% increased Attack Speed', tags: ['Attack','Speed'], tiers: [
+          { t: 1, req: 60, w: 320, min: 4, max: 6 }, { t: 2, req: 1, w: 620, min: 2, max: 3 }
+        ]},
+        { group: 'jw_all_res', slot: 'Suffix', label: '+#% to all Elemental Resistances', tags: ['Elemental','Resistance'], tiers: [
+          { t: 1, req: 60, w: 280, min: 7, max: 10 }, { t: 2, req: 1, w: 540, min: 4, max: 6 }
+        ]},
+        { group: 'jw_mana_kill', slot: 'Suffix', label: 'Recover #% of Mana on Kill', tags: ['Mana'], tiers: [
+          { t: 1, req: 50, w: 340, min: 2, max: 2 }, { t: 2, req: 1, w: 600, min: 1, max: 1 }
+        ]}
+      ];
+
+      var lifeFlasks = [
+        { group: 'fl_rec_amt', slot: 'Prefix', label: '#% increased Amount Recovered', tags: ['Flask','Life'], tiers: [
+          { t: 1, req: 70, w: 320, min: 65, max: 75 }, { t: 2, req: 45, w: 560, min: 45, max: 64 }, { t: 3, req: 1, w: 850, min: 25, max: 44 }
+        ]},
+        { group: 'fl_instant', slot: 'Prefix', label: '#% of Recovery applied Instantly', tags: ['Flask','Life'], tiers: [
+          { t: 1, req: 65, w: 260, min: 45, max: 50 }, { t: 2, req: 30, w: 520, min: 30, max: 44 }, { t: 3, req: 1, w: 780, min: 15, max: 29 }
+        ]},
+        { group: 'fl_rec_rate', slot: 'Prefix', label: '#% increased Recovery Rate', tags: ['Flask','Life'], tiers: [
+          { t: 1, req: 65, w: 320, min: 35, max: 45 }, { t: 2, req: 25, w: 640, min: 18, max: 34 }
+        ]},
+        { group: 'fl_more_low', slot: 'Prefix', label: '#% more Recovery if used while on Low Life', tags: ['Flask','Life'], tiers: [
+          { t: 1, req: 60, w: 300, min: 75, max: 90 }, { t: 2, req: 1, w: 620, min: 45, max: 74 }
+        ]},
+        { group: 'fl_chg_sec', slot: 'Suffix', label: 'Gains # Charges per Second', tags: ['Flask'], tiers: [
+          { t: 1, req: 70, w: 240, min: 0.25, max: 0.3 }, { t: 2, req: 40, w: 480, min: 0.15, max: 0.24 }, { t: 3, req: 1, w: 720, min: 0.1, max: 0.14 }
+        ]},
+        { group: 'fl_red_chg', slot: 'Suffix', label: '#% reduced Charges per use', tags: ['Flask'], tiers: [
+          { t: 1, req: 68, w: 280, min: 24, max: 28 }, { t: 2, req: 35, w: 580, min: 16, max: 23 }, { t: 3, req: 1, w: 820, min: 10, max: 15 }
+        ]},
+        { group: 'fl_chg_gain', slot: 'Suffix', label: '#% increased Charges gained', tags: ['Flask'], tiers: [
+          { t: 1, req: 65, w: 320, min: 38, max: 45 }, { t: 2, req: 20, w: 660, min: 20, max: 37 }
+        ]},
+        { group: 'fl_max_chg', slot: 'Suffix', label: '#% increased Maximum Charges', tags: ['Flask'], tiers: [
+          { t: 1, req: 65, w: 320, min: 45, max: 55 }, { t: 2, req: 20, w: 660, min: 25, max: 44 }
+        ]}
+      ];
+
+      var manaFlasks = JSON.parse(JSON.stringify(lifeFlasks));
+      manaFlasks.forEach(function (m) {
+        if (m.group === 'fl_more_low') m.label = '#% more Recovery if used while on Low Mana';
+        m.tags = m.tags.map(function (t) { return t === 'Life' ? 'Mana' : t; });
+      });
+
+      var charms = [
+        { group: 'ch_dur', slot: 'Prefix', label: '#% increased Duration', tags: ['Flask'], tiers: [
+          { t: 1, req: 65, w: 340, min: 30, max: 40 }, { t: 2, req: 1, w: 680, min: 15, max: 29 }
+        ]},
+        { group: 'ch_red_chg', slot: 'Prefix', label: '#% reduced Charges per use', tags: ['Flask'], tiers: [
+          { t: 1, req: 65, w: 300, min: 20, max: 25 }, { t: 2, req: 1, w: 640, min: 10, max: 19 }
+        ]},
+        { group: 'ch_chg_gain', slot: 'Prefix', label: '#% increased Charges gained', tags: ['Flask'], tiers: [
+          { t: 1, req: 60, w: 340, min: 30, max: 40 }, { t: 2, req: 1, w: 680, min: 15, max: 29 }
+        ]},
+        { group: 'ch_guard', slot: 'Suffix', label: 'Gain # Guard when used', tags: ['Defence','Flask'], tiers: [
+          { t: 1, req: 70, w: 240, min: 150, max: 220 }, { t: 2, req: 35, w: 540, min: 80, max: 149 }
+        ]},
+        { group: 'ch_life_use', slot: 'Suffix', label: 'Recover # Life when used', tags: ['Life','Flask'], tiers: [
+          { t: 1, req: 65, w: 320, min: 90, max: 130 }, { t: 2, req: 1, w: 660, min: 40, max: 89 }
+        ]},
+        { group: 'ch_mana_use', slot: 'Suffix', label: 'Recover # Mana when used', tags: ['Mana','Flask'], tiers: [
+          { t: 1, req: 65, w: 320, min: 55, max: 80 }, { t: 2, req: 1, w: 660, min: 25, max: 54 }
+        ]},
+        { group: 'ch_rarity', slot: 'Suffix', label: '#% increased Rarity of Items found during Effect', tags: ['Rarity','Flask'], tiers: [
+          { t: 1, req: 68, w: 220, min: 18, max: 24 }, { t: 2, req: 25, w: 500, min: 10, max: 17 }
+        ]}
+      ];
+
+      var waystones = [
+        { group: 'ws_rarity', slot: 'Prefix', label: '#% increased Rarity of Items found in this Area', tags: ['Rarity','Map'], tiers: [
+          { t: 1, req: 75, w: 320, min: 45, max: 65 }, { t: 2, req: 1, w: 650, min: 20, max: 44 }
+        ]},
+        { group: 'ws_quant', slot: 'Prefix', label: '#% increased Quantity of Items found in this Area', tags: ['Rarity','Map'], tiers: [
+          { t: 1, req: 75, w: 220, min: 20, max: 30 }, { t: 2, req: 1, w: 480, min: 10, max: 19 }
+        ]},
+        { group: 'ws_pack', slot: 'Prefix', label: '#% increased Monster Pack Size', tags: ['Map'], tiers: [
+          { t: 1, req: 75, w: 280, min: 22, max: 30 }, { t: 2, req: 1, w: 580, min: 10, max: 21 }
+        ]},
+        { group: 'ws_rare_mob', slot: 'Prefix', label: '#% increased number of Rare Monsters', tags: ['Map'], tiers: [
+          { t: 1, req: 72, w: 280, min: 35, max: 50 }, { t: 2, req: 1, w: 560, min: 18, max: 34 }
+        ]},
+        { group: 'ws_magic_mob', slot: 'Prefix', label: '#% increased number of Magic Monsters', tags: ['Map'], tiers: [
+          { t: 1, req: 70, w: 340, min: 40, max: 60 }, { t: 2, req: 1, w: 680, min: 20, max: 39 }
+        ]},
+        { group: 'ws_extra_ele', slot: 'Suffix', label: 'Monsters deal #% of Damage as Extra Elemental (+Waystone Drop)', tags: ['Damage','Elemental','Map'], tiers: [
+          { t: 1, req: 75, w: 340, min: 32, max: 40 }, { t: 2, req: 1, w: 680, min: 18, max: 31 }
+        ]},
+        { group: 'ws_mob_spd', slot: 'Suffix', label: '#% increased Monster Attack, Cast & Movement Speed (+Waystone Drop)', tags: ['Speed','Map'], tiers: [
+          { t: 1, req: 75, w: 320, min: 22, max: 30 }, { t: 2, req: 1, w: 660, min: 12, max: 21 }
+        ]},
+        { group: 'ws_mob_crit', slot: 'Suffix', label: 'Monsters have #% increased Critical Hit Chance (+Waystone Drop)', tags: ['Critical','Map'], tiers: [
+          { t: 1, req: 72, w: 340, min: 220, max: 300 }, { t: 2, req: 1, w: 680, min: 120, max: 219 }
+        ]},
+        { group: 'ws_ele_pen', slot: 'Suffix', label: 'Monster Damage Penetrates #% Elemental Resistances (+Waystone Drop)', tags: ['Elemental','Map'], tiers: [
+          { t: 1, req: 75, w: 260, min: 20, max: 25 }, { t: 2, req: 1, w: 560, min: 10, max: 19 }
+        ]},
+        { group: 'ws_cursed', slot: 'Suffix', label: 'Players are Cursed with Elemental Weakness / Temporal Chains (+Waystone Drop)', tags: ['Map'], tiers: [
+          { t: 1, req: 65, w: 320, min: 1, max: 1 }
+        ]}
+      ];
+
       return {
         Wands: wands,
+        Sceptres: sceptres,
         Staves: JSON.parse(JSON.stringify(wands)),
         Daggers: meleeWeapon,
+        'One Hand Maces': JSON.parse(JSON.stringify(meleeWeapon)),
+        Spears: JSON.parse(JSON.stringify(meleeWeapon)),
+        'One Hand Swords': JSON.parse(JSON.stringify(meleeWeapon)),
+        'One Hand Axes': JSON.parse(JSON.stringify(meleeWeapon)),
+        Claws: JSON.parse(JSON.stringify(meleeWeapon)),
+        Flails: JSON.parse(JSON.stringify(meleeWeapon)),
         Quarterstaves: JSON.parse(JSON.stringify(meleeWeapon)),
+        'Two Hand Maces': JSON.parse(JSON.stringify(meleeWeapon)),
+        'Two Hand Swords': JSON.parse(JSON.stringify(meleeWeapon)),
+        'Two Hand Axes': JSON.parse(JSON.stringify(meleeWeapon)),
         Bows: rangedWeapon,
         Crossbows: JSON.parse(JSON.stringify(rangedWeapon)),
         Quivers: quivers,
@@ -4776,7 +5080,12 @@
         Boots: boots,
         Rings: rings,
         Amulets: amulets,
-        Belts: belts
+        Belts: belts,
+        Jewels: jewels,
+        'Life Flasks': lifeFlasks,
+        'Mana Flasks': manaFlasks,
+        Charms: charms,
+        Waystones: waystones
       };
     }
 
@@ -4975,6 +5284,7 @@
       toolTab: 'abyss',
       selectedToolId: 'bone_jaw_pres',
       selectedModId: null,
+      showAllTools: false,
       activeOmens: new Set(['omen_dex_nec', 'omen_echoes']),
       targetGroups: new Set(['cast_speed', 'ab_ulaman_crit_spd']),
       probFilter: '',
@@ -5145,6 +5455,8 @@
       if (!hoverTipEl) hoverTipEl = document.getElementById('cr_hoverTip');
       if (!hoverTipEl || !om) return;
       var on = state.activeOmens.has(om.id);
+      var tool = getTool(state.selectedToolId);
+      var chk = isOmenEligibleFor(state.item, tool, om);
       var costTxt = fmtCost(CURRENCY_COST_EX[om.costKey] || 0);
       var firstKey = om.applies[0] || '';
       var worksWith = OMEN_APPLIES_LABEL[firstKey] || om.applies.join(', ');
@@ -5155,7 +5467,7 @@
         '<div class="cr-ht-desc">' + esc(om.desc) + '</div>' +
         '<div class="cr-ht-meta">' +
           '<div><strong>Applies to:</strong> ' + esc(worksWith) + '</div>' +
-          '<div class="' + (on ? 'cr-ht-ok' : '') + '">' + (on ? '● ACTIVE — click to disable' : '○ Inactive — click to activate') + '</div>' +
+          '<div class="' + (!chk.ok ? 'cr-ht-warn' : (on ? 'cr-ht-ok' : '')) + '">' + (!chk.ok ? '⚠ ' + esc(chk.reason) : (on ? '● ACTIVE — click to disable' : '○ Eligible — click to activate')) + '</div>' +
         '</div>';
       hoverTipEl.classList.remove('hidden');
       positionHoverTip(ev);
@@ -5163,11 +5475,18 @@
 
     function getClassSvgIcon(itemClass) {
       var ic = String(itemClass || '').toLowerCase();
-      if (ic.indexOf('wand') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round"><path d="M4 20L16 8"/><path d="M15 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="rgba(34,211,238,0.28)"/></svg>';
+      if (ic.indexOf('wand') !== -1 || ic.indexOf('sceptre') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round"><path d="M4 20L16 8"/><path d="M15 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="rgba(34,211,238,0.28)"/></svg>';
       if (ic.indexOf('stave') !== -1 || ic.indexOf('staff') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"><path d="M5 20L18 7"/><circle cx="17.5" cy="6.5" r="3" fill="rgba(245,158,11,0.25)"/><path d="M14 5l1.5 1.5"/></svg>';
-      if (ic.indexOf('dagger') !== -1 || ic.indexOf('sword') !== -1 || ic.indexOf('claw') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5l-9 9-3-3 9-9 3 3z" fill="rgba(244,63,94,0.2)"/><path d="M10 14l-5 5M7 13l4 4"/></svg>';
+      if (ic.indexOf('mace') !== -1 || ic.indexOf('flail') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"><path d="M5 19l9-9"/><circle cx="16.5" cy="7.5" r="3.5" fill="rgba(251,146,60,0.25)"/><path d="M16.5 2.5v1.5M21.5 7.5H20"/></svg>';
+      if (ic.indexOf('spear') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L17 7"/><polygon points="20,4 14,6 18,10" fill="rgba(34,211,238,0.3)"/></svg>';
+      if (ic.indexOf('dagger') !== -1 || ic.indexOf('sword') !== -1 || ic.indexOf('axe') !== -1 || ic.indexOf('claw') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5l-9 9-3-3 9-9 3 3z" fill="rgba(244,63,94,0.2)"/><path d="M10 14l-5 5M7 13l4 4"/></svg>';
       if (ic.indexOf('bow') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round"><path d="M6 19C4 13 6 7 12 5c3-1 6 0 7 2"/><path d="M6 19L19 7"/><path d="M9 19l9-9M15 6h4v4"/></svg>';
       if (ic.indexOf('quiver') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"><path d="M7 19l6-10 4 2-6 10-4-2z" fill="rgba(245,158,11,0.18)"/><path d="M14 9l3-5M16 10l4-4"/></svg>';
+      if (ic.indexOf('jewel') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round"><polygon points="12,3 19,9 12,21 5,9" fill="rgba(52,211,153,0.24)"/><path d="M5 9h14M12 3l-2.5 6L12 21l2.5-12L12 3z"/></svg>';
+      if (ic.indexOf('life flask') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3h4v4l4 6a5 5 0 01-4.2 7.7h-3.6A5 5 0 016 13l4-6V3z" fill="rgba(244,63,94,0.26)"/><path d="M9 3h6"/></svg>';
+      if (ic.indexOf('mana flask') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3h4v4l4 6a5 5 0 01-4.2 7.7h-3.6A5 5 0 016 13l4-6V3z" fill="rgba(96,165,250,0.28)"/><path d="M9 3h6"/></svg>';
+      if (ic.indexOf('charm') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l6 4v6c0 4-3 7-6 8-3-1-6-4-6-8V7l6-4z" fill="rgba(167,139,250,0.24)"/><circle cx="12" cy="11" r="2.2"/></svg>';
+      if (ic.indexOf('waystone') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#f5d88a" stroke-width="1.8" stroke-linejoin="round"><polygon points="12,2 20,7 18,18 12,22 6,18 4,7" fill="rgba(226,184,87,0.22)"/><circle cx="12" cy="12" r="3" stroke="#22d3ee"/></svg>';
       if (ic.indexOf('ring') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#f5d88a" stroke-width="2"><circle cx="12" cy="14" r="6"/><polygon points="12,4 15,8 12,10 9,8" fill="rgba(34,211,238,0.45)" stroke="#67e8f9" stroke-width="1.3"/></svg>';
       if (ic.indexOf('amulet') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8"><path d="M7 4c0 5 2 8 5 8s5-3 5-8"/><polygon points="12,12 16,16 12,21 8,16" fill="rgba(34,211,238,0.28)"/></svg>';
       if (ic.indexOf('belt') !== -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.8"><rect x="3" y="9" width="18" height="6" rx="2"/><rect x="9" y="8" width="6" height="8" rx="1.5" fill="rgba(245,158,11,0.25)"/></svg>';
@@ -5216,6 +5535,13 @@
 
     function getItemTypesOrdered() {
       var seen = {}, list = [];
+      CATEGORY_GROUPS.forEach(function (g) {
+        g.classes.forEach(function (c) {
+          if (BASES.some(function (b) { return b.itemClass === c; }) && !seen[c]) {
+            seen[c] = true; list.push(c);
+          }
+        });
+      });
       BASES.forEach(function (b) {
         if (!seen[b.itemClass]) { seen[b.itemClass] = true; list.push(b.itemClass); }
       });
@@ -5228,10 +5554,30 @@
       if (!typeSel || !baseSel) return;
       var types = getItemTypesOrdered();
       var chosenType = (targetType && types.indexOf(targetType) !== -1) ? targetType : (types[0] || 'Wands');
-      typeSel.innerHTML = types.map(function (t) {
-        var cnt = BASES.filter(function (b) { return b.itemClass === t; }).length;
-        return '<option value="' + esc(t) + '">' + esc(t) + ' (' + cnt + ')</option>';
-      }).join('');
+
+      var used = {};
+      var optHtml = '';
+      CATEGORY_GROUPS.forEach(function (grp) {
+        var grpClasses = grp.classes.filter(function (c) { return types.indexOf(c) !== -1; });
+        if (!grpClasses.length) return;
+        optHtml += '<optgroup label="' + esc(grp.label) + '">';
+        grpClasses.forEach(function (t) {
+          used[t] = true;
+          var cnt = BASES.filter(function (b) { return b.itemClass === t; }).length;
+          optHtml += '<option value="' + esc(t) + '">' + esc(t) + ' (' + cnt + ')</option>';
+        });
+        optHtml += '</optgroup>';
+      });
+      var extras = types.filter(function (t) { return !used[t]; });
+      if (extras.length) {
+        optHtml += '<optgroup label="Other">';
+        extras.forEach(function (t) {
+          var cnt = BASES.filter(function (b) { return b.itemClass === t; }).length;
+          optHtml += '<option value="' + esc(t) + '">' + esc(t) + ' (' + cnt + ')</option>';
+        });
+        optHtml += '</optgroup>';
+      }
+      typeSel.innerHTML = optHtml;
       typeSel.value = chosenType;
 
       var matching = BASES.filter(function (b) { return b.itemClass === chosenType; });
@@ -5247,43 +5593,93 @@
 
     function inferGroupsForClass(itemClass) {
       var lc = String(itemClass || '').toLowerCase();
-      if (/ring/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0 };
-      if (/amulet/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'amulet', maxSockets: 0 };
-      if (/belt/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0 };
-      if (/quiver/.test(lc)) return { boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'none', maxSockets: 0 };
-      if (/body|armour/.test(lc)) return { boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 2 };
-      if (/helmet|glove|boot|shield|focus|buckler/.test(lc)) return { boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1 };
-      return { boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2 };
+      if (/life flask|mana flask|charm/.test(lc)) {
+        return { boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: false, maxRareEach: 1, allowEssence: false, allowFracture: false };
+      }
+      if (/jewel/.test(lc)) {
+        return { boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 2, allowEssence: false, allowFracture: true };
+      }
+      if (/waystone|map/.test(lc)) {
+        return { boneGroup: 'none', fmGroup: 'none', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: false, allowFracture: false };
+      }
+      if (/ring/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'ring', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      if (/amulet/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'jewellery', bloodGroup: 'amulet', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      if (/belt/.test(lc)) return { boneGroup: 'jewellery', fmGroup: 'armour', bloodGroup: 'belt', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      if (/quiver/.test(lc)) return { boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'none', maxSockets: 0, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      if (/body|armour/.test(lc)) return { boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 2, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      if (/helmet|glove|boot|shield|focus|buckler/.test(lc)) return { boneGroup: 'armour', fmGroup: 'armour', bloodGroup: 'armour', maxSockets: 1, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
+      return { boneGroup: 'weapon', fmGroup: 'weapon', bloodGroup: 'weapon', maxSockets: 2, allowRare: true, maxRareEach: 3, allowEssence: true, allowFracture: true };
     }
 
-    function normalizeLiveCategory(catLabel, typeName) {
+    function normalizeLiveCategory(catLabel, typeName, catId) {
       var lbl = String(catLabel || '').trim();
       var tn = String(typeName || '').toLowerCase();
+      var cid = String(catId || '').toLowerCase();
       var map = {
-        'Wands': 'Wands', 'Staves': 'Staves', 'Daggers': 'Daggers', 'Quarterstaves': 'Quarterstaves',
-        'Bows': 'Bows', 'Crossbows': 'Crossbows', 'Quivers': 'Quivers', 'Focuses': 'Focuses', 'Foci': 'Focuses',
-        'Shields': 'Shields', 'Bucklers': 'Shields', 'Body Armours': 'Body Armours',
-        'Helmets': 'Helmets', 'Gloves': 'Gloves', 'Boots': 'Boots',
+        'Wands': 'Wands', 'Sceptres': 'Sceptres', 'Staves': 'Staves', 'Daggers': 'Daggers',
+        'Quarterstaves': 'Quarterstaves', 'Bows': 'Bows', 'Crossbows': 'Crossbows', 'Quivers': 'Quivers',
+        'Focuses': 'Focuses', 'Foci': 'Focuses', 'Shields': 'Shields', 'Bucklers': 'Shields',
+        'Body Armours': 'Body Armours', 'Helmets': 'Helmets', 'Gloves': 'Gloves', 'Boots': 'Boots',
         'Rings': 'Rings', 'Amulets': 'Amulets', 'Belts': 'Belts',
-        'Sceptres': 'Wands', 'One Hand Maces': 'Daggers', 'Two Hand Maces': 'Quarterstaves',
-        'Spears': 'Daggers', 'Flails': 'Daggers', 'Claws': 'Daggers',
-        'One Hand Swords': 'Daggers', 'Two Hand Swords': 'Quarterstaves',
-        'One Hand Axes': 'Daggers', 'Two Hand Axes': 'Quarterstaves'
+        'One Hand Maces': 'One Hand Maces', 'Two Hand Maces': 'Two Hand Maces',
+        'Spears': 'Spears', 'Flails': 'Flails', 'Claws': 'Claws',
+        'One Hand Swords': 'One Hand Swords', 'Two Hand Swords': 'Two Hand Swords',
+        'One Hand Axes': 'One Hand Axes', 'Two Hand Axes': 'Two Hand Axes',
+        'Jewels': 'Jewels', 'Life Flasks': 'Life Flasks', 'Mana Flasks': 'Mana Flasks',
+        'Charms': 'Charms', 'Waystones': 'Waystones'
       };
-      if (map[lbl]) return lbl === 'Foci' ? 'Focuses' : lbl;
-      // Only include craftable gear categories
+      if (map[lbl]) return map[lbl];
+
+      if (cid === 'jewels' || /jewel|ruby|emerald|sapphire|diamond/.test(tn)) {
+        if (/ring|amulet|charm|flask|prism|orb/.test(tn)) return null;
+        return 'Jewels';
+      }
+      if (cid === 'flasks') {
+        if (/life flask/.test(tn)) return 'Life Flasks';
+        if (/mana flask/.test(tn)) return 'Mana Flasks';
+        if (/charm/.test(tn)) return 'Charms';
+        return null;
+      }
+      if (cid === 'maps' || /waystone/.test(tn)) {
+        return /waystone/.test(tn) ? 'Waystones' : null;
+      }
+      if (cid === 'accessories') {
+        if (/ring/.test(tn)) return 'Rings';
+        if (/amulet/.test(tn)) return 'Amulets';
+        if (/belt|sash/.test(tn)) return 'Belts';
+        if (/charm/.test(tn)) return 'Charms';
+        return null;
+      }
+      if (cid === 'armour') {
+        if (/helm|tiara|hood|mask|circlet|crown|cap|hat|coif|visage|burgonet|sallet|bascinet|greathelm/.test(tn)) return 'Helmets';
+        if (/glove|mitt|gauntlet|bracer|wrap|cuff/.test(tn)) return 'Gloves';
+        if (/boot|sandal|greave|shoe|slipper|legwrap|sabaton/.test(tn)) return 'Boots';
+        if (/shield|buckler|targe/.test(tn)) return 'Shields';
+        if (/focus/.test(tn)) return 'Focuses';
+        return 'Body Armours';
+      }
       if (/wand/.test(tn)) return 'Wands';
+      if (/sceptre/.test(tn)) return 'Sceptres';
       if (/quarterstaff/.test(tn)) return 'Quarterstaves';
       if (/staff/.test(tn)) return 'Staves';
       if (/crossbow/.test(tn)) return 'Crossbows';
       if (/bow/.test(tn)) return 'Bows';
       if (/quiver/.test(tn)) return 'Quivers';
-      if (/dagger|knife|shank/.test(tn)) return 'Daggers';
+      if (/dagger|knife|shank|piercer|cinquedea|kris|stiletto/.test(tn)) return 'Daggers';
+      if (/spear|glaive|lance|pike|harpoon/.test(tn)) return 'Spears';
+      if (/greathammer|maul|greatclub|sledgehammer/.test(tn)) return 'Two Hand Maces';
+      if (/mace|hammer|club|warpick|cudgel|scepter/.test(tn)) return 'One Hand Maces';
+      if (/greatsword|claymore|bastard sword|longsword/.test(tn)) return 'Two Hand Swords';
+      if (/sword|blade|sabre|scimitar|rapier|cutlass|falchion/.test(tn)) return 'One Hand Swords';
+      if (/greataxe|halberd|poleaxe|sundering axe|executioner/.test(tn)) return 'Two Hand Axes';
+      if (/axe|cleaver|hatchet|tomahawk/.test(tn)) return 'One Hand Axes';
+      if (/claw|talon|fist/.test(tn)) return 'Claws';
+      if (/flail|morningstar/.test(tn)) return 'Flails';
       if (/focus/.test(tn)) return 'Focuses';
-      if (/shield|buckler/.test(tn)) return 'Shields';
+      if (/shield|buckler|targe/.test(tn)) return 'Shields';
       if (/ring/.test(tn)) return 'Rings';
       if (/amulet/.test(tn)) return 'Amulets';
-      if (/belt/.test(tn)) return 'Belts';
+      if (/belt|sash/.test(tn)) return 'Belts';
       return null;
     }
 
@@ -5297,9 +5693,10 @@
         var existingByName = {};
         BASES.forEach(function (b) { existingByName[b.name.toLowerCase()] = true; });
         var added = 0;
+        var allowedCats = { weapons: 1, armour: 1, accessories: 1, jewels: 1, flasks: 1, maps: 1 };
         j.result.forEach(function (cat) {
           var cId = String(cat.id || '').toLowerCase();
-          if (cId !== 'weapons' && cId !== 'armour' && cId !== 'accessories') return;
+          if (!allowedCats[cId]) return;
           var entries = cat.entries || [];
           var seenType = {};
           entries.forEach(function (ent) {
@@ -5308,24 +5705,8 @@
             var tName = String(ent.type).trim();
             if (!tName || seenType[tName.toLowerCase()] || existingByName[tName.toLowerCase()]) return;
             seenType[tName.toLowerCase()] = true;
-            var itemClass = normalizeLiveCategory(cat.label, tName);
-            if (!itemClass) {
-              if (cId === 'armour') {
-                if (/helm|tiara|hood|mask|circlet|crown|cap|hat|coif/i.test(tName)) itemClass = 'Helmets';
-                else if (/glove|mitt|gauntlet|bracer|wrap|cuff/i.test(tName)) itemClass = 'Gloves';
-                else if (/boot|sandal|greave|shoe|slipper|legwrap/i.test(tName)) itemClass = 'Boots';
-                else if (/shield|buckler|targe/i.test(tName)) itemClass = 'Shields';
-                else if (/focus/i.test(tName)) itemClass = 'Focuses';
-                else itemClass = 'Body Armours';
-              } else if (cId === 'accessories') {
-                if (/ring/i.test(tName)) itemClass = 'Rings';
-                else if (/amulet/i.test(tName)) itemClass = 'Amulets';
-                else if (/belt|sash/i.test(tName)) itemClass = 'Belts';
-                else return;
-              } else {
-                return;
-              }
-            }
+            var itemClass = normalizeLiveCategory(cat.label, tName, cId);
+            if (!itemClass) return;
             var g = inferGroupsForClass(itemClass);
             if (!MOD_POOLS[itemClass]) {
               MOD_POOLS[itemClass] = JSON.parse(JSON.stringify(g.boneGroup === 'weapon' ? MOD_POOLS.Daggers : (g.boneGroup === 'armour' ? MOD_POOLS['Body Armours'] : MOD_POOLS.Rings)));
@@ -5334,7 +5715,8 @@
             BASES.push({
               id: bid, name: tName, itemClass: itemClass,
               boneGroup: g.boneGroup, fmGroup: g.fmGroup, bloodGroup: g.bloodGroup,
-              maxSockets: g.maxSockets, implicit: null
+              maxSockets: g.maxSockets, allowRare: g.allowRare, maxRareEach: g.maxRareEach,
+              allowEssence: g.allowEssence, allowFracture: g.allowFracture, implicit: null
             });
             existingByName[tName.toLowerCase()] = true;
             added++;
@@ -5346,13 +5728,84 @@
       } catch (e) {}
     }
 
+    // ==================== INSTANT BASE SEARCH BAR (WCTa1.0.1) ====================
+    var baseSearchIdx = -1;
+    var baseSearchMatches = [];
+
+    function selectBaseById(baseId, fromSearch) {
+      var b = getBase(baseId);
+      if (!b) return;
+      populateTypeAndBasePickers(b.itemClass, b.id);
+      state.item = makeBlankItem(b.id, document.getElementById('cr_ilvlIn').value);
+      state.undoStack = []; state.selectedModId = null;
+      var drop = document.getElementById('cr_baseSearchDrop');
+      var inp = document.getElementById('cr_baseSearchIn');
+      var clr = document.getElementById('cr_baseSearchClear');
+      if (drop) drop.classList.add('hidden');
+      if (fromSearch && inp) { inp.value = ''; if (clr) clr.classList.add('hidden'); }
+      pushLog('Selected ' + state.item.itemClass + ' → ' + state.item.baseName + ' (iLvl ' + state.item.ilvl + ')', '');
+      renderAll();
+    }
+
+    function renderBaseSearchDropdown(rawQuery) {
+      var drop = document.getElementById('cr_baseSearchDrop');
+      var clr = document.getElementById('cr_baseSearchClear');
+      if (!drop) return;
+      var q = String(rawQuery || '').trim().toLowerCase();
+      if (clr) clr.classList.toggle('hidden', q.length === 0);
+
+      var matches = BASES.filter(function (b) {
+        if (!q) return true;
+        return b.name.toLowerCase().indexOf(q) !== -1 || b.itemClass.toLowerCase().indexOf(q) !== -1;
+      });
+      if (q) {
+        matches.sort(function (a, b) {
+          var an = a.name.toLowerCase(), bn = b.name.toLowerCase();
+          var as = an.indexOf(q) === 0 ? 0 : (a.itemClass.toLowerCase().indexOf(q) === 0 ? 1 : 2);
+          var bs = bn.indexOf(q) === 0 ? 0 : (b.itemClass.toLowerCase().indexOf(q) === 0 ? 1 : 2);
+          return as !== bs ? as - bs : an.localeCompare(bn);
+        });
+      }
+      baseSearchMatches = matches.slice(0, 45);
+      baseSearchIdx = baseSearchMatches.length ? 0 : -1;
+
+      if (!baseSearchMatches.length) {
+        drop.innerHTML = '<div class="cr-bs-empty">No craftable base matched "' + esc(rawQuery) + '".</div>';
+      } else {
+        drop.innerHTML = baseSearchMatches.map(function (b, i) {
+          var g = inferGroupsForClass(b.itemClass);
+          var ruleBadge = g.allowRare === false
+            ? '<span class="badge b-magic" style="font-size:8.5px;">Magic</span>'
+            : (g.maxRareEach === 2 ? '<span class="badge b-abyss" style="font-size:8.5px;">4-Mod</span>' : '');
+          return '<button type="button" class="cr-bs-item' + (i === baseSearchIdx ? ' active' : '') + '" data-bid="' + esc(b.id) + '" data-idx="' + i + '">' +
+            '<span class="cr-bs-name">' + esc(b.name) + '</span>' +
+            '<span class="cr-bs-meta">' + ruleBadge + '<span class="badge b-slate" style="font-size:8.5px;">' + esc(b.itemClass) + '</span></span>' +
+          '</button>';
+        }).join('');
+        drop.querySelectorAll('.cr-bs-item').forEach(function (btn) {
+          btn.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            selectBaseById(btn.dataset.bid, true);
+          });
+        });
+      }
+      drop.classList.remove('hidden');
+    }
+
     function makeBlankItem(baseId, ilvl) {
       var b = getBase(baseId);
+      var g = inferGroupsForClass(b.itemClass);
       return {
         name: b.name, baseId: b.id, baseName: b.name, itemClass: b.itemClass,
-        boneGroup: b.boneGroup, fmGroup: b.fmGroup, bloodGroup: b.bloodGroup,
+        boneGroup: b.boneGroup || g.boneGroup,
+        fmGroup: b.fmGroup || g.fmGroup,
+        bloodGroup: b.bloodGroup || g.bloodGroup,
+        allowRare: b.allowRare !== undefined ? b.allowRare : g.allowRare,
+        maxRareEach: b.maxRareEach !== undefined ? b.maxRareEach : g.maxRareEach,
+        allowEssence: b.allowEssence !== undefined ? b.allowEssence : g.allowEssence,
+        allowFracture: b.allowFracture !== undefined ? b.allowFracture : g.allowFracture,
         rarity: 'Normal', ilvl: Number(ilvl) || 74,
-        sockets: 0, maxSockets: b.maxSockets, runes: [],
+        sockets: 0, maxSockets: b.maxSockets !== undefined ? b.maxSockets : g.maxSockets, runes: [],
         corrupted: false, sanctified: false,
         implicit: b.implicit ? Object.assign({ val: randInt(b.implicit.min, b.implicit.max) }, b.implicit) : null,
         mods: []
@@ -5519,7 +5972,8 @@
     function countSlots(it) {
       var p = 0, s = 0;
       it.mods.forEach(function (m) { if (m.slot === 'Prefix') p++; else if (m.slot === 'Suffix') s++; });
-      var maxEach = it.rarity === 'Rare' ? 3 : (it.rarity === 'Magic' ? 1 : 0);
+      var rareMax = it.maxRareEach || 3;
+      var maxEach = it.rarity === 'Rare' ? rareMax : (it.rarity === 'Magic' ? 1 : 0);
       return { p: p, s: s, maxEach: maxEach, openP: Math.max(0, maxEach - p), openS: Math.max(0, maxEach - s), total: p + s };
     }
 
@@ -5622,7 +6076,7 @@
       }
 
       var effRarity = allowNewRarity || it.rarity;
-      var maxEach = effRarity === 'Rare' ? 3 : 1;
+      var maxEach = effRarity === 'Rare' ? (it.maxRareEach || 3) : 1;
       var pCnt = 0, sCnt = 0;
       it.mods.forEach(function (m) {
         if (m.slot === 'Prefix') pCnt++; else if (m.slot === 'Suffix') sCnt++;
@@ -5667,27 +6121,126 @@
       });
     }
 
+    function isOmenApplicableToTool(tool, om) {
+      if (!tool || !om) return false;
+      return om.applies.indexOf(tool.id) !== -1
+        || (tool.tier === 'perfect' && om.applies.indexOf('ess_perfect') !== -1)
+        || (!!tool.boneGroup && om.applies.indexOf('abyss') !== -1);
+    }
+
+    function isOmenEligibleFor(it, tool, om) {
+      if (!it || !tool || !om) return { ok: false, reason: 'No item' };
+      if (it.corrupted) return { ok: false, reason: 'Item is Corrupted' };
+      if (it.sanctified) return { ok: false, reason: 'Item is Sanctified' };
+      if (!isOmenApplicableToTool(tool, om)) return { ok: false, reason: 'Does not apply to ' + tool.name };
+
+      var sl = countSlots(it);
+      var remMods = it.mods.filter(function (m) { return !m.fractured && !m.forgemark; });
+      var remP = remMods.filter(function (m) { return m.slot === 'Prefix'; }).length;
+      var remS = remMods.filter(function (m) { return m.slot === 'Suffix'; }).length;
+
+      switch (om.id) {
+        case 'omen_sin_ex':
+          return sl.openP > 0 ? { ok: true } : { ok: false, reason: 'No open Prefix slot' };
+        case 'omen_dex_ex':
+          return sl.openS > 0 ? { ok: true } : { ok: false, reason: 'No open Suffix slot' };
+        case 'omen_gr_ex':
+          return (sl.openP + sl.openS) >= 2 ? { ok: true } : { ok: false, reason: 'Needs ≥ 2 open affix slots' };
+        case 'omen_hom_ex':
+        case 'omen_hom_cor': {
+          var tags = new Set(it.mods.reduce(function (a, m) { return a.concat(m.tags || []); }, []));
+          if (!tags.size) return { ok: false, reason: 'Needs an existing tagged modifier' };
+          var homPool = getEligibleAddPool(it, tool.minLvl || 1, null, tags, 'Rare', null);
+          return homPool.rows.length > 0 ? { ok: true } : { ok: false, reason: 'No open mod shares an existing tag' };
+        }
+        case 'omen_sin_cor':
+          return (it.rarity === 'Magic' && sl.p < (it.maxRareEach || 3)) ? { ok: true } : { ok: false, reason: 'Requires Magic item with open Prefix' };
+        case 'omen_dex_cor':
+          return (it.rarity === 'Magic' && sl.s < (it.maxRareEach || 3)) ? { ok: true } : { ok: false, reason: 'Requires Magic item with open Suffix' };
+        case 'omen_whittle':
+          return remMods.length > 0 ? { ok: true } : { ok: false, reason: 'No removable modifier' };
+        case 'omen_sin_era':
+        case 'omen_sin_ann':
+          return remP > 0 ? { ok: true } : { ok: false, reason: 'No removable Prefix' };
+        case 'omen_dex_era':
+        case 'omen_dex_ann':
+          return remS > 0 ? { ok: true } : { ok: false, reason: 'No removable Suffix' };
+        case 'omen_gr_ann':
+          return remMods.length >= 2 ? { ok: true } : { ok: false, reason: 'Needs ≥ 2 removable modifiers' };
+        case 'omen_light':
+          return hasDesecratedMod(it) ? { ok: true } : { ok: false, reason: 'Requires a Desecrated modifier on item' };
+        case 'omen_sin_cry':
+          if (remP === 0) return { ok: false, reason: 'No removable Prefix' };
+          if (tool.slot === 'Suffix' && sl.openS === 0) return { ok: false, reason: 'Suffixes full — must strip a Suffix' };
+          return { ok: true };
+        case 'omen_dex_cry':
+          if (remS === 0) return { ok: false, reason: 'No removable Suffix' };
+          if (tool.slot === 'Prefix' && sl.openP === 0) return { ok: false, reason: 'Prefixes full — must strip a Prefix' };
+          return { ok: true };
+        case 'omen_sin_nec':
+          return (sl.openP > 0 || remP > 0) ? { ok: true } : { ok: false, reason: 'No open or removable Prefix' };
+        case 'omen_dex_nec':
+          return (sl.openS > 0 || remS > 0) ? { ok: true } : { ok: false, reason: 'No open or removable Suffix' };
+        case 'omen_echoes':
+        case 'omen_liege':
+        case 'omen_sovereign':
+        case 'omen_blackblooded':
+          return (!hasDesecratedMod(it) && it.boneGroup !== 'none') ? { ok: true } : { ok: false, reason: 'Requires non-Desecrated Rare gear' };
+        case 'omen_putref':
+          return (it.rarity === 'Rare' && it.boneGroup !== 'none') ? { ok: true } : { ok: false, reason: 'Requires Rare gear' };
+        case 'omen_sanct':
+          return it.mods.length > 0 ? { ok: true } : { ok: false, reason: 'Requires at least 1 modifier' };
+        case 'omen_corrupt':
+          return { ok: true };
+        default:
+          return { ok: true };
+      }
+    }
+
+    function pruneIneligibleOmens(it, tool) {
+      if (!it) return;
+      var toDelete = [];
+      state.activeOmens.forEach(function (oid) {
+        var om = OMENS.find(function (x) { return x.id === oid; });
+        if (!om) { toDelete.push(oid); return; }
+        if (it.corrupted || it.sanctified) { toDelete.push(oid); return; }
+        if (tool && isOmenApplicableToTool(tool, om)) {
+          if (!isOmenEligibleFor(it, tool, om).ok) toDelete.push(oid);
+        } else {
+          if (oid === 'omen_light' && !hasDesecratedMod(it)) toDelete.push(oid);
+          if ((oid === 'omen_sin_nec' || oid === 'omen_dex_nec' || oid === 'omen_echoes' || oid === 'omen_liege' || oid === 'omen_sovereign' || oid === 'omen_blackblooded' || oid === 'omen_putref') && it.boneGroup === 'none') toDelete.push(oid);
+        }
+      });
+      toDelete.forEach(function (oid) { state.activeOmens.delete(oid); });
+    }
+
     function canApplyTool(it, tool, omens) {
       if (tool.id.indexOf('rune_') === 0 || tool.id.indexOf('soul_') === 0) {
+        if (!it.maxSockets) return { ok: false, reason: it.itemClass + ' cannot have Rune Sockets' };
         return it.sockets >= 1 ? { ok: true } : { ok: false, reason: "Add a socket first using Artificer's Orb" };
       }
       if (it.corrupted) return { ok: false, reason: 'Item is Corrupted (only Runes can be overwritten)' };
       if (it.sanctified) return { ok: false, reason: 'Item is Sanctified (locked permanently)' };
 
       var sl = countSlots(it);
+      var maxRareTotal = (it.maxRareEach || 3) * 2;
+      var useOmens = omens || new Set();
+
       // Abyssal Bones
       if (tool.boneGroup) {
+        if (it.allowRare === false || it.boneGroup === 'none') return { ok: false, reason: 'Abyssal Bones cannot be used on ' + it.itemClass };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Abyssal Bones require a Rare item' };
         if (it.boneGroup !== tool.boneGroup) return { ok: false, reason: 'Wrong bone type (needs ' + (it.boneGroup === 'weapon' ? 'Jawbone' : (it.boneGroup === 'armour' ? 'Rib' : 'Collarbone')) + ' for ' + it.itemClass + ')' };
         if (it.ilvl > tool.maxIlvl) return { ok: false, reason: 'Gnawed Bones cap at iLvl 64 (use Preserved or Ancient)' };
-        if (hasDesecratedMod(it) && !omens.has('omen_putref')) return { ok: false, reason: 'Already Desecrated — use Omen of Light + Annul or a Forgemark/Bloodvial first' };
-        var remB = getRemovalDistribution(it, tool, omens);
+        if (hasDesecratedMod(it) && !useOmens.has('omen_putref')) return { ok: false, reason: 'Already Desecrated — use Omen of Light + Annul or a Forgemark/Bloodvial first' };
+        var remB = getRemovalDistribution(it, tool, useOmens);
         if (remB.picks > 0 && !remB.items.length) return { ok: false, reason: remB.rule };
         return { ok: true };
       }
 
       // Forgemarks & Bloodvials
       if (tool.fmKind) {
+        if (it.allowRare === false || it.fmGroup === 'none') return { ok: false, reason: 'Reforging materials cannot be used on ' + it.itemClass };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Reforging materials require a Rare item' };
         if (tool.fmKind === 'blood') {
           if (tool.bloodTarget.indexOf(it.bloodGroup) === -1) return { ok: false, reason: tool.name + ' cannot be used on ' + it.itemClass };
@@ -5701,57 +6254,139 @@
       }
 
       if (tool.tier === 'abyss') {
+        if (it.allowRare === false || it.boneGroup === 'none') return { ok: false, reason: 'Essence of the Abyss cannot be used on ' + it.itemClass };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Essence of the Abyss requires a Rare item' };
         if (it.mods.some(function (m) { return m.isMarkOfAbyss; })) return { ok: false, reason: 'Already has Mark of the Abyss' };
-        var remAE = getRemovalDistribution(it, tool, omens);
+        var remAE = getRemovalDistribution(it, tool, useOmens);
         return remAE.items.length > 0 ? { ok: true } : { ok: false, reason: remAE.rule };
       }
 
-      if (tool.id.indexOf('transmute') === 0 || tool.id === 'alchemy') return it.rarity === 'Normal' ? { ok: true } : { ok: false, reason: 'Requires Normal item' };
-      if (tool.id.indexOf('augment') === 0) return (it.rarity === 'Magic' && sl.total < 2) ? { ok: true } : { ok: false, reason: 'Requires Magic item with 1 mod' };
-      if (tool.id.indexOf('regal') === 0) return it.rarity === 'Magic' ? { ok: true } : { ok: false, reason: 'Requires Magic item' };
+      if (tool.id.indexOf('transmute') === 0) {
+        if (it.rarity !== 'Normal') return { ok: false, reason: 'Requires Normal item' };
+        var tPool = getEligibleAddPool(it, tool.minLvl || 1, null, null, 'Magic', null);
+        if (!tPool.rows.length) return { ok: false, reason: 'No mods meet min lvl ' + tool.minLvl + ' at iLvl ' + it.ilvl };
+        return { ok: true };
+      }
+      if (tool.id === 'alchemy') {
+        if (it.allowRare === false) return { ok: false, reason: it.itemClass + ' can only be Normal or Magic' };
+        if (it.rarity !== 'Normal') return { ok: false, reason: 'Requires Normal item' };
+        return { ok: true };
+      }
+      if (tool.id.indexOf('augment') === 0) {
+        if (it.rarity !== 'Magic' || sl.total >= 2) return { ok: false, reason: 'Requires Magic item with 1 mod' };
+        var aPool = getEligibleAddPool(it, tool.minLvl || 1, null, null, 'Magic', null);
+        if (!aPool.rows.length) return { ok: false, reason: 'No open mods meet min lvl ' + tool.minLvl + ' at iLvl ' + it.ilvl };
+        return { ok: true };
+      }
+      if (tool.id.indexOf('regal') === 0) {
+        if (it.allowRare === false) return { ok: false, reason: it.itemClass + ' cannot be upgraded to Rare' };
+        if (it.rarity !== 'Magic') return { ok: false, reason: 'Requires Magic item' };
+        var rPool = getEligibleAddPool(it, tool.minLvl || 1, null, null, 'Rare', null);
+        if (!rPool.rows.length) return { ok: false, reason: 'No mods meet min lvl ' + tool.minLvl + ' at iLvl ' + it.ilvl };
+        return { ok: true };
+      }
       if (tool.id.indexOf('exalt') === 0) {
+        if (it.allowRare === false) return { ok: false, reason: it.itemClass + ' cannot be Rare' };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Requires Rare item' };
-        if (sl.total >= 6) return { ok: false, reason: 'Rare item already has 6/6 mods' };
-        if (omens.has('omen_sin_ex') && sl.openP === 0) return { ok: false, reason: 'No open Prefix for Sinistral Exaltation' };
-        if (omens.has('omen_dex_ex') && sl.openS === 0) return { ok: false, reason: 'No open Suffix for Dextral Exaltation' };
+        if (sl.total >= maxRareTotal) return { ok: false, reason: 'Rare item already has ' + sl.total + '/' + maxRareTotal + ' mods' };
+        if (useOmens.has('omen_sin_ex') && sl.openP === 0) return { ok: false, reason: 'No open Prefix for Sinistral Exaltation' };
+        if (useOmens.has('omen_dex_ex') && sl.openS === 0) return { ok: false, reason: 'No open Suffix for Dextral Exaltation' };
+        var eSlot = useOmens.has('omen_sin_ex') ? 'Prefix' : (useOmens.has('omen_dex_ex') ? 'Suffix' : null);
+        var ePool = getEligibleAddPool(it, tool.minLvl || 1, eSlot, null, 'Rare', null);
+        if (!ePool.rows.length) return { ok: false, reason: 'No open mods meet min lvl ' + tool.minLvl + ' at iLvl ' + it.ilvl };
         return { ok: true };
       }
       if (tool.id.indexOf('chaos') === 0) {
+        if (it.allowRare === false) return { ok: false, reason: it.itemClass + ' cannot be Rare' };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Requires Rare item' };
-        var rem = getRemovalDistribution(it, tool, omens);
-        return rem.items.length > 0 ? { ok: true } : { ok: false, reason: rem.rule };
+        var rem = getRemovalDistribution(it, tool, useOmens);
+        if (!rem.items.length) return { ok: false, reason: rem.rule };
+        if (tool.minLvl > 1) {
+          var hypoC = cloneItem(it);
+          hypoC.mods = hypoC.mods.filter(function (m) { return m.id !== rem.items[0].mod.id; });
+          if (!getEligibleAddPool(hypoC, tool.minLvl, null, null, 'Rare', null).rows.length) {
+            return { ok: false, reason: 'No replacement mods meet min lvl ' + tool.minLvl + ' at iLvl ' + it.ilvl };
+          }
+        }
+        return { ok: true };
       }
       if (tool.id === 'annul') {
-        if (it.rarity === 'Normal') return { ok: false, reason: 'No modifiers to remove' };
-        var remA = getRemovalDistribution(it, tool, omens);
+        if (it.rarity === 'Normal' || !it.mods.length) return { ok: false, reason: 'No modifiers to remove' };
+        var remA = getRemovalDistribution(it, tool, useOmens);
         return remA.items.length > 0 ? { ok: true } : { ok: false, reason: remA.rule };
       }
       if (tool.id === 'fracture') {
+        if (it.allowFracture === false || it.allowRare === false) return { ok: false, reason: 'Cannot Fracture ' + it.itemClass };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Requires Rare item' };
-        var remF = getRemovalDistribution(it, tool, omens);
+        var remF = getRemovalDistribution(it, tool, useOmens);
         return remF.items.length > 0 ? { ok: true } : { ok: false, reason: remF.rule };
       }
       if (tool.id === 'divine') return it.mods.length > 0 ? { ok: true } : { ok: false, reason: 'No modifiers to reroll' };
-      if (tool.id === 'artificer') return it.sockets < it.maxSockets ? { ok: true } : { ok: false, reason: 'Max sockets (' + it.maxSockets + ') reached' };
+      if (tool.id === 'artificer') {
+        if (!it.maxSockets) return { ok: false, reason: it.itemClass + ' cannot have Rune Sockets' };
+        return it.sockets < it.maxSockets ? { ok: true } : { ok: false, reason: 'Max sockets (' + it.maxSockets + ') reached' };
+      }
       if (tool.id === 'vaal') return { ok: true };
       if (tool.tier === 'greater') {
+        if (it.allowEssence === false || it.allowRare === false) return { ok: false, reason: 'Essences cannot be used on ' + it.itemClass };
         if (it.rarity !== 'Magic') return { ok: false, reason: 'Greater Essence upgrades Magic → Rare' };
+        if (!getPool(it.itemClass).some(function (f) { return f.group === tool.group; })) return { ok: false, reason: 'Mod not available on ' + it.itemClass };
         if (it.mods.some(function (m) { return m.group === tool.group; })) return { ok: false, reason: 'Item already has this mod group' };
         return { ok: true };
       }
       if (tool.tier === 'perfect') {
+        if (it.allowEssence === false || it.allowRare === false) return { ok: false, reason: 'Essences cannot be used on ' + it.itemClass };
         if (it.rarity !== 'Rare') return { ok: false, reason: 'Perfect Essence requires a Rare item' };
+        if (!getPool(it.itemClass).some(function (f) { return f.group === tool.group; })) return { ok: false, reason: 'Mod not available on ' + it.itemClass };
         if (it.mods.some(function (m) { return m.group === tool.group; })) return { ok: false, reason: 'Item already has this mod group' };
-        var remE = getRemovalDistribution(it, tool, omens);
+        var remE = getRemovalDistribution(it, tool, useOmens);
         if (!remE.items.length) return { ok: false, reason: remE.rule };
         var slotFull = (tool.slot === 'Prefix' && sl.openP === 0) || (tool.slot === 'Suffix' && sl.openS === 0);
         if (slotFull && !remE.items.some(function (x) { return x.mod.slot === tool.slot; })) {
-          return { ok: false, reason: tool.slot + ' slots full (3/3) — must strip a ' + tool.slot };
+          return { ok: false, reason: tool.slot + ' slots full — must strip a ' + tool.slot };
         }
         return { ok: true };
       }
       return { ok: true };
+    }
+
+    function getEligibleToolsForTab(tabKey) {
+      var list = TOOLS[tabKey] || [];
+      return list.filter(function (t) {
+        var cleanOmens = new Set();
+        state.activeOmens.forEach(function (oid) {
+          var om = OMENS.find(function (x) { return x.id === oid; });
+          if (om && isOmenApplicableToTool(t, om) && isOmenEligibleFor(state.item, t, om).ok) {
+            cleanOmens.add(oid);
+          }
+        });
+        return canApplyTool(state.item, t, cleanOmens).ok;
+      });
+    }
+
+    function ensureValidSelection(keepCurrentTab) {
+      if (!state.item || state.showAllTools) return;
+      var curTool = getTool(state.selectedToolId);
+      pruneIneligibleOmens(state.item, curTool);
+
+      var curTabElig = getEligibleToolsForTab(state.toolTab);
+      if (curTabElig.some(function (t) { return t.id === state.selectedToolId; })) return;
+      if (curTabElig.length) {
+        state.selectedToolId = curTabElig[0].id;
+        pruneIneligibleOmens(state.item, getTool(state.selectedToolId));
+        return;
+      }
+      if (keepCurrentTab) return;
+      var order = ['orbs', 'essences', 'abyss', 'forgemarks', 'runes'];
+      for (var i = 0; i < order.length; i++) {
+        var el = getEligibleToolsForTab(order[i]);
+        if (el.length) {
+          state.toolTab = order[i];
+          state.selectedToolId = el[0].id;
+          pruneIneligibleOmens(state.item, getTool(state.selectedToolId));
+          return;
+        }
+      }
     }
 
     function getActiveCostEx(tool, omens) {
@@ -5896,7 +6531,7 @@
       if (tool.id.indexOf('exalt') === 0) {
         if (omens.has('omen_sin_ex')) forcedSlot = 'Prefix';
         else if (omens.has('omen_dex_ex')) forcedSlot = 'Suffix';
-        if (omens.has('omen_gr_ex') && countSlots(it).total <= 4) multiRolls = 2;
+        var slExP = countSlots(it); if (omens.has('omen_gr_ex') && (slExP.openP + slExP.openS) >= 2) multiRolls = 2;
         if (omens.has('omen_hom_ex')) matchTags = new Set(it.mods.reduce(function (a, m) { return a.concat(m.tags || []); }, []));
       }
 
@@ -6150,8 +6785,8 @@
       }
       if (tool.id === 'alchemy') {
         it.rarity = 'Rare'; it.name = 'Crafted ' + it.baseName;
-        var added = [];
-        for (var a = 0; a < 4; a++) { var ma = rollModFromPool(it, 1, null, null); if (ma) { it.mods.push(ma); added.push(ma.group); } }
+        var added = [], alchCount = Math.min(4, (it.maxRareEach || 3) * 2);
+        for (var a = 0; a < alchCount; a++) { var ma = rollModFromPool(it, 1, null, null); if (ma) { it.mods.push(ma); added.push(ma.group); } }
         return { ok: true, costEx: costInfo.totalEx, msg: 'Alchemy → Rare with ' + it.mods.length + ' mods', kind: 'good', addedGroups: added };
       }
       if (tool.id.indexOf('regal') === 0) {
@@ -6165,7 +6800,7 @@
       if (tool.id.indexOf('exalt') === 0) {
         var fsE = omens.has('omen_sin_ex') ? 'Prefix' : (omens.has('omen_dex_ex') ? 'Suffix' : null);
         var mtE = omens.has('omen_hom_ex') ? new Set(it.mods.reduce(function (acc, m) { return acc.concat(m.tags || []); }, [])) : null;
-        var nRolls = (omens.has('omen_gr_ex') && countSlots(it).total <= 4) ? 2 : 1;
+        var slExR = countSlots(it); var nRolls = (omens.has('omen_gr_ex') && (slExR.openP + slExR.openS) >= 2) ? 2 : 1;
         var addedNames = [], addedGrps = [];
         for (var e = 0; e < nRolls; e++) {
           var mE = rollModFromPool(it, tool.minLvl, fsE, mtE);
@@ -6266,61 +6901,118 @@
     }
 
     // ==================== RENDERERS ====================
-    function renderToolbox() {
-      document.querySelectorAll('.cr-tab-tool').forEach(function (b) { b.classList.toggle('active', b.dataset.tt === state.toolTab); });
+    var TAB_LABELS = { orbs: 'Orbs', essences: 'Essences', abyss: 'Abyss', forgemarks: 'Forgemarks', runes: 'Runes' };
+
+    function renderToolbox(keepEmptyTab) {
+      ensureValidSelection(!!keepEmptyTab);
+      var curTool = getTool(state.selectedToolId);
+      pruneIneligibleOmens(state.item, curTool);
+
+      var showAllChk = document.getElementById('cr_showAllChk');
+      if (showAllChk) showAllChk.checked = !!state.showAllTools;
+
+      document.querySelectorAll('.cr-tab-tool').forEach(function (b) {
+        var tk = b.dataset.tt;
+        var eligCnt = getEligibleToolsForTab(tk).length;
+        b.classList.toggle('active', tk === state.toolTab);
+        b.classList.toggle('is-empty', eligCnt === 0 && !state.showAllTools);
+        b.innerHTML = esc(TAB_LABELS[tk] || tk) + ' <span class="cr-tab-cnt">(' + eligCnt + ')</span>';
+      });
+
       var list = TOOLS[state.toolTab] || TOOLS.orbs;
       var grid = document.getElementById('cr_toolGrid');
-      grid.innerHTML = list.map(function (t) {
-        var chk = canApplyTool(state.item, t, state.activeOmens);
-        var sel = state.selectedToolId === t.id;
-        var dispName = t.fmKind ? getForgemarkDisplayName(t, state.item) : t.name;
-        var cls = 'cr-tool-btn' + (t.kind === 'decraft' ? ' decraft' : (t.kind === 'abyss' ? ' abyss' : (t.kind === 'forge' ? ' forge' : ''))) + (sel ? ' selected' : '');
-        return '<button type="button" class="' + cls + '" data-tid="' + t.id + '">' +
-          '<div class="cr-tb-top"><span class="cr-tb-name">' + esc(dispName) + '</span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div>' +
-          '<div class="cr-tb-sub">' + esc(chk.ok ? t.sub : '⚠ ' + chk.reason) + '</div></button>';
-      }).join('');
-      grid.querySelectorAll('.cr-tool-btn').forEach(function (b) {
-        var tObj = getTool(b.dataset.tid);
-        b.addEventListener('click', function () { hideHoverTip(); state.selectedToolId = b.dataset.tid; renderAll(); });
-        b.addEventListener('mouseenter', function (e) { showToolHoverTip(e, tObj); });
-        b.addEventListener('mousemove', positionHoverTip);
-        b.addEventListener('mouseleave', hideHoverTip);
+      var entries = list.map(function (t) {
+        var cleanOmens = new Set();
+        state.activeOmens.forEach(function (oid) {
+          var om = OMENS.find(function (x) { return x.id === oid; });
+          if (om && isOmenApplicableToTool(t, om) && isOmenEligibleFor(state.item, t, om).ok) cleanOmens.add(oid);
+        });
+        return { tool: t, chk: canApplyTool(state.item, t, cleanOmens) };
       });
+      var visibleEntries = state.showAllTools ? entries : entries.filter(function (e) { return e.chk.ok; });
+
+      if (!visibleEntries.length) {
+        var hintReason = entries.length ? entries[0].chk.reason : 'No tools available in this tab.';
+        if (state.item.sanctified) hintReason = 'Item is Sanctified and permanently locked.';
+        else if (state.item.corrupted && state.toolTab !== 'runes') hintReason = 'Item is Corrupted — only Runes (if socketed) can be applied.';
+        grid.innerHTML = '<div class="cr-empty-box"><strong>No eligible ' + esc(TAB_LABELS[state.toolTab] || 'tools') + '</strong><br/>' + esc(hintReason) + '<br/><span style="font-size:10px;color:var(--dim);">Enable "Show all" above to inspect locked tools.</span></div>';
+      } else {
+        grid.innerHTML = visibleEntries.map(function (e) {
+          var t = e.tool, chk = e.chk;
+          var sel = state.selectedToolId === t.id;
+          var dispName = t.fmKind ? getForgemarkDisplayName(t, state.item) : t.name;
+          var cls = 'cr-tool-btn'
+            + (t.kind === 'decraft' ? ' decraft' : (t.kind === 'abyss' ? ' abyss' : (t.kind === 'forge' ? ' forge' : '')))
+            + (sel ? ' selected' : '')
+            + (!chk.ok ? ' is-inelig' : '');
+          return '<button type="button" class="' + cls + '" data-tid="' + t.id + '">' +
+            '<div class="cr-tb-top"><span class="cr-tb-name">' + esc(dispName) + '</span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div>' +
+            '<div class="cr-tb-sub">' + esc(chk.ok ? t.sub : '⚠ ' + chk.reason) + '</div></button>';
+        }).join('');
+        grid.querySelectorAll('.cr-tool-btn').forEach(function (b) {
+          var tObj = getTool(b.dataset.tid);
+          b.addEventListener('click', function () { hideHoverTip(); state.selectedToolId = b.dataset.tid; renderAll(true); });
+          b.addEventListener('mouseenter', function (e) { showToolHoverTip(e, tObj); });
+          b.addEventListener('mousemove', positionHoverTip);
+          b.addEventListener('mouseleave', hideHoverTip);
+        });
+      }
 
       var tool = getTool(state.selectedToolId);
       var og = document.getElementById('cr_omenGrid');
-      og.innerHTML = OMENS.map(function (om) {
-        var on = state.activeOmens.has(om.id);
-        var rel = om.applies.indexOf(tool.id) !== -1
-          || (tool.tier === 'perfect' && om.applies.indexOf('ess_perfect') !== -1)
-          || (!!tool.boneGroup && om.applies.indexOf('abyss') !== -1);
-        return '<button type="button" class="cr-omen-chip' + (om.isAbyss ? ' abyss-omen' : '') + (on ? ' active' : '') + '" data-oid="' + om.id + '" style="' + (!rel && !on ? 'opacity:0.48;' : '') + '">' +
-          '<span class="cr-omen-dot"></span><span>' + esc(om.name) + '</span></button>';
-      }).join('');
-      og.querySelectorAll('.cr-omen-chip').forEach(function (b) {
-        var omObj = OMENS.find(function (x) { return x.id === b.dataset.oid; });
-        b.addEventListener('mouseenter', function (e) { showOmenHoverTip(e, omObj); });
-        b.addEventListener('mousemove', positionHoverTip);
-        b.addEventListener('mouseleave', hideHoverTip);
-        b.addEventListener('click', function () {
-          var oid = b.dataset.oid;
-          if (state.activeOmens.has(oid)) state.activeOmens.delete(oid);
-          else {
-            var excl = {
-              omen_sin_ex: ['omen_dex_ex'], omen_dex_ex: ['omen_sin_ex'],
-              omen_sin_ann: ['omen_dex_ann','omen_light'], omen_dex_ann: ['omen_sin_ann','omen_light'], omen_light: ['omen_sin_ann','omen_dex_ann','omen_gr_ann'],
-              omen_sin_era: ['omen_dex_era','omen_whittle'], omen_dex_era: ['omen_sin_era','omen_whittle'], omen_whittle: ['omen_sin_era','omen_dex_era'],
-              omen_sin_cor: ['omen_dex_cor'], omen_dex_cor: ['omen_sin_cor'],
-              omen_sin_cry: ['omen_dex_cry'], omen_dex_cry: ['omen_sin_cry'],
-              omen_sin_nec: ['omen_dex_nec'], omen_dex_nec: ['omen_sin_nec'],
-              omen_liege: ['omen_sovereign','omen_blackblooded'], omen_sovereign: ['omen_liege','omen_blackblooded'], omen_blackblooded: ['omen_liege','omen_sovereign']
-            };
-            (excl[oid] || []).forEach(function (x) { state.activeOmens.delete(x); });
-            state.activeOmens.add(oid);
-          }
-          renderAll();
-        });
+      var omenHelp = document.getElementById('cr_omenHelpTxt');
+      var omenEntries = OMENS.map(function (om) {
+        return { om: om, chk: isOmenEligibleFor(state.item, tool, om) };
       });
+      var visibleOmens = state.showAllTools ? omenEntries : omenEntries.filter(function (e) { return e.chk.ok; });
+
+      if (omenHelp) {
+        omenHelp.textContent = state.showAllTools
+          ? 'Showing all Omens (dimmed Omens do not apply to the current tool/item).'
+          : (visibleOmens.length
+            ? 'Showing ' + visibleOmens.length + ' eligible Omen(s) for ' + (tool.fmKind ? getForgemarkDisplayName(tool, state.item) : tool.name) + '.'
+            : 'No Omens apply to ' + (tool.fmKind ? getForgemarkDisplayName(tool, state.item) : tool.name) + ' on this item.');
+      }
+
+      if (!visibleOmens.length) {
+        og.innerHTML = '<div style="font-size:11px;color:var(--dim);padding:4px 2px;">None available for this craft step.</div>';
+      } else {
+        og.innerHTML = visibleOmens.map(function (e) {
+          var om = e.om, ok = e.chk.ok;
+          var on = state.activeOmens.has(om.id);
+          return '<button type="button" class="cr-omen-chip' + (om.isAbyss ? ' abyss-omen' : '') + (on ? ' active' : '') + (!ok && !on ? ' is-inelig' : '') + '" data-oid="' + om.id + '">' +
+            '<span class="cr-omen-dot"></span><span>' + esc(om.name) + '</span></button>';
+        }).join('');
+        og.querySelectorAll('.cr-omen-chip').forEach(function (b) {
+          var omObj = OMENS.find(function (x) { return x.id === b.dataset.oid; });
+          b.addEventListener('mouseenter', function (e) { showOmenHoverTip(e, omObj); });
+          b.addEventListener('mousemove', positionHoverTip);
+          b.addEventListener('mouseleave', hideHoverTip);
+          b.addEventListener('click', function () {
+            var oid = b.dataset.oid;
+            if (state.activeOmens.has(oid)) state.activeOmens.delete(oid);
+            else {
+              var oChk = isOmenEligibleFor(state.item, tool, omObj);
+              if (!oChk.ok) {
+                toast(oChk.reason);
+                return;
+              }
+              var excl = {
+                omen_sin_ex: ['omen_dex_ex'], omen_dex_ex: ['omen_sin_ex'],
+                omen_sin_ann: ['omen_dex_ann','omen_light'], omen_dex_ann: ['omen_sin_ann','omen_light'], omen_light: ['omen_sin_ann','omen_dex_ann','omen_gr_ann'],
+                omen_sin_era: ['omen_dex_era','omen_whittle'], omen_dex_era: ['omen_sin_era','omen_whittle'], omen_whittle: ['omen_sin_era','omen_dex_era'],
+                omen_sin_cor: ['omen_dex_cor'], omen_dex_cor: ['omen_sin_cor'],
+                omen_sin_cry: ['omen_dex_cry'], omen_dex_cry: ['omen_sin_cry'],
+                omen_sin_nec: ['omen_dex_nec'], omen_dex_nec: ['omen_sin_nec'],
+                omen_liege: ['omen_sovereign','omen_blackblooded'], omen_sovereign: ['omen_liege','omen_blackblooded'], omen_blackblooded: ['omen_liege','omen_sovereign']
+              };
+              (excl[oid] || []).forEach(function (x) { state.activeOmens.delete(x); });
+              state.activeOmens.add(oid);
+            }
+            renderAll(true);
+          });
+        });
+      }
     }
 
     function renderItemAndPreview() {
@@ -6340,16 +7032,24 @@
       document.getElementById('cr_itBase').textContent = it.rarity === 'Normal' ? 'Normal Crafting Base' : it.baseName;
       updateItemArtwork(it);
       document.getElementById('cr_itIlvlBadge').textContent = 'iLvl ' + it.ilvl;
-      document.getElementById('cr_itSockBadge').textContent = it.sockets + '/' + it.maxSockets + ' Sockets';
+      var sockEl = document.getElementById('cr_itSockBadge');
+      if (it.maxSockets > 0 || it.sockets > 0) {
+        sockEl.classList.remove('hidden');
+        sockEl.textContent = it.sockets + '/' + it.maxSockets + ' Sockets';
+      } else {
+        sockEl.classList.add('hidden');
+      }
 
       var sl = countSlots(it);
+      var pipMax = it.allowRare === false ? 1 : (it.maxRareEach || 3);
       var pPips = '', sPips = '';
-      for (var i = 0; i < 3; i++) pPips += '<span class="cr-pip' + (i < sl.p ? ' p-on' : '') + '"></span>';
-      for (var j = 0; j < 3; j++) sPips += '<span class="cr-pip' + (j < sl.s ? ' s-on' : '') + '"></span>';
+      for (var i = 0; i < pipMax; i++) pPips += '<span class="cr-pip' + (i < sl.p ? ' p-on' : '') + '"></span>';
+      for (var j = 0; j < pipMax; j++) sPips += '<span class="cr-pip' + (j < sl.s ? ' s-on' : '') + '"></span>';
+      var capTag = it.allowRare === false ? ' <span class="badge b-magic" style="font-size:8.5px;">Magic Only</span>' : (pipMax === 2 ? ' <span class="badge b-abyss" style="font-size:8.5px;">4-Mod Cap</span>' : '');
       document.getElementById('cr_slotBar').innerHTML =
         '<span class="cr-slot-pip">Prefixes ' + pPips + ' (' + sl.p + '/' + sl.maxEach + ')</span>' +
         '<span class="cr-slot-pip">Suffixes ' + sPips + ' (' + sl.s + '/' + sl.maxEach + ')</span>' +
-        '<span class="cr-slot-pip">Total: ' + sl.total + '/' + (sl.maxEach * 2) + '</span>';
+        '<span class="cr-slot-pip">Total: ' + sl.total + '/' + (sl.maxEach * 2) + capTag + '</span>';
 
       // Contextual Bench Banners
       document.getElementById('cr_wellBanner').classList.toggle('hidden', !hasUnrevealedMod(it));
@@ -6544,7 +7244,7 @@
         return '<div class="cr-log-item ' + l.kind + '"><span>' + esc(l.text) + '</span><span style="color:var(--dim);flex-shrink:0;">' + esc(l.t) + '</span></div>';
       }).join('');
     }
-    function renderAll() { renderToolbox(); renderItemAndPreview(); }
+    function renderAll(keepEmptyTab) { renderToolbox(keepEmptyTab); renderItemAndPreview(); }
 
     // ==================== PASTE PARSER ====================
     function parsePastedItem(raw) {
@@ -6624,16 +7324,80 @@
       document.getElementById('cr_btnPresetDagger').addEventListener('click', loadDaggerPreset);
       document.getElementById('cr_btnPresetBoots').addEventListener('click', loadBootsPreset);
 
+      var bsIn = document.getElementById('cr_baseSearchIn');
+      var bsDrop = document.getElementById('cr_baseSearchDrop');
+      var bsClr = document.getElementById('cr_baseSearchClear');
+      if (bsIn && bsDrop) {
+        bsIn.addEventListener('focus', function () { renderBaseSearchDropdown(bsIn.value); });
+        bsIn.addEventListener('input', function () { renderBaseSearchDropdown(bsIn.value); });
+        bsIn.addEventListener('keydown', function (e) {
+          if (bsDrop.classList.contains('hidden')) {
+            if (e.key === 'ArrowDown') { renderBaseSearchDropdown(bsIn.value); e.preventDefault(); }
+            return;
+          }
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (baseSearchMatches.length) {
+              baseSearchIdx = (baseSearchIdx + 1) % baseSearchMatches.length;
+              bsDrop.querySelectorAll('.cr-bs-item').forEach(function (el, idx) { el.classList.toggle('active', idx === baseSearchIdx); });
+              var act = bsDrop.querySelector('.cr-bs-item.active');
+              if (act) act.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (baseSearchMatches.length) {
+              baseSearchIdx = (baseSearchIdx - 1 + baseSearchMatches.length) % baseSearchMatches.length;
+              bsDrop.querySelectorAll('.cr-bs-item').forEach(function (el, idx) { el.classList.toggle('active', idx === baseSearchIdx); });
+              var act2 = bsDrop.querySelector('.cr-bs-item.active');
+              if (act2) act2.scrollIntoView({ block: 'nearest' });
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (baseSearchIdx >= 0 && baseSearchMatches[baseSearchIdx]) {
+              selectBaseById(baseSearchMatches[baseSearchIdx].id, true);
+              bsIn.blur();
+            }
+          } else if (e.key === 'Escape') {
+            bsDrop.classList.add('hidden');
+            bsIn.blur();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!bsIn.contains(e.target) && !bsDrop.contains(e.target) && e.target !== bsClr) {
+            bsDrop.classList.add('hidden');
+          }
+        });
+      }
+      if (bsClr && bsIn) {
+        bsClr.addEventListener('click', function () {
+          bsIn.value = '';
+          bsClr.classList.add('hidden');
+          renderBaseSearchDropdown('');
+          bsIn.focus();
+        });
+      }
+
+      var showAllChk = document.getElementById('cr_showAllChk');
+      if (showAllChk) {
+        showAllChk.addEventListener('change', function (e) {
+          state.showAllTools = !!e.target.checked;
+          renderAll(true);
+        });
+      }
+
       document.querySelectorAll('.cr-tab-tool').forEach(function (b) {
         b.addEventListener('click', function () {
           state.toolTab = b.dataset.tt;
-          if (state.toolTab === 'abyss') {
+          var elig = getEligibleToolsForTab(state.toolTab);
+          if (elig.length) {
+            state.selectedToolId = elig[0].id;
+          } else if (state.toolTab === 'abyss') {
             var bg = state.item.boneGroup;
             state.selectedToolId = bg === 'armour' ? 'bone_rib_pres' : (bg === 'jewellery' ? 'bone_col_pres' : 'bone_jaw_pres');
           } else {
             state.selectedToolId = TOOLS[state.toolTab][0].id;
           }
-          renderAll();
+          renderAll(true);
         });
       });
       document.getElementById('cr_btnClearOmens').addEventListener('click', function () { state.activeOmens.clear(); renderAll(); });
