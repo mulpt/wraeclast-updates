@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.0.5 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.0.6 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -139,7 +139,7 @@
  }
 
  /* ==================== SHARED PRIMITIVES ==================== */
- .app-main { max-width: 1580px; margin: 0 auto; padding: 12px 14px 48px; }
+ .app-main { max-width: 1580px; margin: 0 auto; padding: 12px 14px 72px; }
  .panel { background: var(--surf); border: 1px solid var(--border); border-radius: var(--r); }
  .panel-2 { background: var(--surf-2); border: 1px solid var(--border); border-radius: var(--r-sm); }
  .pad { padding: 12px 13px; }
@@ -649,10 +649,11 @@
  .cr-tool-btn.decraft.selected { border-color: var(--rose); background: rgba(244, 63, 94, 0.11); box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35); }
  .cr-tool-btn.abyss.selected { border-color: var(--abyss); background: rgba(16, 185, 129, 0.14); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45); }
  .cr-tool-btn.forge.selected { border-color: #f87171; background: rgba(239, 68, 68, 0.14); box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45); }
- .cr-tb-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; }
- .cr-tb-name { font-size: 11px; font-weight: 800; line-height: 1.2; }
- .cr-tb-sub { font-size: 9.8px; color: var(--muted); line-height: 1.25; }
- .cr-tb-cost { font-family: var(--mono); font-size: 9.2px; color: var(--amber); font-weight: 700; flex-shrink: 0; }
+ .cr-tb-top { display: flex; align-items: flex-start; gap: 6px; width: 100%; min-width: 0; }
+ .cr-tb-name { font-size: 11px; font-weight: 800; line-height: 1.25; min-width: 0; flex: 1; overflow-wrap: break-word; word-break: break-word; }
+ .cr-tb-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; width: 100%; margin-top: auto; padding-top: 2px; }
+ .cr-tb-sub { font-size: 9.8px; color: var(--muted); line-height: 1.25; min-width: 0; flex: 1; }
+ .cr-tb-cost { font-family: var(--mono); font-size: 9.4px; color: var(--amber); font-weight: 800; flex-shrink: 0; white-space: nowrap; }
 
  .cr-omen-grid { display: flex; flex-wrap: wrap; gap: 5px; max-height: 220px; overflow-y: auto; }
  .cr-omen-chip {
@@ -737,9 +738,31 @@
  .cr-risk-pill.mark-pick { background: rgba(249, 115, 22, 0.22); border-color: #fb923c; color: #fed7aa; }
 
  .cr-exec-box {
- padding: 12px 14px; background: #080e1c; border-top: 1px solid var(--border);
- display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+ padding: 11px 14px; background: #080e1c; border-top: 1px solid var(--border);
+ display: flex; flex-direction: column; align-items: stretch; gap: 8px;
  }
+ .cr-exec-info { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
+ .cr-exec-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+ .cr-empty-workbench {
+ padding: 26px 18px; text-align: center;
+ display: flex; flex-direction: column; align-items: center; gap: 10px;
+ }
+ .cr-empty-wb-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
+ .cr-empty-wb-sub { font-size: 11.5px; color: var(--muted); max-width: 360px; line-height: 1.45; }
+ .cr-targets-bar {
+ display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+ padding: 6px 8px; margin-bottom: 8px; border-radius: 7px;
+ background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);
+ font-size: 10px;
+ }
+ .cr-tgt-chip {
+ appearance: none; cursor: pointer;
+ display: inline-flex; align-items: center; gap: 4px;
+ padding: 2px 6px; border-radius: 99px;
+ background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.55);
+ color: #a7f3d0; font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+ }
+ .cr-tgt-chip:hover { background: rgba(244, 63, 94, 0.22); border-color: rgba(244, 63, 94, 0.6); color: #fecdd3; }
  .cr-kpi-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
  .cr-kpi-tile { padding: 8px 9px; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--border); }
  .cr-kpi-tile .lbl { font-family: var(--mono); font-size: 9px; text-transform: uppercase; color: var(--muted); }
@@ -1031,7 +1054,7 @@
  .tier-alt { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; line-height: 1.2; }
  .kpi-val { display: flex; align-items: center; gap: 5px; line-height: 1.2; }
  .mc-foot > span { display: inline-flex; align-items: center; gap: 3px; }
- .cr-tb-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+ .cr-tb-head-l { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
  .cr-tool-ico {
  width: 19px; height: 19px; object-fit: contain; flex-shrink: 0; border-radius: 4px; display: block;
  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
@@ -1129,7 +1152,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.5 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.6 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -1550,6 +1573,7 @@
  <button type="button" id="cr_btnUndo" class="btn btn-sm" disabled>&#8630; Undo</button>
  <button type="button" id="cr_btnSaveCp" class="btn btn-sm btn-cyan">Checkpoint</button>
  <button type="button" id="cr_btnLoadCp" class="btn btn-sm" disabled>Restore</button>
+ <button type="button" id="cr_btnResetAll" class="btn btn-sm btn-rose" title="Clear item, spent currency, history, targets &amp; active path back to an empty Crafter">Reset All</button>
  </div>
  </div>
 
@@ -1642,7 +1666,18 @@
 
  <!-- CENTER: ITEM WORKBENCH -->
  <div class="cr-stack">
- <div id="cr_itemBox" class="panel cr-item-box">
+ <div id="cr_itemBox" class="panel cr-item-box r-normal">
+ <div id="cr_emptyWorkbench" class="cr-empty-workbench hidden">
+ <div class="cr-empty-wb-title">Crafter Workbench is Empty</div>
+ <div class="cr-empty-wb-sub">Search or select an item base above, paste a PoE 2 item from your clipboard, or load a sample preset to start crafting.</div>
+ <div class="grp" style="justify-content:center;margin-top:4px;">
+ <button type="button" id="cr_emptyBtnBlank" class="btn btn-sm btn-primary">+ Start Blank Base</button>
+ <button type="button" id="cr_emptyBtnPaste" class="btn btn-sm btn-cyan">Paste Item</button>
+ <button type="button" id="cr_emptyBtnClip" class="btn btn-sm btn-emerald">Grab Clipboard</button>
+ <button type="button" id="cr_emptyBtnPreset" class="btn btn-sm btn-amber">Preset: Foe Bane</button>
+ </div>
+ </div>
+ <div id="cr_itemContent">
  <div class="cr-item-head">
  <div class="cr-item-head-left">
  <div id="cr_itemArtBox" class="cr-item-art" title="Item base artwork (live cached via server.py)">
@@ -1698,14 +1733,15 @@
  <div id="cr_affixList" class="cr-affix-list"></div>
 
  <div class="cr-exec-box">
- <div style="min-width:0;flex:1;">
+ <div class="cr-exec-info">
  <div id="cr_selectedActionTitle" style="font-size:12.5px;font-weight:800;color:#fff;">Select a currency on the left</div>
- <div id="cr_selectedActionDesc" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;">Click any orb, essence, bone, forgemark, or rune to preview exact odds.</div>
+ <div id="cr_selectedActionDesc" class="mono" style="font-size:10px;color:var(--muted);">Click any orb, essence, bone, forgemark, or rune to preview exact odds.</div>
  </div>
- <div class="grp">
+ <div class="cr-exec-btns">
  <button type="button" id="cr_btnApplyAction" class="btn btn-primary">Apply Craft</button>
- <button type="button" id="cr_btnReroll" class="btn btn-sm btn-amber" title="Revert last roll &amp; try the same orb again (keeps tallying orb tries &amp; cost)">&#8635; Reroll (1&times;)</button>
- <button type="button" id="cr_btnApply50" class="btn btn-sm btn-emerald" title="Roll up to 50 times (resetting to pre-roll state on miss for single-step crafts) until a starred Target Mod hits">Roll until Target (&le;50)</button>
+ <button type="button" id="cr_btnReroll" class="btn btn-sm btn-amber" title="Revert to pre-roll state &amp; retry the same orb (keeps tallying orb tries &amp; cost)">&#8635; Reroll (1&times;)</button>
+ <button type="button" id="cr_btnApply50" class="btn btn-sm btn-emerald" title="Auto-roll up to your selected Tries budget until a starred ★ Target Mod hits">Roll until Target (&le;10)</button>
+ </div>
  </div>
  </div>
  </div>
@@ -1761,6 +1797,7 @@
  </div>
  </div>
 
+ <div id="cr_activeTargetsBar" class="cr-targets-bar hidden"></div>
  <div style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">
  Click any modifier below to toggle it as a <strong style="color:#6ee7b7;">Target Goal &#9733;</strong> and compute expected tries &amp; live cost.
  </div>
@@ -6817,8 +6854,8 @@
  pathGoals: [], // [{ group, minVal, source }]
  poolSourceLabel: 'Built-in',
  activePath: null, // { title, steps: [{ lbl, cls, toolTab, toolId, omens }], idx: 0 }
- activeOmens: new Set(['omen_dex_nec', 'omen_echoes']),
- targetGroups: new Set(['cast_speed', 'ab_ulaman_crit_spd']),
+ activeOmens: new Set(),
+ targetGroups: new Set(),
  probFilter: '',
  item: null,
  undoStack: [],
@@ -6964,7 +7001,7 @@
  }
  function showToolHoverTip(ev, tool) {
  if (!hoverTipEl) hoverTipEl = document.getElementById('cr_hoverTip');
- if (!hoverTipEl || !tool) return;
+ if (!hoverTipEl || !tool || !state.item) return;
  var chk = canApplyTool(state.item, tool, state.activeOmens);
  var dispName = tool.fmKind ? getForgemarkDisplayName(tool, state.item) : tool.name;
  var costTxt = fmtCost(CURRENCY_COST_EX[tool.costKey] || 1);
@@ -6988,7 +7025,7 @@
  }
  function showOmenHoverTip(ev, om) {
  if (!hoverTipEl) hoverTipEl = document.getElementById('cr_hoverTip');
- if (!hoverTipEl || !om) return;
+ if (!hoverTipEl || !om || !state.item) return;
  var on = state.activeOmens.has(om.id);
  var tool = getTool(state.selectedToolId);
  var chk = isOmenEligibleFor(state.item, tool, om);
@@ -7272,7 +7309,7 @@
  if (!b) return;
  populateTypeAndBasePickers(b.itemClass, b.id);
  state.item = makeBlankItem(b.id, document.getElementById('cr_ilvlIn').value);
- state.undoStack = []; state.selectedModId = null;
+ state.undoStack = []; state.selectedModId = null; state.lastRollMeta = null;
  var drop = document.getElementById('cr_baseSearchDrop');
  var inp = document.getElementById('cr_baseSearchIn');
  var clr = document.getElementById('cr_baseSearchClear');
@@ -7357,7 +7394,7 @@
  { id: 'm3', group: 'max_mana', slot: 'Prefix', label: '+# to maximum Mana', val: 138, min: 125, max: 154, tier: 1, req: 74, tags: ['Mana'], fractured: false },
  { id: 'm4', group: 'red_attr', slot: 'Suffix', label: '#% reduced Attribute Requirements', val: 28, min: 22, max: 29, tier: 2, req: 36, tags: ['Attribute'], fractured: false }
  ];
- state.item = it; state.undoStack = []; state.selectedModId = 'm4';
+ state.item = it; state.undoStack = []; state.selectedModId = 'm4'; state.lastRollMeta = null;
  state.toolTab = 'abyss'; state.selectedToolId = 'bone_jaw_pres';
  state.activeOmens = new Set(['omen_dex_nec', 'omen_echoes']);
  state.targetGroups = new Set(['cast_speed', 'ab_ulaman_crit_spd', 'spell_crit']);
@@ -7375,7 +7412,7 @@
  { id: 'd2', group: 'flat_phys', slot: 'Prefix', label: 'Adds # Physical Damage', val: 36, min: 28, max: 41, tier: 2, req: 58, tags: ['Damage','Physical','Attack'], fractured: false },
  { id: 'd3', group: 'life_on_kill', slot: 'Suffix', label: 'Gain # Life per Enemy Killed', val: 18, min: 10, max: 23, tier: 2, req: 30, tags: ['Life'], fractured: false }
  ];
- state.item = it; state.undoStack = []; state.selectedModId = 'd3';
+ state.item = it; state.undoStack = []; state.selectedModId = 'd3'; state.lastRollMeta = null;
  state.toolTab = 'forgemarks'; state.selectedToolId = 'blood_komaki';
  state.activeOmens = new Set();
  state.targetGroups = new Set(['bm_engulf', 'bm_pustule']);
@@ -7395,7 +7432,7 @@
  { id: 'b4', group: 'cold_res', slot: 'Suffix', label: '+#% to Cold Resistance', val: 39, min: 36, max: 45, tier: 1, req: 76, tags: ['Elemental','Cold','Resistance'], fractured: false },
  { id: 'b5', group: 'stun_thr', slot: 'Suffix', label: '#% increased Stun Threshold', val: 19, min: 14, max: 23, tier: 2, req: 34, tags: ['Defence'], fractured: false }
  ];
- state.item = it; state.undoStack = []; state.selectedModId = 'b1';
+ state.item = it; state.undoStack = []; state.selectedModId = 'b1'; state.lastRollMeta = null;
  state.toolTab = 'forgemarks'; state.selectedToolId = 'fm_upgrade';
  state.activeOmens = new Set();
  state.targetGroups = new Set(['move_speed', 'chaos_res']);
@@ -7886,6 +7923,7 @@
  }
 
  function getEligibleToolsForTab(tabKey) {
+ if (!state.item) return [];
  var list = TOOLS[tabKey] || [];
  return list.filter(function (t) {
  var cleanOmens = new Set();
@@ -8439,12 +8477,27 @@
  var TAB_LABELS = { orbs: 'Orbs', essences: 'Essences', abyss: 'Abyss', forgemarks: 'Forgemarks', runes: 'Runes' };
 
  function renderToolbox(keepEmptyTab) {
+ var showAllChk = document.getElementById('cr_showAllChk');
+ if (showAllChk) showAllChk.checked = !!state.showAllTools;
+
+ if (!state.item) {
+ document.querySelectorAll('.cr-tab-tool').forEach(function (b) {
+ var tk = b.dataset.tt;
+ b.classList.toggle('active', tk === state.toolTab);
+ b.classList.add('is-empty');
+ b.innerHTML = '<span>' + esc(TAB_LABELS[tk] || tk) + '</span><span class="cr-tab-cnt">0</span>';
+ });
+ document.getElementById('cr_toolGrid').innerHTML = '<div class="cr-empty-box"><strong>No item loaded</strong><br/>Pick a Base, load a Preset, or Paste an item to view eligible currencies.</div>';
+ var og0 = document.getElementById('cr_omenGrid');
+ if (og0) og0.innerHTML = '<div style="font-size:11px;color:var(--dim);padding:4px 2px;">Load an item first to view eligible Omens.</div>';
+ var oh0 = document.getElementById('cr_omenHelpTxt');
+ if (oh0) oh0.textContent = 'Select or paste an item to see matching Ritual & Abyssal Omens.';
+ return;
+ }
+
  ensureValidSelection(!!keepEmptyTab);
  var curTool = getTool(state.selectedToolId);
  pruneIneligibleOmens(state.item, curTool);
-
- var showAllChk = document.getElementById('cr_showAllChk');
- if (showAllChk) showAllChk.checked = !!state.showAllTools;
 
  document.querySelectorAll('.cr-tab-tool').forEach(function (b) {
  var tk = b.dataset.tt;
@@ -8482,8 +8535,8 @@
  + (!chk.ok ? ' is-inelig' : '');
  var icoHtml = window.WraeclastIcons ? window.WraeclastIcons.renderIcon(dispName, t.id, '', 'cr-tool-ico') : '';
  return '<button type="button" class="' + cls + '" data-tid="' + t.id + '">' +
- '<div class="cr-tb-top"><span class="cr-tb-head-l">' + icoHtml + '<span class="cr-tb-name">' + esc(dispName) + '</span></span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div>' +
- '<div class="cr-tb-sub">' + esc(chk.ok ? t.sub : '⚠ ' + chk.reason) + '</div></button>';
+ '<div class="cr-tb-top"><span class="cr-tb-head-l">' + icoHtml + '<span class="cr-tb-name">' + esc(dispName) + '</span></span></div>' +
+ '<div class="cr-tb-foot"><span class="cr-tb-sub">' + esc(chk.ok ? t.sub : '⚠ ' + chk.reason) + '</span><span class="cr-tb-cost">' + fmtCost(CURRENCY_COST_EX[t.costKey] || 1) + '</span></div></button>';
  }).join('');
  grid.querySelectorAll('.cr-tool-btn').forEach(function (b) {
  var tObj = getTool(b.dataset.tid);
@@ -8554,6 +8607,41 @@
 
  function renderItemAndPreview() {
  var it = state.item;
+ var emptyWb = document.getElementById('cr_emptyWorkbench');
+ var itemCont = document.getElementById('cr_itemContent');
+ var listQBtn = document.getElementById('cr_btnListQueue');
+ if (!it) {
+ if (emptyWb) emptyWb.classList.remove('hidden');
+ if (itemCont) itemCont.classList.add('hidden');
+ if (listQBtn) listQBtn.disabled = true;
+ var box0 = document.getElementById('cr_itemBox');
+ if (box0) box0.className = 'panel cr-item-box r-normal';
+ var mb0 = document.getElementById('cr_probModeBadge');
+ if (mb0) { mb0.textContent = 'IDLE'; mb0.className = 'badge b-slate'; }
+ document.getElementById('cr_removalPreviewWrap').classList.add('hidden');
+ var atb0 = document.getElementById('cr_activeTargetsBar');
+ if (atb0) atb0.classList.add('hidden');
+ document.getElementById('cr_poolWeightBadge').textContent = '0 wt';
+ document.getElementById('cr_addList').innerHTML = '<div style="padding:18px 12px;text-align:center;color:var(--muted);font-size:11.5px;">Select an item base, paste an item, or pick a preset to preview modifier pools and hit odds.</div>';
+ document.getElementById('cr_kpiHitPct').textContent = '—';
+ document.getElementById('cr_kpiTries').textContent = '—';
+ document.getElementById('cr_kpiCost').textContent = '—';
+ var cp0 = document.getElementById('cr_tryCumPct'), cc0 = document.getElementById('cr_tryCumCost'), u0 = document.getElementById('cr_orbUsedPill');
+ if (cp0) cp0.textContent = '—';
+ if (cc0) cc0.textContent = '—';
+ if (u0) { u0.textContent = 'Used: 0×'; u0.className = 'badge b-slate'; }
+ document.getElementById('cr_spentPill').textContent = 'Spent: ' + Math.round(state.spentEx).toLocaleString() + ' EX (' + (state.spentEx / FX.exPerC).toFixed(1) + ' C · ' + (state.spentEx / FX.exPerDiv).toFixed(2) + ' DIV)';
+ document.getElementById('cr_btnUndo').disabled = state.undoStack.length === 0;
+ document.getElementById('cr_btnLoadCp').disabled = !state.checkpoint;
+ document.getElementById('cr_btnSaveCp').disabled = true;
+ renderLog();
+ return;
+ }
+ if (emptyWb) emptyWb.classList.add('hidden');
+ if (itemCont) itemCont.classList.remove('hidden');
+ if (listQBtn) listQBtn.disabled = false;
+ document.getElementById('cr_btnSaveCp').disabled = false;
+
  var tool = getTool(state.selectedToolId);
  var prev = computeActionPreview(it, tool, state.activeOmens);
 
@@ -8664,21 +8752,28 @@
  : 'Cannot apply: ' + prev.reason;
  document.getElementById('cr_btnApplyAction').disabled = !prev.ok;
  document.getElementById('cr_btnApplyAction').textContent = tool.fmKind ? 'Apply Mark' : (tool.boneGroup ? 'Desecrate Item' : 'Apply Craft');
+ var hasRetrySnap = !!(state.lastRollMeta && state.lastRollMeta.preItem);
+ var retryTool = hasRetrySnap ? getTool(state.lastRollMeta.toolId) : tool;
+ var retryOmens = hasRetrySnap ? new Set(state.lastRollMeta.omensArr || []) : state.activeOmens;
+ var retryPrev = hasRetrySnap ? computeActionPreview(state.lastRollMeta.preItem, retryTool, retryOmens) : null;
  var rrBtn = document.getElementById('cr_btnReroll');
  if (rrBtn) {
- var hasPrevSnap = !!(state.lastRollMeta && state.lastRollMeta.preItem);
- rrBtn.disabled = !hasPrevSnap && !prev.ok;
- var rrTool = (hasPrevSnap && !prev.ok) ? getTool(state.lastRollMeta.toolId) : tool;
+ rrBtn.disabled = !(hasRetrySnap && retryPrev && retryPrev.ok) && !prev.ok;
  rrBtn.textContent = '↻ Reroll (1×)';
- rrBtn.title = hasPrevSnap
- ? 'Revert to pre-roll state & retry ' + rrTool.name + ' (keeps orb try tally & cost)'
- : (prev.ok ? 'Roll 1 ' + tool.name + ' (saves pre-roll snapshot for instant rerolls)' : 'Select an eligible craft first');
+ rrBtn.title = (hasRetrySnap && retryPrev && retryPrev.ok)
+ ? 'Undo last roll & retry ' + retryTool.name + ' (1×) — keeps total tries & spent cost'
+ : (prev.ok ? 'Roll 1 ' + tool.name + ' from current state (saves pre-roll state for instant rerolls)' : 'Select an eligible craft first');
  }
- var maxRollsN = Math.max(50, Math.min(500, parseInt(state.simTries, 10) || 50));
+ var maxRollsN = Math.max(1, Math.min(500, parseInt(state.simTries, 10) || 10));
  var b50 = document.getElementById('cr_btnApply50');
  if (b50) {
- b50.disabled = !prev.ok || !prev.addPool || !!tool.fmKind;
+ var canRollCur = !!(prev.ok && prev.addPool && !tool.fmKind);
+ var canRollRetry = !!(hasRetrySnap && retryPrev && retryPrev.ok && retryPrev.addPool && !retryTool.fmKind && (!prev.ok || retryTool.id === tool.id));
+ b50.disabled = !canRollCur && !canRollRetry;
  b50.textContent = 'Roll until Target (≤' + maxRollsN + ')';
+ b50.title = canRollCur
+ ? 'Auto-roll up to ' + maxRollsN + ' ' + tool.name + ' tries until a starred ★ Target Mod hits'
+ : (canRollRetry ? 'Retry up to ' + maxRollsN + ' more ' + retryTool.name + ' tries from pre-roll state until a starred ★ Target hits' : 'Select an orb that rolls modifiers (and star a ★ target on the right)');
  }
 
  // Right Column: Probability Inspector
@@ -8706,7 +8801,9 @@
 
  var addList = document.getElementById('cr_addList');
  var hitProb = 0;
+ var atbHide = document.getElementById('cr_activeTargetsBar');
  if (!prev.ok) {
+ if (atbHide) atbHide.classList.add('hidden');
  document.getElementById('cr_poolWeightBadge').textContent = '0 wt';
  addList.innerHTML = '<div style="padding:14px;text-align:center;color:var(--amber);font-size:12px;">' + esc(prev.reason) + '</div>';
  } else if (prev.special) {
@@ -8735,6 +8832,35 @@
  });
  hitProb = prev.addPool.multiRolls > 1 ? 1 - Math.pow(Math.max(0, 1 - targetSingleSum), prev.addPool.multiRolls) : targetSingleSum;
  }
+
+ // Render Active Starred Targets strip so user always sees which mod(s) drive Target Hit Chance
+ var atb = document.getElementById('cr_activeTargetsBar');
+ var activeStars = prev.addPool.rows.filter(function (r) { return state.targetGroups.has(r.fam.group); });
+ if (atb) {
+ if (activeStars.length) {
+ atb.classList.remove('hidden');
+ atb.innerHTML = '<span style="color:#6ee7b7;font-weight:800;font-family:var(--mono);">★ Targets (' + activeStars.length + '):</span>' +
+ activeStars.map(function (r) {
+ return '<button type="button" class="cr-tgt-chip" data-unstar="' + esc(r.fam.group) + '" title="Click to unstar">' + esc(r.fam.label) + ' (' + fmtPct(r.prob * 100) + ') &times;</button>';
+ }).join('') +
+ '<button type="button" id="cr_btnClearStars" class="btn btn-xs" style="margin-left:auto;">Clear ★</button>';
+ atb.querySelectorAll('.cr-tgt-chip').forEach(function (cb) {
+ cb.addEventListener('click', function () { state.targetGroups.delete(cb.dataset.unstar); renderItemAndPreview(); });
+ });
+ var csb = document.getElementById('cr_btnClearStars');
+ if (csb) csb.addEventListener('click', function () { state.targetGroups.clear(); renderItemAndPreview(); });
+ } else {
+ atb.classList.add('hidden');
+ }
+ }
+
+ // Float starred modifiers to the top so they are never hidden below the fold
+ filtered = filtered.slice().sort(function (a, b) {
+ var sa = state.targetGroups.has(a.fam.group) ? 1 : 0;
+ var sb = state.targetGroups.has(b.fam.group) ? 1 : 0;
+ if (sa !== sb) return sb - sa;
+ return b.prob - a.prob;
+ });
 
  if (!filtered.length) {
  addList.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:11.5px;">No eligible modifiers match the active Omens / iLvl / filter.</div>';
@@ -9627,7 +9753,16 @@
  document.querySelectorAll('.cr-pstart-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.ps === state.pathStart); });
  document.querySelectorAll('.cr-psort-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.pso === state.pathSort); });
  renderActivePathTracker();
- if (!isPaths || !state.item) return;
+ if (!isPaths) return;
+ if (!state.item) {
+ var gl0 = document.getElementById('cr_goalList');
+ if (gl0) gl0.innerHTML = '<div class="cr-empty-box" style="padding:10px;">Select or paste an item base first to build crafting paths.</div>';
+ var pl0 = document.getElementById('cr_pathList');
+ if (pl0) pl0.innerHTML = '<div class="cr-empty-box">No item base selected yet.</div>';
+ var cb0 = document.getElementById('cr_pathsCountBadge');
+ if (cb0) cb0.textContent = '0 paths';
+ return;
+ }
 
  // Filter out any goals that don't exist on the newly selected item class
  var allFams = getAllFamiliesForItem(state.item);
@@ -9809,7 +9944,7 @@
  typeSel.addEventListener('change', function () {
  populateTypeAndBasePickers(typeSel.value, null);
  state.item = makeBlankItem(sel.value, document.getElementById('cr_ilvlIn').value);
- state.undoStack = []; state.selectedModId = null;
+ state.undoStack = []; state.selectedModId = null; state.lastRollMeta = null;
  if (state.toolTab === 'abyss') {
  var bg = state.item.boneGroup;
  state.selectedToolId = bg === 'armour' ? 'bone_rib_pres' : (bg === 'jewellery' ? 'bone_col_pres' : 'bone_jaw_pres');
@@ -9819,20 +9954,23 @@
  });
  sel.addEventListener('change', function () {
  state.item = makeBlankItem(sel.value, document.getElementById('cr_ilvlIn').value);
- state.undoStack = []; state.selectedModId = null;
+ state.undoStack = []; state.selectedModId = null; state.lastRollMeta = null;
  pushLog('Switched base → ' + state.item.baseName + ' (iLvl ' + state.item.ilvl + ')', '');
  renderAll();
  });
  window.addEventListener('scroll', hideHoverTip, true);
  loadLiveBaseCatalog();
  document.getElementById('cr_ilvlIn').addEventListener('change', function (e) {
- state.item.ilvl = Math.max(1, Math.min(85, parseInt(e.target.value, 10) || 74));
- e.target.value = state.item.ilvl;
+ var iv = Math.max(1, Math.min(85, parseInt(e.target.value, 10) || 74));
+ e.target.value = iv;
+ if (!state.item) return;
+ state.item.ilvl = iv;
+ state.lastRollMeta = null;
  renderAll();
  });
  document.getElementById('cr_btnNewBlank').addEventListener('click', function () {
  state.item = makeBlankItem(sel.value, document.getElementById('cr_ilvlIn').value);
- state.undoStack = []; state.selectedModId = null;
+ state.undoStack = []; state.selectedModId = null; state.lastRollMeta = null;
  pushLog('Started blank ' + state.item.baseName + ' (iLvl ' + state.item.ilvl + ')', '');
  renderAll();
  });
@@ -9920,6 +10058,7 @@
  document.getElementById('cr_probSearchIn').addEventListener('input', function (e) { state.probFilter = e.target.value; renderItemAndPreview(); });
 
  document.getElementById('cr_btnApplyAction').addEventListener('click', function () {
+ if (!state.item) { toast('Load or select an item first.'); return; }
  var tool = getTool(state.selectedToolId);
  var preSnap = cloneItem(state.item);
  state.undoStack.push({ item: cloneItem(preSnap), spentEx: state.spentEx });
@@ -9935,6 +10074,7 @@
  });
 
  document.getElementById('cr_btnReroll').addEventListener('click', function () {
+ if (!state.item) { toast('Load or select an item first.'); return; }
  var curTool = getTool(state.selectedToolId);
  var canCur = canApplyTool(state.item, curTool, state.activeOmens).ok;
  var useTool = curTool;
@@ -9991,31 +10131,49 @@
  });
 
  document.getElementById('cr_btnApply50').addEventListener('click', function () {
- var tool = getTool(state.selectedToolId);
- var prev = computePreview(state.item, tool, state.activeOmens);
- if (!prev.ok || !prev.addPool) { toast(prev.reason || 'Cannot roll this craft.'); return; }
+ if (!state.item) { toast('Load or select an item first.'); return; }
+ var curTool = getTool(state.selectedToolId);
+ var curPrev = computeActionPreview(state.item, curTool, state.activeOmens);
+ var useTool = curTool;
+ var useOmens = state.activeOmens;
+ var preSnap = null;
+ var prev = curPrev;
+
+ if (curPrev.ok && curPrev.addPool && !curTool.fmKind) {
+ preSnap = cloneItem(state.item);
+ } else if (state.lastRollMeta && state.lastRollMeta.preItem) {
+ var rt = getTool(state.lastRollMeta.toolId);
+ var ro = new Set(state.lastRollMeta.omensArr || []);
+ var rp = computeActionPreview(state.lastRollMeta.preItem, rt, ro);
+ if (rp.ok && rp.addPool && !rt.fmKind) {
+ useTool = rt;
+ useOmens = ro;
+ prev = rp;
+ preSnap = cloneItem(state.lastRollMeta.preItem);
+ }
+ }
+ if (!preSnap || !prev.ok || !prev.addPool) { toast((curPrev && curPrev.reason) || 'Cannot roll this craft.'); return; }
+
  var hasAnyStar = prev.addPool.rows.some(function (r) { return state.targetGroups.has(r.fam.group); });
  if (!hasAnyStar) {
- toast('Star at least one ★ Target modifier on the right first!');
+ toast('Click any modifier on the right to star (★) a target first!');
  return;
  }
- var maxRolls = Math.max(50, Math.min(500, parseInt(state.simTries, 10) || 50));
- var preSnap = cloneItem(state.item);
- state.undoStack.push({ item: cloneItem(preSnap), spentEx: state.spentEx });
+ var maxRolls = Math.max(1, Math.min(500, parseInt(state.simTries, 10) || 10));
+ state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
  if (state.undoStack.length > 40) state.undoStack.shift();
 
- // Repeatable in-place crafts (Chaos Orbs) mutate continuously; single-transition crafts (Transmute, Augment, Regal, Exalt, Alchemy, Abyssal Bones, Essences) reset to preSnap on miss so all N tries actually run!
- var isRepeatableInPlace = (tool.id === 'chaos' || tool.id === 'chaos_g' || tool.id === 'chaos_p');
+ // Repeatable in-place crafts (Chaos Orbs) mutate continuously; single-step crafts (Transmute, Augment, Regal, Exalt, Alchemy, Abyssal Bones, Essences) reset to preSnap on each miss so every roll in the budget actually runs!
+ var isRepeatableInPlace = (useTool.id === 'chaos' || useTool.id === 'chaos_g' || useTool.id === 'chaos_p');
  var workItem = cloneItem(preSnap);
  var lastAttemptItem = cloneItem(preSnap);
  var rolls = 0, hit = false, spent = 0, hitModTxt = '';
  for (var i = 0; i < maxRolls; i++) {
  var trialItem = isRepeatableInPlace ? workItem : cloneItem(preSnap);
- var res = executeOnce(trialItem, tool, state.activeOmens, true);
+ var res = executeOnce(trialItem, useTool, useOmens, true);
  if (!res.ok) {
- // If repeatable in-place hit a dead-end (e.g. Omen constraint), fall back to preSnap
  trialItem = cloneItem(preSnap);
- res = executeOnce(trialItem, tool, state.activeOmens, true);
+ res = executeOnce(trialItem, useTool, useOmens, true);
  if (!res.ok) break;
  }
  rolls++;
@@ -10032,14 +10190,15 @@
  if (!rolls) { state.undoStack.pop(); toast('Could not execute roll.'); return; }
  state.item = lastAttemptItem;
  state.spentEx += spent;
- recordOrbUsage(tool.id, rolls, spent);
- state.lastRollMeta = { preItem: preSnap, toolId: tool.id, omensArr: Array.from(state.activeOmens) };
- pushLog((hit ? 'HIT TARGET in ' : 'Missed all ') + rolls + ' ' + tool.name + ' roll(s) (-' + fmtCost(spent) + ')' + (hitModTxt ? ' — ' + hitModTxt : ''), hit ? 'good' : 'bad');
- toast(hit ? 'Hit starred target in ' + rolls + ' ' + tool.name + ' tries (-' + fmtCost(spent) + ')!' : 'No hit after ' + rolls + ' tries (-' + fmtCost(spent) + ') — click Reroll or try again');
+ recordOrbUsage(useTool.id, rolls, spent);
+ state.lastRollMeta = { preItem: preSnap, toolId: useTool.id, omensArr: Array.from(useOmens) };
+ pushLog((hit ? 'HIT TARGET in ' : 'Missed all ') + rolls + ' ' + useTool.name + ' roll(s) (-' + fmtCost(spent) + ')' + (hitModTxt ? ' — ' + hitModTxt : ''), hit ? 'good' : 'bad');
+ toast(hit ? 'Hit starred target in ' + rolls + ' ' + useTool.name + ' tries (-' + fmtCost(spent) + ')!' : 'No hit after ' + rolls + ' tries (-' + fmtCost(spent) + ') — press again to keep rolling');
  renderAll(true);
  });
 
  document.getElementById('cr_btnMonteCarlo').addEventListener('click', function () {
+ if (!state.item) { toast('Load or select an item first.'); return; }
  var tool = getTool(state.selectedToolId);
  var hits = 0, trials = 1000;
  for (var i = 0; i < trials; i++) {
@@ -10057,11 +10216,12 @@
  state.item = prev.item; state.spentEx = prev.spentEx;
  pushLog('Undid last step', ''); renderAll();
  });
- document.getElementById('cr_btnSaveCp').addEventListener('click', function () { state.checkpoint = cloneItem(state.item); toast('Checkpoint saved!'); renderItemAndPreview(); });
+ document.getElementById('cr_btnSaveCp').addEventListener('click', function () { if (!state.item) return; state.checkpoint = cloneItem(state.item); toast('Checkpoint saved!'); renderItemAndPreview(); });
  document.getElementById('cr_btnLoadCp').addEventListener('click', function () {
  if (!state.checkpoint) return;
- state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
+ if (state.item) state.undoStack.push({ item: cloneItem(state.item), spentEx: state.spentEx });
  state.item = cloneItem(state.checkpoint);
+ state.lastRollMeta = null;
  pushLog('Restored checkpoint', 'good'); renderAll();
  });
  document.getElementById('cr_btnResetSpent').addEventListener('click', function () { state.spentEx = 0; state.orbTries = {}; state.lastRollMeta = null; state.log = []; renderItemAndPreview(); });
@@ -10072,7 +10232,7 @@
  document.getElementById('cr_cancelPasteBtn').addEventListener('click', function () { document.getElementById('cr_pasteModal').classList.add('hidden'); });
  document.getElementById('cr_confirmPasteBtn').addEventListener('click', function () {
  var raw = document.getElementById('cr_pasteInput').value.trim(); if (!raw) return;
- state.item = parsePastedItem(raw); state.undoStack = []; state.selectedModId = null;
+ state.item = parsePastedItem(raw); state.undoStack = []; state.selectedModId = null; state.lastRollMeta = null;
  populateTypeAndBasePickers(state.item.itemClass, state.item.baseId);
  document.getElementById('cr_ilvlIn').value = state.item.ilvl;
  document.getElementById('cr_pasteModal').classList.add('hidden');
@@ -10080,23 +10240,26 @@
  });
 
  document.getElementById('cr_btnModPoolModal').addEventListener('click', function () {
- document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(state.item.itemClass), null, 2);
+ var cls = state.item ? state.item.itemClass : (typeSel.value || 'Wands');
+ document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(cls), null, 2);
  document.getElementById('cr_poolModal').classList.remove('hidden');
  });
  document.getElementById('cr_closePoolModal').addEventListener('click', function () { document.getElementById('cr_poolModal').classList.add('hidden'); });
  document.getElementById('cr_savePoolBtn').addEventListener('click', function () {
  try {
+ var cls = state.item ? state.item.itemClass : (typeSel.value || 'Wands');
  var parsed = JSON.parse(document.getElementById('cr_poolJsonIn').value);
  if (!Array.isArray(parsed)) throw new Error('Expected an array of mod families');
- MOD_POOLS[state.item.itemClass] = parsed;
+ MOD_POOLS[cls] = parsed;
  document.getElementById('cr_poolModal').classList.add('hidden');
- toast('Updated ' + state.item.itemClass + ' weights!'); renderAll();
+ toast('Updated ' + cls + ' weights!'); renderAll();
  } catch (e) { toast('Invalid JSON: ' + e.message); }
  });
  document.getElementById('cr_resetPoolBtn').addEventListener('click', function () {
+ var cls = state.item ? state.item.itemClass : (typeSel.value || 'Wands');
  var defs = buildDefaultPools();
- if (defs[state.item.itemClass]) MOD_POOLS[state.item.itemClass] = defs[state.item.itemClass];
- document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(state.item.itemClass), null, 2);
+ if (defs[cls]) MOD_POOLS[cls] = defs[cls];
+ document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(cls), null, 2);
  toast('Reset default weights'); renderAll();
  });
 
@@ -10104,7 +10267,7 @@
  document.querySelectorAll('.cr-rmode-btn').forEach(function (b) {
  b.addEventListener('click', function () {
  state.rightMode = b.dataset.rm;
- if (state.rightMode === 'paths' && !state.pathGoals.length && state.targetGroups.size) {
+ if (state.rightMode === 'paths' && state.item && !state.pathGoals.length && state.targetGroups.size) {
  var allF = getAllFamiliesForItem(state.item);
  state.targetGroups.forEach(function (grp) {
  if (state.pathGoals.length < 3 && allF.some(function (e) { return e.fam.group === grp; })) {
@@ -10159,6 +10322,7 @@
  var btnImpStars = document.getElementById('cr_btnImportStars');
  if (btnImpStars) {
  btnImpStars.addEventListener('click', function () {
+ if (!state.item) { toast('Select or paste an item first.'); return; }
  var allF = getAllFamiliesForItem(state.item);
  var added = 0;
  state.targetGroups.forEach(function (grp) {
@@ -10182,6 +10346,7 @@
  state.item = makeBlankItem(state.item.baseId, state.item.ilvl);
  state.selectedModId = null;
  state.wellState = null;
+ state.lastRollMeta = null;
  pushLog('Reset ' + state.item.baseName + ' to clean Normal base (Undoable)', '');
  renderAll();
  toast('Reset ' + state.item.baseName + ' to clean Normal base');
@@ -10227,12 +10392,44 @@
  if (btnReloadPools) {
  btnReloadPools.addEventListener('click', async function () {
  var ok = await loadExternalModPools(true);
- if (ok) document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(state.item.itemClass), null, 2);
+ if (ok) document.getElementById('cr_poolJsonIn').value = JSON.stringify(getPool(state.item ? state.item.itemClass : (typeSel.value || 'Wands')), null, 2);
  });
  }
 
+ function resetAllCrafter(silent) {
+ state.item = null;
+ state.spentEx = 0;
+ state.orbTries = {};
+ state.lastRollMeta = null;
+ state.undoStack = [];
+ state.checkpoint = null;
+ state.activePath = null;
+ state.selectedModId = null;
+ state.wellState = null;
+ state.targetGroups = new Set();
+ state.pathGoals = [];
+ state.activeOmens = new Set();
+ state.log = [];
+ state.toolTab = 'orbs';
+ state.selectedToolId = 'transmute';
+ state.rightMode = 'odds';
+ renderAll(true);
+ if (!silent) toast('Crafter reset — workbench cleared');
+ }
+
+ var btnResetAll = document.getElementById('cr_btnResetAll');
+ if (btnResetAll) btnResetAll.addEventListener('click', function () { resetAllCrafter(false); });
+ var ebBlank = document.getElementById('cr_emptyBtnBlank');
+ if (ebBlank) ebBlank.addEventListener('click', function () { document.getElementById('cr_btnNewBlank').click(); });
+ var ebPaste = document.getElementById('cr_emptyBtnPaste');
+ if (ebPaste) ebPaste.addEventListener('click', function () { document.getElementById('cr_btnPasteItem').click(); });
+ var ebClip = document.getElementById('cr_emptyBtnClip');
+ if (ebClip) ebClip.addEventListener('click', function () { document.getElementById('cr_btnGrabClip').click(); });
+ var ebPre = document.getElementById('cr_emptyBtnPreset');
+ if (ebPre) ebPre.addEventListener('click', loadFoeBanePreset);
+
  loadCachedModPools();
- loadFoeBanePreset();
+ resetAllCrafter(true);
  loadExternalModPools(false);
  }
 
@@ -10362,6 +10559,7 @@
  state.item = parsePastedItem(txt);
  state.undoStack = [];
  state.selectedModId = null;
+ state.lastRollMeta = null;
  populateTypeAndBasePickers(state.item.itemClass, state.item.baseId);
  document.getElementById('cr_ilvlIn').value = state.item.ilvl;
  pushLog('Loaded into Crafter: ' + state.item.name + ' (' + state.item.baseName + ')', 'good');

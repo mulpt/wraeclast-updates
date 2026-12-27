@@ -1,7 +1,7 @@
 {
-  "version": "7.9.0",
-  "displayVersion": "WCTa1.0.5",
+  "version": "7.9.1",
+  "displayVersion": "WCTa1.0.6",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "6e301e28b0ed42dcf3c7d1d6dd80e68f41cf7a30cf992cdd9e2f45beec71ebc0",
-  "notes": "WCTa1.0.5 \u2014 Market Terminal default first tab; centered currency icons with shared base icon + Roman Numeral grades (I / II / III) & fixed primary/Omen icon resolution; Clear Follow Path controls; working Roll until Target (<=50+), Reroll (1x) button, and multi-orb Tries cumulative hit % calculator."
+  "sha256": "e98e331643b1500639d92dcda458620af86c2a66e1b1fdb3287760f4fdc7815b",
+  "notes": "WCTa1.0.6 \u2014 Fixed text overlap on Crafter tool cards & action bar; fixed ReferenceError in Roll until Target (<=N) & stale snapshot bug in Reroll (1x); added Active Targets strip; Crafter now opens empty with a Reset All button."
 }
