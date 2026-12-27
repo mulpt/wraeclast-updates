@@ -1,7 +1,7 @@
 {
-  "version": "7.9.2",
-  "displayVersion": "WCTa1.0.7",
+  "version": "7.9.3",
+  "displayVersion": "WCTa1.0.8",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "c6a79ec13dc0d35225a1ad8c358b22d770c66706a66f85a2b3aa64e2213b69c5",
-  "notes": "WCTa1.0.7 \u2014 Enter key now confirms & exits every numeric value box (including Goal Path Planner min values); Item Search & Pricer opens clean with presets hidden by default and a new red Clear All button."
+  "sha256": "d19aab602382f8a38c081aa77b75657ea0a306de11081a5dcd093edf2bcf2202",
+  "notes": "WCTa1.0.8 \u2014 Mobile-only UI hook (PC & macOS untouched): Bitkub-style floating frosted-glass bottom nav dock, compact single-row top header, zero-horizontal-scroll Market List / Pricer Comps / Store Queue cards, and all Crafter presets removed on mobile."
 }
