@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.0.6 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.0.7 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1152,7 +1152,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.6 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.7 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -1257,6 +1257,7 @@
  </div>
  <button type="button" id="btnOpenPopup" class="btn btn-cyan btn-sm">View Compact Popup</button>
  <button type="button" id="btnSendToCrafter" class="btn btn-amber btn-sm" title="Send current item to the Crafter &amp; Decrafter Probability Workbench">Send to Crafter &rarr;</button>
+ <button type="button" id="btnClearPricerAll" class="btn btn-rose btn-sm" title="Clear item, filters, price results &amp; paste box">Clear All</button>
  </div>
  </div>
 
@@ -1311,7 +1312,7 @@
  <option value="Unique">Unique</option>
  </select>
  <label class="mono" style="font-size:10px;color:var(--muted);">iLvl:</label>
- <input id="manualIlvlIn" type="number" min="1" max="100" value="52" class="input num" style="width:58px;padding:4px 6px;font-size:11px;" />
+ <input id="manualIlvlIn" type="number" min="1" max="100" value="" placeholder="any" class="input num" style="width:58px;padding:4px 6px;font-size:11px;" />
  <label class="chk-pill" style="padding:3px 7px;font-size:10.5px;" title="Include minimum item level filter in Trade2 search">
  <input type="checkbox" id="manualIlvlChk" checked /><span>Min iLvl</span>
  </label>
@@ -2111,7 +2112,7 @@
 
  var STORAGE_KEY = 'wraeclast_terminal_v7';
  var RATE_HISTORY_KEY = 'wraeclast_rate_hist_v73';
- var SCHEMA_VER = 74;
+ var SCHEMA_VER = 75;
  var PRIMARY_LEAGUE = 'Conquerors of Wraeclast';
  var REF_EX_PER_C = 13.0;
  var REF_DIV_EX = 325.0; // 1 DIV = 25 C = 325 EX
@@ -2444,8 +2445,8 @@
  swapReversed: false,
  swapMode: 'ninja',
  pricer: {
- presetId: 'havoc_noose',
- showPresets: true,
+ presetId: null,
+ showPresets: false,
  listingMode: 'securable',
  rollTol: 10, // 0% to 35%, default 10%
  selectedTier: 'safe',
@@ -2554,6 +2555,10 @@
  state.metric = 'ninja';
  state.swapMode = 'ninja';
  if (!p.schemaVer || Number(p.schemaVer) < 74) state.view = 'market';
+ if (!p.schemaVer || Number(p.schemaVer) < 75) {
+ state.pricer.showPresets = false;
+ state.pricer.presetId = null;
+ }
  state.schemaVer = SCHEMA_VER;
  }
  if (['ninja', 'med', 'avg'].indexOf(state.metric) === -1) state.metric = 'ninja';
@@ -3316,32 +3321,14 @@
  { id: '', type: 'explicit', text: 'Adds # to # Physical Damage to Attacks' }
  ];
 
- function syncManualBarInputs() {
- var it = state.pricer.parsed;
- if (!it) return;
- var mb = document.getElementById('manualBaseIn');
- var mbc = document.getElementById('manualBaseChk');
- var mr = document.getElementById('manualRaritySel');
- var mi = document.getElementById('manualIlvlIn');
- var mic = document.getElementById('manualIlvlChk');
- if (mb && document.activeElement !== mb) mb.value = it.baseType === 'Any Item' ? '' : (it.baseType || '');
- if (mbc) mbc.checked = !!it.baseChecked;
- if (mr) mr.value = it.rarity || 'Rare';
- if (mi && document.activeElement !== mi) mi.value = it.ilvl || 1;
- if (mic) mic.checked = !!it.ilvlChecked;
- }
-
- function startManualBlankSearch() {
- LIVE.useLiveComps = false;
- state.pricer.presetId = null;
- state.pricer.useCustomComps = false;
- state.pricer.comps = [];
- state.pricer.parsed = {
+ function makeEmptyPricerItem() {
+ return {
+ isCleanEmpty: true,
  itemClass: 'Manual Search',
- rarity: 'Rare',
- name: 'Manual Trade2 Search',
+ rarity: 'Any',
+ name: null,
  baseType: '',
- ilvl: 75,
+ ilvl: 0,
  quality: 0,
  requires: '',
  sockets: 0,
@@ -3358,14 +3345,60 @@
  mods: [],
  flavourText: [],
  notes: [],
- diagnostics: [{ t: 'Manual Builder', c: 'b-cyan' }]
+ diagnostics: []
  };
+ }
+
+ function isPricerCleanEmpty(it) {
+ if (!it) return true;
+ return !!(it.isCleanEmpty && !it.baseType && !it.mods.length && (!it.rarity || it.rarity === 'Any') && !it.ilvlChecked && !(it.ilvl > 0));
+ }
+
+ function syncManualBarInputs() {
+ var it = state.pricer.parsed;
+ if (!it) return;
+ var mb = document.getElementById('manualBaseIn');
+ var mbc = document.getElementById('manualBaseChk');
+ var mr = document.getElementById('manualRaritySel');
+ var mi = document.getElementById('manualIlvlIn');
+ var mic = document.getElementById('manualIlvlChk');
+ if (mb && document.activeElement !== mb) mb.value = it.baseType === 'Any Item' ? '' : (it.baseType || '');
+ if (mbc) mbc.checked = !!it.baseChecked;
+ if (mr) mr.value = it.rarity || 'Any';
+ if (mi && document.activeElement !== mi) mi.value = it.ilvl > 0 ? it.ilvl : '';
+ if (mic) mic.checked = !!it.ilvlChecked;
+ }
+
+ function resetPricerClean(silent) {
+ LIVE.useLiveComps = false;
+ LIVE.liveComps = [];
+ LIVE.lastQueryId = '';
+ LIVE.lastQueryKey = '';
+ state.pricer.presetId = null;
+ state.pricer.useCustomComps = false;
+ state.pricer.customComps = [];
+ state.pricer.comps = [];
+ state.pricer.rollTol = 10;
+ state.pricer.parsed = makeEmptyPricerItem();
  var revBtn = document.getElementById('btnRevertLiveComps'); if (revBtn) revBtn.classList.add('hidden');
  var t2n = document.getElementById('trade2Notice'); if (t2n) t2n.classList.add('hidden');
- document.getElementById('rawItemInput').value = '';
+ var pd = document.getElementById('pasteDrawer'); if (pd) pd.classList.add('hidden');
+ var ccb = document.getElementById('customCompsBox'); if (ccb) ccb.classList.add('hidden');
+ var rawIn = document.getElementById('rawItemInput'); if (rawIn) rawIn.value = '';
+ var ccIn = document.getElementById('customCompsIn'); if (ccIn) ccIn.value = '';
+ var msIn = document.getElementById('pr_modSearchIn'); if (msIn) msIn.value = '';
+ var mbIn = document.getElementById('manualBaseIn'); if (mbIn) mbIn.value = '';
+ var miIn = document.getElementById('manualIlvlIn'); if (miIn) miIn.value = '';
+ var bd = document.getElementById('pr_baseDrop'); if (bd) bd.classList.add('hidden');
+ var md = document.getElementById('pr_modSearchDrop'); if (md) md.classList.add('hidden');
  renderPricerAll();
- var ms = document.getElementById('pr_modSearchIn');
- if (ms) ms.focus();
+ if (!silent) toast('Item Searcher cleared');
+ }
+
+ function startManualBlankSearch() {
+ resetPricerClean(true);
+ var mb = document.getElementById('manualBaseIn');
+ if (mb) mb.focus();
  toast('Manual search ready — type Base or add Modifiers below');
  }
 
@@ -3407,7 +3440,10 @@
  var hit = LIVE.tradeStatsFlat.find(function (s) { return s.norm === nm || s.normNoSign === nmNo; });
  if (hit) { modObj.tradeStatId = hit.id; modObj.matchStatus = 'MATCHED'; }
  }
+ it.isCleanEmpty = false;
+ if (!it.name) it.name = it.baseType || 'Manual Trade2 Search';
  it.mods.push(modObj);
+ renderParsedCard();
  renderMods();
  renderTradeJson();
  var numIn = document.querySelector('.mod-num[data-id="' + modObj.id + '"]');
@@ -3524,6 +3560,7 @@
  function applyPickedPricerBase(picked) {
  var it = state.pricer.parsed;
  if (!it || !picked) return;
+ it.isCleanEmpty = false;
  if (picked.isUnique) {
  it.rarity = 'Unique';
  it.name = picked.name;
@@ -3646,7 +3683,30 @@
  function renderParsedCard() {
  var it = state.pricer.parsed;
  var card = document.getElementById('parsedItemCard');
- if (!it) { card.innerHTML = '<div class="pad">No item loaded.</div>'; return; }
+ if (!it || isPricerCleanEmpty(it)) {
+ card.className = 'panel item-card r-normal';
+ card.innerHTML =
+ '<div class="cr-empty-workbench" style="padding:20px 16px;">' +
+ '<div class="cr-empty-wb-title">Item Search &amp; Pricer is Ready</div>' +
+ '<div class="cr-empty-wb-sub">Paste a PoE 2 item, grab your clipboard, or type an Item / Base and modifiers below to query Trade2.</div>' +
+ '<div class="grp" style="justify-content:center;margin-top:2px;">' +
+ '<button type="button" id="pr_emptyPasteBtn" class="btn btn-sm btn-cyan">Paste Item</button>' +
+ '<button type="button" id="pr_emptyClipBtn" class="btn btn-sm btn-emerald">Grab Clipboard</button>' +
+ '<button type="button" id="pr_emptyPresetsBtn" class="btn btn-sm">Show Sample Presets</button>' +
+ '</div></div>';
+ var ep = document.getElementById('pr_emptyPasteBtn');
+ if (ep) ep.addEventListener('click', function () {
+ var pd = document.getElementById('pasteDrawer');
+ if (pd) { pd.classList.remove('hidden'); var ta = document.getElementById('rawItemInput'); if (ta) ta.focus(); }
+ });
+ var ec = document.getElementById('pr_emptyClipBtn');
+ if (ec) ec.addEventListener('click', function () { grabClipboard(false); });
+ var epr = document.getElementById('pr_emptyPresetsBtn');
+ if (epr) epr.addEventListener('click', function () {
+ state.pricer.showPresets = true; saveState(); renderPresets();
+ });
+ return;
+ }
  var rKey = it.rarity.toLowerCase();
  var bCls = rKey === 'unique' ? 'b-unique' : (rKey === 'normal' ? 'b-normal' : (rKey === 'magic' ? 'b-magic' : 'b-rare'));
  card.className = 'panel item-card r-' + rKey;
@@ -3809,28 +3869,41 @@
  var fx = getFx();
  var src = LIVE.useLiveComps ? LIVE.liveComps : (state.pricer.useCustomComps ? state.pricer.customComps : state.pricer.comps);
  var srcBadge = document.getElementById('compSrcBadge');
+ var confB = document.getElementById('confBadge');
  if (LIVE.useLiveComps) {
  srcBadge.textContent = 'LIVE TRADE2 COMPS';
  srcBadge.className = 'badge b-green';
  } else if (state.pricer.useCustomComps) {
  srcBadge.textContent = 'PASTED CUSTOM COMPS';
  srcBadge.className = 'badge b-green';
- } else {
+ } else if (state.pricer.comps && state.pricer.comps.length) {
  srcBadge.textContent = 'SIMULATED OFFLINE COMPS';
  srcBadge.className = 'badge b-amber';
+ } else {
+ srcBadge.textContent = 'READY';
+ srcBadge.className = 'badge b-slate';
  }
 
  var filtered = src.filter(function (c) { return LIVE.useLiveComps || state.pricer.useCustomComps || state.pricer.listingMode === 'any' || c.mode === 'securable'; });
  var enriched = filtered.map(function (c) { return Object.assign({}, c, { ex: toEx(c.val, c.cur, fx), status: 'Kept' }); });
  if (!enriched.length) {
  ['tierQuickVal','tierFairVal','tierSafeVal','tierQuickAlt','tierFairAlt','tierSafeAlt'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
- document.getElementById('confBadge').textContent = '0 listings';
- document.getElementById('priceNoteBox').textContent = LIVE.useLiveComps ? '0 live listings matched this filter set.' : 'No comparable listings in this mode.';
+ confB.textContent = LIVE.useLiveComps ? '0 listings' : 'IDLE';
+ confB.className = 'badge b-slate';
+ document.getElementById('priceNoteBox').textContent = LIVE.useLiveComps
+ ? '0 live listings matched this filter set.'
+ : 'Paste an item or add filters on the left, then click Run Live Trade2 Search.';
+ var cpIn = document.getElementById('compPriceIn');
+ if (cpIn) cpIn.value = '';
+ var cci0 = document.getElementById('compCurIcon');
+ var ccs0 = document.getElementById('compCurSel');
+ if (cci0 && ccs0) cci0.innerHTML = renderIconHtml('', ccs0.value, '');
  document.getElementById('compsMeta').textContent = '0 listings';
  document.getElementById('compsTbody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:14px;">No comparable listings yet.</td></tr>';
  lastCalc = null;
  return;
  }
+ confB.className = 'badge b-green';
  var exArr = enriched.map(function (c) { return c.ex; }).sort(function (a, b) { return a - b; });
  var q1 = pctile(exArr, 0.25), q3 = pctile(exArr, 0.75), iqr = Math.max(1, q3 - q1);
  var loF = q1 - 1.5 * iqr, hiF = q3 + 1.5 * iqr, trimmed = 0;
@@ -4322,7 +4395,7 @@
 
  // ==================== MODALS ====================
  function openPopup() {
- var it = state.pricer.parsed; if (!it || !lastCalc) return;
+ var it = state.pricer.parsed; if (!it || !lastCalc) { toast('Run a search or load an item with comps first.'); return; }
  document.getElementById('popName').textContent = it.name || it.baseType;
  document.getElementById('popBase').textContent = it.baseType + ' · iLvl ' + it.ilvl;
  document.getElementById('popMode').textContent = state.pricer.listingMode;
@@ -5455,6 +5528,8 @@
  }
  var btnMB = document.getElementById('btnManualBlank');
  if (btnMB) btnMB.addEventListener('click', startManualBlankSearch);
+ var btnClrAll = document.getElementById('btnClearPricerAll');
+ if (btnClrAll) btnClrAll.addEventListener('click', function () { resetPricerClean(false); });
 
  var mBaseIn = document.getElementById('manualBaseIn');
  var prBaseDrop = document.getElementById('pr_baseDrop');
@@ -5466,8 +5541,12 @@
  mBaseIn.addEventListener('input', function () {
  var it = state.pricer.parsed; if (!it) return;
  it.baseType = mBaseIn.value.trim();
- if (it.baseType && !it.baseChecked) { it.baseChecked = true; syncManualBarInputs(); }
- if (!it.baseType) { it.baseChecked = false; syncManualBarInputs(); }
+ if (it.baseType) {
+ it.isCleanEmpty = false;
+ if (!it.baseChecked) { it.baseChecked = true; syncManualBarInputs(); }
+ } else {
+ it.baseChecked = false; syncManualBarInputs();
+ }
  renderParsedCard(); renderTradeJson();
  renderPricerBaseDrop(mBaseIn.value);
  });
@@ -5539,6 +5618,7 @@
  mRarSel.addEventListener('change', function () {
  var it = state.pricer.parsed; if (!it) return;
  it.rarity = mRarSel.value;
+ if (it.rarity !== 'Any') it.isCleanEmpty = false;
  renderParsedCard(); renderMods(); renderTradeJson();
  });
  }
@@ -5546,7 +5626,13 @@
  if (mIlvlIn) {
  mIlvlIn.addEventListener('input', function () {
  var it = state.pricer.parsed; if (!it) return;
- it.ilvl = Math.max(1, Math.min(100, parseInt(mIlvlIn.value, 10) || 1));
+ var v = parseInt(mIlvlIn.value, 10);
+ if (Number.isFinite(v) && v > 0) {
+ it.ilvl = Math.min(100, v);
+ it.isCleanEmpty = false;
+ } else {
+ it.ilvl = 0;
+ }
  renderParsedCard(); renderTradeJson();
  });
  }
@@ -5900,6 +5986,11 @@
  });
  document.addEventListener('keydown', function (e) {
  var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '', typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+ if (e.key === 'Enter' && tag === 'input' && e.target.type === 'number' && !e.target.closest('form') && !e.target.classList.contains('cr-goal-val-in')) {
+ e.preventDefault();
+ e.target.blur();
+ return;
+ }
  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openSearchModal(); }
  else if (e.key === 'Escape') ['ddModal', 'searchModal', 'editModal', 'addModal', 'popupModal', 'diagModal', 'gearMenu', 'cr_wellModal', 'cr_pasteModal', 'cr_poolModal'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
  });
@@ -5909,7 +6000,7 @@
  applyPlatformShortcutLabels();
  bindEvents();
  updateFreshPill();
- loadPreset(state.pricer.presetId || 'havoc_noose');
+ resetPricerClean(true);
  renderQuoteBaseSeg();
  renderTicker();
  renderWall();
@@ -9807,6 +9898,19 @@
  inp.addEventListener('input', function () {
  var g = state.pathGoals[Number(inp.dataset.idx)];
  if (g) { g.minVal = inp.value; renderPathCardsOnly(); }
+ });
+ inp.addEventListener('change', function () {
+ var g = state.pathGoals[Number(inp.dataset.idx)];
+ if (g) { g.minVal = inp.value; renderPathsPane(); }
+ });
+ inp.addEventListener('keydown', function (e) {
+ if (e.key === 'Enter') {
+ e.preventDefault();
+ e.stopPropagation();
+ var g = state.pathGoals[Number(inp.dataset.idx)];
+ if (g) g.minVal = inp.value;
+ renderPathsPane();
+ }
  });
  });
  }
