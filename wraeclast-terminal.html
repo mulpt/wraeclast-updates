@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.0.9 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.0.10 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1152,7 +1152,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.9 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.0.10 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -4723,27 +4723,37 @@
  if (!data || !data.core || !Array.isArray(data.lines)) return null;
  var core = data.core;
  var itemsMap = {};
- if (Array.isArray(core.items)) {
- core.items.forEach(function (it) {
+ function ingestItemCatalog(src) {
+ if (!src) return;
+ if (Array.isArray(src)) {
+ src.forEach(function (it) {
  if (!it || !it.id) return;
- itemsMap[it.id] = it;
+ var k = String(it.id);
+ itemsMap[k] = it;
+ itemsMap[k.toLowerCase()] = it;
  var u = resolveNinjaImageUrl(it.image || it.icon || '');
  if (u) {
- registerIconUrl(String(it.id).toLowerCase(), u);
+ registerIconUrl(k.toLowerCase(), u);
  if (it.name) registerIconUrl(String(it.name).toLowerCase(), u);
  }
  });
- } else if (core.items && typeof core.items === 'object') {
- Object.keys(core.items).forEach(function (k) {
- var it = core.items[k];
+ } else if (typeof src === 'object') {
+ Object.keys(src).forEach(function (k) {
+ var it = src[k];
+ if (!it) return;
  itemsMap[k] = it;
- var u = resolveNinjaImageUrl((it && (it.image || it.icon)) || '');
+ itemsMap[k.toLowerCase()] = it;
+ var u = resolveNinjaImageUrl(it.image || it.icon || '');
  if (u) {
  registerIconUrl(String(k).toLowerCase(), u);
- if (it && it.name) registerIconUrl(String(it.name).toLowerCase(), u);
+ if (it.name) registerIconUrl(String(it.name).toLowerCase(), u);
  }
  });
  }
+ }
+ ingestItemCatalog(core.items);
+ ingestItemCatalog(data.items);
+ ingestItemCatalog(data.currencyDetails);
  var primary = String(core.primary || '').toLowerCase();
  var exLine = data.lines.find(function (l) { return String(l.id).toLowerCase() === 'exalted'; });
  var primaryToEx = 1;
@@ -4757,7 +4767,7 @@
  var idRaw = String(line.id || '');
  var pv = Number(line.primaryValue);
  if (!Number.isFinite(pv) || pv <= 0) return;
- var meta = itemsMap[idRaw] || {};
+ var meta = itemsMap[idRaw] || itemsMap[idRaw.toLowerCase()] || {};
  var name = meta.name || idRaw.replace(/-/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); });
  var spObj = line.sparkline || {};
  var d7Num = Number(spObj.totalChange);

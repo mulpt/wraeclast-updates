@@ -1,7 +1,7 @@
 {
-  "version": "7.9.4",
-  "displayVersion": "WCTa1.0.9",
+  "version": "7.9.5",
+  "displayVersion": "WCTa1.0.10",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "7fb9e4789c8a3b3486c40024827165203a396a3ecef0cb75a8e93dd01e93121d",
-  "notes": "WCTa1.0.9 \u2014 Fixed mobile vertical scrolling across all tabs (removed root html overflow-x: hidden lock in favor of overflow-x: clip on body) and enabled automatic silent OTA updates on launch without tapping the version pill (with a toggle in Settings)."
+  "sha256": "c78da4c9477f911a11d9ce7f96724ade19e2f3a68e047a19d0d0a51249dbecab",
+  "notes": "WCTa1.0.10 \u2014 Fixed missing currency icons on Android (Mirror, Lock, Annul, Fracturing, etc.): mapNinjaExchange now reads top-level data.items in addition to data.core.items so all poe.ninja currency icons load directly."
 }
