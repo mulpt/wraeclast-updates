@@ -1,7 +1,7 @@
 {
-  "version": "7.9.6",
-  "displayVersion": "WCTa1.0.11",
+  "version": "7.10.0",
+  "displayVersion": "WCTa1.1.0",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "0ffe078e2e1312ad30c1855f983436af44c37a4542febd9857f3abb84610bed9",
-  "notes": "WCTa1.0.11 \u2014 Deep-Dive Modal mobile overhaul (PC & macOS untouched): fixed invisible 0px chart collapse, raised modal z-index above glass bottom dock so Clear/Save Alerts are never blocked, full-width 5-button interval bar, compact 4x2 stats grid, zero right-edge clipping in Cross-Source Breakdown & Swap Calculator, and touch gesture hints."
+  "sha256": "de580f466337b1e31bb2d3d30d2f42a323dc144d1cab2367d671092cd3d114e7",
+  "notes": "WCTa1.1.0 \u2014 Major release: Day/Night Mode across Windows, macOS & Android; Windows/macOS frosted-glass desktop menus; Android & desktop price-change notifications (cooldowns + quiet hours); Android home-screen widget snapshot bridge; and mobile header/league overlap fix."
 }
