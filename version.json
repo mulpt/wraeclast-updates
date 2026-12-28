@@ -1,7 +1,7 @@
 {
-  "version": "7.10.2",
-  "displayVersion": "WCTa1.1.2",
+  "version": "7.10.3",
+  "displayVersion": "WCTa1.1.3",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "66df811b5bf6e09b5c9d6fe8cd86ba2c9626077281b8c1ce35284509b4f345a7",
-  "notes": "WCTa1.1.2 \u2014 All 18 PoE 2 Ascendancies in Hub, dedicated Build Detail modal with Mobalytics links & as-of dates, synced ui/wraeclast-terminal.html, aligned Tauri 7.10.2 versions, removed duplicate src-tauri/server.rs, and added local API token/Host/Origin guard helpers."
+  "sha256": "c31ebc09b4476e3300934f719be119476f1edf5d08cfd7e16b70bf846dab3f46",
+  "notes": "WCTa1.1.3 (7.10.3) \u2014 Per-launch X-WCT-Token, Host (127.0.0.1:<port>) & Origin guard on desktop /api/* routes with HTML/OTA token injection, hardcoded OTA manifest URL, removed duplicate src-tauri/server.rs, synced ui/wraeclast-terminal.html, labeled crafting odds as estimates, and wired window-close Quit/Minimize modal."
 }

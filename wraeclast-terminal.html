@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.2 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.3 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1297,7 +1297,7 @@
  :root[data-theme="day"] .hub-card-title { color: #0f172a; }
  :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
 
- /* ==================== WCTa1.1.2: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ /* ==================== WCTa1.1.3: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
  .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
  .hub-card { display: flex; flex-direction: column; gap: 7px; padding: 12px 13px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
@@ -1339,7 +1339,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.2 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.3 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -1363,7 +1363,7 @@
  </button>
  <button type="button" id="btnRefreshLive" class="btn btn-xs" title="Sync live poe.ninja, POE2 Scout, and GGG CX rates (Shift+Click to force cache bypass)">&#8635; Sync</button>
  <div id="freshPill" class="fresh-pill">Cached Snapshot [NINJA] &middot; Dec 24 &middot; 1 DIV = 25 C = 325 EX</div>
- <button type="button" id="quitAppBtn" class="btn btn-xs btn-rose" title="Quit &amp; stop background data or minimize">&#9211;</button>
+ <button type="button" id="quitAppBtn" class="btn btn-xs btn-rose hidden" title="Quit &amp; stop background data or minimize">&#9211;</button>
  <div class="gear-wrap">
  <button type="button" id="gearBtn" class="btn btn-xs gear-btn-top" title="Global Terminal Settings">&#9881;</button>
  <div id="gearMenu" class="gear-menu hidden">
@@ -1819,7 +1819,7 @@
  <button type="button" class="seg-btn cr-rmode-btn active" data-rm="odds">Live Sandbox</button>
  <button type="button" class="seg-btn cr-rmode-btn" data-rm="paths">Goal Path Planner</button>
  </div>
- <span id="cr_modeHint" class="mono" style="font-size:10.5px;color:var(--muted);">Pick currencies &amp; omens to simulate crafts with exact live odds.</span>
+ <span id="cr_modeHint" class="mono" style="font-size:10.5px;color:var(--muted);">Pick currencies &amp; omens to simulate crafts with estimated odds (unverified mod-pool weights).</span>
  </div>
  <div class="grp">
  <button type="button" id="cr_btnClearPathTop" class="btn btn-xs btn-rose hidden" title="Clear the currently followed crafting path">Clear Follow Path &times;</button>
@@ -1861,7 +1861,7 @@
  </div>
 
  <div class="cr-note-banner">
- <strong>Live FX &amp; Exact Odds:</strong> Currency costs sync live from your Market Terminal (<code>poe.ninja</code>) when connected. Well of Souls 3-choice reveals use exact weighted sampling without replacement (plus 2&times;3 reroll math for <em>Abyssal Echoes</em>). Edit or paste <code>poe2db</code> weights anytime via <strong>Weights JSON</strong>.
+ <strong>Live FX &amp; Estimated Odds:</strong> Currency costs sync live from your Market Terminal (<code>poe.ninja</code>) when connected. Well of Souls 3-choice reveals use exact weighted sampling without replacement (plus 2&times;3 reroll math for <em>Abyssal Echoes</em>). Edit or paste <code>poe2db</code> weights anytime via <strong>Weights JSON</strong>.
  </div>
  </div>
 
@@ -1994,7 +1994,7 @@
  <div class="cr-stack">
  <div id="cr_oddsPane" class="panel pad">
  <div class="cr-sec-h">
- <span>3. Live Probability &amp; Risk Preview</span>
+ <span>3. Live Probability &amp; Risk Preview (Estimates)</span>
  <span id="cr_probModeBadge" class="badge b-cyan">READY</span>
  </div>
 
@@ -6014,7 +6014,7 @@
  }
 
 
- // ==================== WCTa1.1.2: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ====================
+ // ==================== WCTa1.1.3: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ====================
  var HUB_AS_OF_DATE = 'As of Dec 28, 2026 (Estimate)';
  var HUB_ASC_META = [
  { name: 'Stormweaver', share: 18, role: 'Archmage / Spark / Lightning' },
@@ -6168,6 +6168,7 @@
  var m = document.getElementById('quitModal');
  if (m) m.classList.remove('hidden');
  }
+ window.__wtOpenQuitModal = openQuitModal;
  async function performFullQuit() {
  var m = document.getElementById('quitModal');
  if (m) m.classList.add('hidden');
