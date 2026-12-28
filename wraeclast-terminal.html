@@ -2417,6 +2417,32 @@
  </div>
  </div>
 
+ <!-- HUB BUILD DETAIL MODAL -->
+ <div id="hubBuildModal" class="modal-bg hidden">
+ <div class="modal-card modal-sm" style="max-width:520px;border-color:rgba(34,211,238,0.6);">
+ <div class="modal-head" style="padding-bottom:8px;">
+ <div>
+ <h3 id="hbTitle" class="modal-title" style="font-size:15.5px;">Build Guide</h3>
+ <div id="hbMeta" class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;"></div>
+ </div>
+ <button type="button" class="close-btn" id="hbCloseBtn">&times;</button>
+ </div>
+ <div id="hbDesc" style="font-size:12px;color:var(--muted);line-height:1.45;"></div>
+ <div><span class="lbl-xs">Key Gear &amp; Uniques</span><div id="hbGear" class="hub-gear-list"></div></div>
+ <div class="panel-2" style="padding:10px;">
+ <div class="lbl-xs" style="margin-bottom:4px;">Passive Tree &amp; Weapon-Set Path Summary</div>
+ <div id="hbTree" style="font-size:11.5px;color:var(--text);line-height:1.45;"></div>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+ <span id="hbPrice" class="hub-price-pill"></span>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;">
+ <a id="hbMobalytics" href="https://mobalytics.gg/poe-2/builds" target="_blank" rel="noopener" class="btn btn-sm btn-amber">Open Mobalytics &#8599;</a>
+ <button type="button" id="hbPriceGearBtn" class="btn btn-sm btn-cyan">Price Gear &rarr;</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
  <div id="toast" class="toast hidden"></div>
 
  <script>
@@ -5989,24 +6015,34 @@
 
 
  // ==================== WCTa1.1.2: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ====================
+ var HUB_AS_OF_DATE = 'As of Dec 28, 2026 (Estimate)';
  var HUB_ASC_META = [
- { name: 'Stormweaver', share: 21, role: 'Archmage / Spark / Lightning' },
- { name: 'Deadeye', share: 17, role: 'Lightning Arrow / Bow' },
- { name: 'Invoker', share: 14, role: 'Tempest Flurry / Ice Strike' },
- { name: 'Infernalist', share: 12, role: 'Minions / Arsonists' },
- { name: 'Pathfinder', share: 9, role: 'Poison Concoction / Chaos' },
- { name: 'Gemling Legionnaire', share: 8, role: 'Stat-Stacker / Attribute' },
- { name: 'Titan', share: 7, role: 'Slam / Armour Break' },
- { name: 'Blood Mage', share: 6, role: 'Bleed / Crit Spells' },
- { name: 'Witchhunter', share: 6, role: 'Crossbow / Explosions' }
+ { name: 'Stormweaver', share: 18, role: 'Archmage / Spark / Lightning' },
+ { name: 'Deadeye', share: 14, role: 'Lightning Arrow / Bow' },
+ { name: 'Invoker', share: 11, role: 'Tempest Flurry / Ice Strike' },
+ { name: 'Infernalist', share: 10, role: 'Minions / Arsonists' },
+ { name: 'Pathfinder', share: 7, role: 'Poison Concoction / Chaos' },
+ { name: 'Gemling Legionnaire', share: 6, role: 'Stat-Stacker / Attribute' },
+ { name: 'Titan', share: 6, role: 'Slam / Armour Break' },
+ { name: 'Blood Mage', share: 5, role: 'Bleed / Crit Spells' },
+ { name: 'Witchhunter', share: 5, role: 'Crossbow / Explosions' },
+ { name: 'Chronomancer', share: 4, role: 'Time Freeze / Cooldowns' },
+ { name: 'Smith of Kitava', share: 4, role: 'Fire / Armour / Weapon Mods' },
+ { name: 'Lich', share: 3, role: 'Chaos / Unholy Might' },
+ { name: 'Ritualist', share: 3, role: 'Rings / Charms / Utility' },
+ { name: 'Amazon', share: 2, role: 'Spears / Crit Accuracy' },
+ { name: 'Tactician', share: 2, role: 'Banners / Ballistas' },
+ { name: 'Warbringer', share: 1, role: 'Warcries / Armour Break' },
+ { name: 'Acolyte of Chayula', share: 1, role: 'Chaos / Darkness' },
+ { name: 'Ascendancy Pending', share: 0, role: 'Upcoming / Unrevealed' }
  ];
  var HUB_BUILDS = [
- { name: 'Archmage Spark Stormweaver', asc: 'Stormweaver', tag: 'Meta #1', source: 'GGG Community', approxDiv: 8, gear: ['Everlasting Gaze', 'Dualstring Wand (+4)', 'Ingenuity'], desc: 'High mana-stacking caster with massive screen clear and pinnacle boss scaling.' },
- { name: 'Lightning Arrow Deadeye', asc: 'Deadeye', tag: 'Speed Mapper', source: 'League Meta', approxDiv: 5, gear: ['Dualstring Bow', 'HoWa Gloves', 'Polcirkeln'], desc: 'Fastest map clearer using Herald of Ice chain shatters and Tailwind speed.' },
- { name: 'Tempest Flurry Invoker', asc: 'Invoker', tag: 'All-Rounder', source: 'GGG Spotlight', approxDiv: 12, gear: ['Pillar of the Caged God', 'Astramentis', 'Bell Tech'], desc: 'High attack-speed melee monk stacking crit and elemental bell procs.' },
- { name: 'Chaos Withered Wand Pathfinder', asc: 'Pathfinder', tag: 'Budget Friendly', source: 'Community', approxDiv: 1.5, gear: ['Withered Wand (+3 Chaos)', 'Polcirkeln', 'Rare Eva Chest'], desc: 'Strong starter/mid-game chaos caster with smooth poison & wither uptime.' },
- { name: 'Skeletal Arsonist Infernalist', asc: 'Infernalist', tag: 'Boss Killer', source: 'GGG Suggested', approxDiv: 3, gear: ['Rattling Sceptre (+3 Minion)', 'Trenchtimbre', 'Ghostwrithe'], desc: 'Safe minion bosser with high Energy Shield pool and automated fire DPS.' },
- { name: 'Gemling Stat-Stacker', asc: 'Gemling Legionnaire', tag: 'Endgame', source: 'Meta #1 High-End', approxDiv: 35, gear: ['Astramentis', 'Hand of Wisdom & Action', 'Ingenuity'], desc: 'Unmatched late-game scaling across Strength, Dexterity, and Intelligence.' }
+ { id: 'spark_stormweaver', name: 'Archmage Spark Stormweaver', asc: 'Stormweaver', tag: 'Meta #1', source: 'GGG Community', approxDiv: 8, gear: ['Everlasting Gaze', 'Dualstring Wand (+4)', 'Ingenuity'], treeNotes: 'Path into Mind over Matter, Arcane Surge clusters, and Mana/Shock nodes; Weapon Set II for Boss Conductivity.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'High mana-stacking caster with massive screen clear and pinnacle boss scaling.' },
+ { id: 'la_deadeye', name: 'Lightning Arrow Deadeye', asc: 'Deadeye', tag: 'Speed Mapper', source: 'League Meta', approxDiv: 5, gear: ['Dualstring Bow', 'HoWa Gloves', 'Polcirkeln'], treeNotes: 'Prioritize Projectile Speed, Bow Damage, and Herald/Freeze scaling; swap to Lightning Rod setup for bosses.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Fastest map clearer using Herald of Ice chain shatters and Tailwind speed.' },
+ { id: 'tf_invoker', name: 'Tempest Flurry Invoker', asc: 'Invoker', tag: 'All-Rounder', source: 'GGG Spotlight', approxDiv: 12, gear: ['Pillar of the Caged God', 'Astramentis', 'Bell Tech'], treeNotes: 'Stack Evasion/ES hybrid clusters, Attack Speed, and Elemental Crit near Monk start.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'High attack-speed melee monk stacking crit and elemental bell procs.' },
+ { id: 'chaos_pathfinder', name: 'Chaos Withered Wand Pathfinder', asc: 'Pathfinder', tag: 'Budget Friendly', source: 'Community', approxDiv: 1.5, gear: ['Withered Wand (+3 Chaos)', 'Polcirkeln', 'Rare Eva Chest'], treeNotes: 'Grab Chaos Spell levels, Wither effect, and Flask charge recovery; low-RAM guide link included.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Strong starter/mid-game chaos caster with smooth poison & wither uptime.' },
+ { id: 'arsonist_infernalist', name: 'Skeletal Arsonist Infernalist', asc: 'Infernalist', tag: 'Boss Killer', source: 'GGG Suggested', approxDiv: 3, gear: ['Rattling Sceptre (+3 Minion)', 'Trenchtimbre', 'Ghostwrithe'], treeNotes: 'Focus Minion Damage, Spirit/Reservation efficiency, and ES recovery for safe bossing.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Safe minion bosser with high Energy Shield pool and automated fire DPS.' },
+ { id: 'gemling_stacker', name: 'Gemling Stat-Stacker', asc: 'Gemling Legionnaire', tag: 'Endgame', source: 'Meta #1 High-End', approxDiv: 35, gear: ['Astramentis', 'Hand of Wisdom & Action', 'Ingenuity'], treeNotes: 'Attribute-scaling jewel sockets and flat damage per attribute clusters.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Unmatched late-game scaling across Strength, Dexterity, and Intelligence.' }
  ];
  var HUB_NEWS = [
  { title: 'Conquerors of Wraeclast Balance & Economy Update', date: 'Dec 2026', kind: 'Patch Notes', url: 'https://www.pathofexile.com/forum', desc: 'Currency drop-rate tuning, Abyss crafting weight adjustments, and endgame tablet fixes.' },
@@ -6071,10 +6107,13 @@
  '<h3 class="hub-card-title">' + esc(b.name) + '</h3>' +
  '<div class="hub-card-desc">' + esc(b.desc) + '</div>' +
  '<div class="hub-gear-list">' + b.gear.map(function (g) { return '<span class="hub-gear-chip">' + esc(g) + '</span>'; }).join('') + '</div>' +
+ '<div class="mono" style="font-size:9.5px;color:var(--dim);">' + esc(HUB_AS_OF_DATE) + '</div>' +
  '<div class="hub-card-foot">' +
  '<span class="hub-price-pill">~' + b.approxDiv + ' DIV (&asymp;' + approxC + ' C)</span>' +
- '<button type="button" class="btn btn-xs btn-cyan hub-price-btn" data-gear="' + esc(b.gear[0]) + '">Price Gear &rarr;</button>' +
- '</div></article>';
+ '<div style="display:flex;gap:5px;">' +
+ '<button type="button" class="btn btn-xs btn-emerald hub-detail-btn" data-bid="' + esc(b.id) + '">Tree &amp; Gear</button>' +
+ '<button type="button" class="btn btn-xs btn-cyan hub-price-btn" data-gear="' + esc(b.gear[0]) + '">Price &rarr;</button>' +
+ '</div></div></article>';
  }).join('');
  bg.querySelectorAll('.hub-price-btn').forEach(function (btn) {
  btn.addEventListener('click', function () {
@@ -6082,6 +6121,30 @@
  var mb = document.getElementById('manualBaseIn');
  if (mb) { mb.value = btn.dataset.gear; mb.focus(); }
  toast('Search gear: ' + btn.dataset.gear);
+ });
+ });
+ bg.querySelectorAll('.hub-detail-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () {
+ var b = HUB_BUILDS.find(function (x) { return x.id === btn.dataset.bid; });
+ if (!b) return;
+ var approxEx = Math.round(b.approxDiv * fx.divInEx);
+ var approxC = Math.round(approxEx / Math.max(1e-6, fx.cInEx));
+ document.getElementById('hbTitle').textContent = b.name;
+ document.getElementById('hbMeta').textContent = b.asc + ' · ' + b.tag + ' · ' + HUB_AS_OF_DATE;
+ document.getElementById('hbDesc').textContent = b.desc;
+ document.getElementById('hbGear').innerHTML = b.gear.map(function (g) { return '<span class="hub-gear-chip">' + esc(g) + '</span>'; }).join('');
+ document.getElementById('hbTree').textContent = b.treeNotes;
+ document.getElementById('hbPrice').textContent = '~' + b.approxDiv + ' DIV (≈' + approxC + ' C)';
+ var mob = document.getElementById('hbMobalytics');
+ if (mob) mob.href = b.mobalytics;
+ var pgb = document.getElementById('hbPriceGearBtn');
+ if (pgb) pgb.onclick = function () {
+ document.getElementById('hubBuildModal').classList.add('hidden');
+ switchView('pricer');
+ var mb = document.getElementById('manualBaseIn');
+ if (mb) { mb.value = b.gear[0]; mb.focus(); }
+ };
+ document.getElementById('hubBuildModal').classList.remove('hidden');
  });
  });
  }
@@ -6628,6 +6691,8 @@
  renderHub();
  toast('Hub & live build pricing refreshed');
  });
+ var hbClose = document.getElementById('hbCloseBtn');
+ if (hbClose) hbClose.addEventListener('click', function () { document.getElementById('hubBuildModal').classList.add('hidden'); });
  var qBtn = document.getElementById('quitAppBtn');
  if (qBtn) qBtn.addEventListener('click', openQuitModal);
  var qClose = document.getElementById('quitCloseBtn');
@@ -6709,7 +6774,7 @@
  renderDiagnostics();
  });
 
- ['ddModal', 'searchModal', 'editModal', 'addModal', 'popupModal', 'diagModal', 'quitModal'].forEach(function (id) {
+ ['ddModal', 'searchModal', 'editModal', 'addModal', 'popupModal', 'diagModal', 'quitModal', 'hubBuildModal'].forEach(function (id) {
  document.getElementById(id).addEventListener('click', function (e) { if (e.target.id === id) document.getElementById(id).classList.add('hidden'); });
  });
  document.addEventListener('keydown', function (e) {

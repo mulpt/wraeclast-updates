@@ -2,6 +2,6 @@
   "version": "7.10.2",
   "displayVersion": "WCTa1.1.2",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "2043072619b5a2c1b8cf60d6d89e092cf8285287f490721189b0b47ed311d065",
-  "notes": "WCTa1.1.2 hotfix \u2014 Fixed unescaped newline in MOBILE_ONLY_CSS that caused a JS SyntaxError (blank Market Terminal & glass dock stuck at top on desktop)."
+  "sha256": "66df811b5bf6e09b5c9d6fe8cd86ba2c9626077281b8c1ce35284509b4f345a7",
+  "notes": "WCTa1.1.2 \u2014 All 18 PoE 2 Ascendancies in Hub, dedicated Build Detail modal with Mobalytics links & as-of dates, synced ui/wraeclast-terminal.html, aligned Tauri 7.10.2 versions, removed duplicate src-tauri/server.rs, and added local API token/Host/Origin guard helpers."
 }
