@@ -2,6 +2,6 @@
   "version": "7.10.2",
   "displayVersion": "WCTa1.1.2",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "1d297ae18082f33c613f08de46996ba0571c1564bd13931d0ca7cc6d5efdbac6",
-  "notes": "WCTa1.1.2 \u2014 Fixed Day Mode text contrast; fixed stretched logo box on tablets; added Desktop Quit vs. Minimize confirmation dialog; capped Android price alerts to 2\u20133x/day with app notification icon; added new Hub & Builds tab with live approximate build pricing, Ascendancy %, News, Patch Notes, and Cosmetics."
+  "sha256": "2043072619b5a2c1b8cf60d6d89e092cf8285287f490721189b0b47ed311d065",
+  "notes": "WCTa1.1.2 hotfix \u2014 Fixed unescaped newline in MOBILE_ONLY_CSS that caused a JS SyntaxError (blank Market Terminal & glass dock stuck at top on desktop)."
 }
