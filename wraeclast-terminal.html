@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.1 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.2 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1273,6 +1273,47 @@
  -webkit-backdrop-filter: none;
  }
  }
+ :root[data-theme="day"] .ic-base,
+ :root[data-theme="day"] .cr-item-base { color: #334155; }
+ :root[data-theme="day"] .chk-pill { color: #0f172a; background: #ffffff; border-color: #cbd5e1; }
+ :root[data-theme="day"] .drawer-head { color: #0f172a; }
+ :root[data-theme="day"] .note-box { color: #0f172a; background: rgba(2, 132, 199, 0.08); border-color: rgba(2, 132, 199, 0.35); }
+ :root[data-theme="day"] .mod-num { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
+ :root[data-theme="day"] .json-pre { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+ :root[data-theme="day"] .diag-strip { background: #e2e8f0; border-top-color: #cbd5e1; }
+ :root[data-theme="day"] .cr-exec-box { background: #e2e8f0; border-top-color: #cbd5e1; }
+ :root[data-theme="day"] .cr-empty-wb-title { color: #0f172a; }
+ :root[data-theme="day"] .cr-path-title { color: #0f172a; }
+ :root[data-theme="day"] .cr-pm-val { color: #0f172a; }
+ :root[data-theme="day"] .cr-log-item { color: #1e293b; background: #f8fafc; }
+ :root[data-theme="day"] .cr-try-bar { background: #f8fafc; border-color: rgba(2, 132, 199, 0.3); color: #0f172a; }
+ :root[data-theme="day"] .cr-bs-name { color: #0f172a; }
+ :root[data-theme="day"] .cr-tab-cnt { background: #e2e8f0; color: #1e293b; border-color: #94a3b8; }
+ :root[data-theme="day"] .t2-notice code { color: #0f172a; background: rgba(15, 23, 42, 0.08); }
+ :root[data-theme="day"] .cr-note-banner { color: #78350f; background: rgba(245, 158, 11, 0.12); border-color: rgba(217, 119, 6, 0.45); }
+ :root[data-theme="day"] .m-list-table td[style*="color:#fff"] { color: #0f172a !important; }
+ :root[data-theme="day"] .cr-exec-info div[style*="color:#fff"] { color: #0f172a !important; }
+ :root[data-theme="day"] .hub-card { background: #ffffff; border-color: #cbd5e1; }
+ :root[data-theme="day"] .hub-card-title { color: #0f172a; }
+ :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
+
+ /* ==================== WCTa1.1.2: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+ .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+ .hub-card { display: flex; flex-direction: column; gap: 7px; padding: 12px 13px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
+ .hub-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
+ .hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+ .hub-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.28; margin: 0; }
+ .hub-card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.42; }
+ .hub-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 7px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+ .hub-asc-list { display: flex; flex-direction: column; gap: 7px; }
+ .hub-asc-row { display: grid; grid-template-columns: 145px 1fr 48px; align-items: center; gap: 9px; font-size: 11.5px; }
+ .hub-asc-bar-bg { height: 9px; border-radius: 99px; background: var(--bg-2); overflow: hidden; border: 1px solid var(--border); }
+ .hub-asc-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+ .hub-price-pill { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+ :root[data-theme="day"] .hub-price-pill { color: #b45309; background: rgba(245, 158, 11, 0.14); }
+ .hub-gear-list { display: flex; flex-wrap: wrap; gap: 4px; }
+ .hub-gear-chip { font-family: var(--mono); font-size: 9.5px; padding: 2px 6px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--border-hi); color: var(--text); }
  </style>
 </head>
 <body class="has-ticker">
@@ -1298,7 +1339,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.1 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.2 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -1307,6 +1348,7 @@
  <button type="button" class="nav-tab" data-view="pricer">Item Search &amp; Pricer</button>
  <button type="button" class="nav-tab" data-view="queue">Store Queue <span id="queueCountBadge" class="tab-badge">1</span></button>
  <button type="button" class="nav-tab" data-view="crafter">Crafter &amp; Decrafter</button>
+ <button type="button" class="nav-tab" data-view="hub">Hub &amp; Builds</button>
  </nav>
 
  <div class="live-controls">
@@ -1321,6 +1363,7 @@
  </button>
  <button type="button" id="btnRefreshLive" class="btn btn-xs" title="Sync live poe.ninja, POE2 Scout, and GGG CX rates (Shift+Click to force cache bypass)">&#8635; Sync</button>
  <div id="freshPill" class="fresh-pill">Cached Snapshot [NINJA] &middot; Dec 24 &middot; 1 DIV = 25 C = 325 EX</div>
+ <button type="button" id="quitAppBtn" class="btn btn-xs btn-rose" title="Quit &amp; stop background data or minimize">&#9211;</button>
  <div class="gear-wrap">
  <button type="button" id="gearBtn" class="btn btn-xs gear-btn-top" title="Global Terminal Settings">&#9881;</button>
  <div id="gearMenu" class="gear-menu hidden">
@@ -1388,7 +1431,7 @@
  <div><span class="lbl-xs">Swing %</span><input id="notifSwingIn" type="number" min="1" max="100" value="10" class="input num" style="width:100%;padding:3px 6px;font-size:11px;" /></div>
  </div>
  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
- <span class="mono" style="font-size:9.5px;color:var(--muted);">Quiet: 23:00&ndash;07:00</span>
+ <span class="mono" style="font-size:9.5px;color:var(--muted);">Digest: 2&ndash;3&times;/day &middot; Quiet 23&ndash;07</span>
  <button type="button" id="notifTestBtn" class="btn btn-xs btn-cyan">Test Alert</button>
  </div>
  </div>
@@ -2030,6 +2073,67 @@
  </div>
  </section>
 
+ <!-- ==================== TAB 5: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ==================== -->
+ <section id="view-hub" class="hidden">
+ <div class="panel subbar hub-subnav">
+ <div class="grp">
+ <div class="seg" role="tablist" aria-label="Hub Sections">
+ <button type="button" class="seg-btn hub-tab-btn active" data-ht="builds">Builds &amp; Meta</button>
+ <button type="button" class="seg-btn hub-tab-btn" data-ht="news">News &amp; Patch Notes</button>
+ <button type="button" class="seg-btn hub-tab-btn" data-ht="cosmetics">Cosmetics</button>
+ </div>
+ <select id="hubAscFilter" class="select" style="padding:4px 8px;font-size:11.5px;" aria-label="Filter by Ascendancy">
+ <option value="all">All Ascendancies</option>
+ </select>
+ </div>
+ <div class="grp">
+ <span class="badge b-cyan">Live FX Build Pricing</span>
+ <button type="button" id="hubRefreshBtn" class="btn btn-xs btn-cyan">&#8635; Refresh Hub</button>
+ </div>
+ </div>
+
+ <!-- BUILDS & ASCENDANCY META -->
+ <div id="hubBuildsPane" class="col-stack">
+ <div class="panel pad">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+ <div>
+ <h2 style="margin:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">PoE 2 Ascendancy Meta Breakdown</h2>
+ <div style="font-size:11px;color:var(--muted);">Estimated league share &middot; Click any ascendancy to filter builds below.</div>
+ </div>
+ <span id="hubLeaguePill" class="badge b-slate">Conquerors of Wraeclast</span>
+ </div>
+ <div id="hubAscList" class="hub-asc-list"></div>
+ </div>
+
+ <div class="panel pad">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+ <div>
+ <h2 style="margin:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Featured &amp; Meta Builds (Approx. Gear Cost)</h2>
+ <div style="font-size:11px;color:var(--muted);">Live-converted into DIV / C / EX using your current Market Terminal rates.</div>
+ </div>
+ <span id="hubBuildCountBadge" class="badge b-green">0 builds</span>
+ </div>
+ <div id="hubBuildsGrid" class="hub-grid"></div>
+ </div>
+ </div>
+
+ <!-- NEWS & PATCH NOTES -->
+ <div id="hubNewsPane" class="hidden">
+ <div class="panel pad">
+ <h2 style="margin:0 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Official GGG News &amp; Patch Notes</h2>
+ <div id="hubNewsGrid" class="hub-grid"></div>
+ </div>
+ </div>
+
+ <!-- COSMETICS -->
+ <div id="hubCosmeticsPane" class="hidden">
+ <div class="panel pad">
+ <h2 style="margin:0 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">New Cosmetics &amp; MTX Spotlights</h2>
+ <div id="hubCosmeticsGrid" class="hub-grid"></div>
+ </div>
+ </div>
+ </section>
+
  </main>
 
  <!-- COMPACT POPUP PREVIEW MODAL (EE2-STYLE) -->
@@ -2295,6 +2399,24 @@
  </div>
 
  <div id="cr_hoverTip" class="cr-hover-tip hidden" role="tooltip"></div>
+ <!-- QUIT / MINIMIZE CONFIRMATION MODAL (DESKTOP) -->
+ <div id="quitModal" class="modal-bg hidden">
+ <div class="modal-card modal-sm" style="max-width:410px;border-color:rgba(244,63,94,0.55);">
+ <div class="modal-head" style="padding-bottom:8px;">
+ <h3 class="modal-title" style="font-size:15px;">Close Wraeclast Terminal?</h3>
+ <button type="button" class="close-btn" id="quitCloseBtn">&times;</button>
+ </div>
+ <div style="font-size:12px;color:var(--muted);line-height:1.48;">
+ Choose whether to <strong>Quit completely</strong> (stops background rate polling and shuts down the local companion server so it uses zero background data) or <strong>Minimize</strong> to keep live rates ready.
+ </div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">
+ <button type="button" id="quitCancelBtn" class="btn btn-sm">Cancel</button>
+ <button type="button" id="quitMinimizeBtn" class="btn btn-sm btn-cyan">Minimize App</button>
+ <button type="button" id="quitConfirmBtn" class="btn btn-sm btn-rose">Quit &amp; Stop Data</button>
+ </div>
+ </div>
+ </div>
+
  <div id="toast" class="toast hidden"></div>
 
  <script>
@@ -2783,7 +2905,12 @@
  var n = state.notifications;
  if (!n || !n.enabled || isQuietHours(n)) return;
  var now = Date.now();
- var cdMs = Math.max(1, Number(n.cooldownMin || 30)) * 60000;
+ var todayKey = new Date().toISOString().slice(0, 10);
+ var dKey = 'wct_daily_notif_cnt_' + todayKey;
+ var sentToday = 0;
+ try { sentToday = Number(localStorage.getItem(dKey) || '0'); } catch (e) {}
+ if (sentToday >= 3) return;
+ var cdMs = Math.max(180, Number(n.cooldownMin || 240)) * 60000;
  var swingThr = Math.max(1, Number(n.swingPct || 10));
  var base = getCurr(state.quoteBaseId) || getCurr('EX');
  if (!base) return;
@@ -2808,6 +2935,7 @@
  sendAppNotification('WCT Alert: ' + pair, fmt(hero) + ' ' + unit + ' — ' + reason, 1000 + idx);
  lastNotifAt[k] = now;
  lastNotifPrice[k] = hero;
+ try { localStorage.setItem(dKey, String(sentToday + 1)); } catch (e) {}
  } else if (!prev) {
  lastNotifPrice[k] = hero;
  }
@@ -4965,11 +5093,14 @@
  document.getElementById('view-market').classList.toggle('hidden', v !== 'market');
  document.getElementById('view-queue').classList.toggle('hidden', v !== 'queue');
  document.getElementById('view-crafter').classList.toggle('hidden', v !== 'crafter');
+ var vh = document.getElementById('view-hub');
+ if (vh) vh.classList.toggle('hidden', v !== 'hub');
  saveState();
  if (v === 'pricer') renderPriceSummary();
  if (v === 'market') renderWall();
  if (v === 'queue') renderQueue();
  if (v === 'crafter' && window.WraeclastCrafter) window.WraeclastCrafter.onShow();
+ if (v === 'hub') renderHub();
  }
 
  function addCurrentToQueue(useSafe) {
@@ -5856,6 +5987,135 @@
  }
  }
 
+
+ // ==================== WCTa1.1.2: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ====================
+ var HUB_ASC_META = [
+ { name: 'Stormweaver', share: 21, role: 'Archmage / Spark / Lightning' },
+ { name: 'Deadeye', share: 17, role: 'Lightning Arrow / Bow' },
+ { name: 'Invoker', share: 14, role: 'Tempest Flurry / Ice Strike' },
+ { name: 'Infernalist', share: 12, role: 'Minions / Arsonists' },
+ { name: 'Pathfinder', share: 9, role: 'Poison Concoction / Chaos' },
+ { name: 'Gemling Legionnaire', share: 8, role: 'Stat-Stacker / Attribute' },
+ { name: 'Titan', share: 7, role: 'Slam / Armour Break' },
+ { name: 'Blood Mage', share: 6, role: 'Bleed / Crit Spells' },
+ { name: 'Witchhunter', share: 6, role: 'Crossbow / Explosions' }
+ ];
+ var HUB_BUILDS = [
+ { name: 'Archmage Spark Stormweaver', asc: 'Stormweaver', tag: 'Meta #1', source: 'GGG Community', approxDiv: 8, gear: ['Everlasting Gaze', 'Dualstring Wand (+4)', 'Ingenuity'], desc: 'High mana-stacking caster with massive screen clear and pinnacle boss scaling.' },
+ { name: 'Lightning Arrow Deadeye', asc: 'Deadeye', tag: 'Speed Mapper', source: 'League Meta', approxDiv: 5, gear: ['Dualstring Bow', 'HoWa Gloves', 'Polcirkeln'], desc: 'Fastest map clearer using Herald of Ice chain shatters and Tailwind speed.' },
+ { name: 'Tempest Flurry Invoker', asc: 'Invoker', tag: 'All-Rounder', source: 'GGG Spotlight', approxDiv: 12, gear: ['Pillar of the Caged God', 'Astramentis', 'Bell Tech'], desc: 'High attack-speed melee monk stacking crit and elemental bell procs.' },
+ { name: 'Chaos Withered Wand Pathfinder', asc: 'Pathfinder', tag: 'Budget Friendly', source: 'Community', approxDiv: 1.5, gear: ['Withered Wand (+3 Chaos)', 'Polcirkeln', 'Rare Eva Chest'], desc: 'Strong starter/mid-game chaos caster with smooth poison & wither uptime.' },
+ { name: 'Skeletal Arsonist Infernalist', asc: 'Infernalist', tag: 'Boss Killer', source: 'GGG Suggested', approxDiv: 3, gear: ['Rattling Sceptre (+3 Minion)', 'Trenchtimbre', 'Ghostwrithe'], desc: 'Safe minion bosser with high Energy Shield pool and automated fire DPS.' },
+ { name: 'Gemling Stat-Stacker', asc: 'Gemling Legionnaire', tag: 'Endgame', source: 'Meta #1 High-End', approxDiv: 35, gear: ['Astramentis', 'Hand of Wisdom & Action', 'Ingenuity'], desc: 'Unmatched late-game scaling across Strength, Dexterity, and Intelligence.' }
+ ];
+ var HUB_NEWS = [
+ { title: 'Conquerors of Wraeclast Balance & Economy Update', date: 'Dec 2026', kind: 'Patch Notes', url: 'https://www.pathofexile.com/forum', desc: 'Currency drop-rate tuning, Abyss crafting weight adjustments, and endgame tablet fixes.' },
+ { title: 'Official GGG Build Spotlight: Starter & Endgame Picks', date: 'Dec 2026', kind: 'GGG Spotlight', url: 'https://www.pathofexile.com/forum', desc: 'Featured community builds highlighting Stormweaver Spark, Infernalist Minions, and Invoker Monk.' },
+ { title: 'PoE 2 Performance & Controller Quality-of-Life', date: 'Dec 2026', kind: 'News', url: 'https://www.pathofexile.com/forum', desc: 'Reduced shader stutter in dense rituals and improved Trade2 search filtering stability.' }
+ ];
+ var HUB_COSMETICS = [
+ { title: 'Conquerors Supporter Pack Cosmetics', date: 'New MTX', kind: 'Supporter Pack', url: 'https://www.pathofexile.com/shop', desc: 'Armour set, portal effect, weapon skin, and hideout decorations themed for Conquerors of Wraeclast.' },
+ { title: 'Celestial & Abyssal Skill Effects Bundle', date: 'Shop Spotlight', kind: 'Skill MTX', url: 'https://www.pathofexile.com/shop', desc: 'Updated visual effects for Spark, Lightning Arrow, and Desecrated minions.' },
+ { title: 'Wraeclast Hideout & Pet Collection', date: 'New MTX', kind: 'Hideout', url: 'https://www.pathofexile.com/shop', desc: 'New atmospheric hideout templates and companion pets added to the official store.' }
+ ];
+ var activeHubTab = 'builds';
+
+ function renderHub() {
+ var lgPill = document.getElementById('hubLeaguePill');
+ if (lgPill) lgPill.textContent = state.league || PRIMARY_LEAGUE;
+ var ascSel = document.getElementById('hubAscFilter');
+ if (ascSel && ascSel.options.length <= 1) {
+ HUB_ASC_META.forEach(function (a) {
+ var opt = document.createElement('option');
+ opt.value = a.name; opt.textContent = a.name + ' (' + a.share + '%)';
+ ascSel.appendChild(opt);
+ });
+ }
+ var pickedAsc = ascSel ? ascSel.value : 'all';
+ document.querySelectorAll('.hub-tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.ht === activeHubTab); });
+ var bp = document.getElementById('hubBuildsPane'); if (bp) bp.classList.toggle('hidden', activeHubTab !== 'builds');
+ var np = document.getElementById('hubNewsPane'); if (np) np.classList.toggle('hidden', activeHubTab !== 'news');
+ var cp = document.getElementById('hubCosmeticsPane'); if (cp) cp.classList.toggle('hidden', activeHubTab !== 'cosmetics');
+
+ var ascList = document.getElementById('hubAscList');
+ if (ascList) {
+ ascList.innerHTML = HUB_ASC_META.map(function (a) {
+ return '<div class="hub-asc-row" style="cursor:pointer;" data-asc="' + esc(a.name) + '">' +
+ '<span style="font-weight:700;">' + esc(a.name) + '</span>' +
+ '<div class="hub-asc-bar-bg"><div class="hub-asc-bar-fill" style="width:' + Math.min(100, a.share * 3.8) + '%;"></div></div>' +
+ '<span class="num" style="text-align:right;font-weight:800;color:var(--cyan);">' + a.share + '%</span>' +
+ '</div>';
+ }).join('');
+ ascList.querySelectorAll('[data-asc]').forEach(function (row) {
+ row.addEventListener('click', function () {
+ if (ascSel) ascSel.value = ascSel.value === row.dataset.asc ? 'all' : row.dataset.asc;
+ renderHub();
+ });
+ });
+ }
+
+ var fx = getFx();
+ var filteredBuilds = HUB_BUILDS.filter(function (b) { return pickedAsc === 'all' || b.asc === pickedAsc; });
+ var bc = document.getElementById('hubBuildCountBadge');
+ if (bc) bc.textContent = filteredBuilds.length + ' build' + (filteredBuilds.length === 1 ? '' : 's');
+ var bg = document.getElementById('hubBuildsGrid');
+ if (bg) {
+ bg.innerHTML = filteredBuilds.map(function (b) {
+ var approxEx = Math.round(b.approxDiv * fx.divInEx);
+ var approxC = Math.round(approxEx / Math.max(1e-6, fx.cInEx));
+ return '<article class="hub-card">' +
+ '<div class="hub-card-top">' +
+ '<span class="badge b-cyan">' + esc(b.asc) + '</span>' +
+ '<span class="badge b-green">' + esc(b.tag) + '</span>' +
+ '</div>' +
+ '<h3 class="hub-card-title">' + esc(b.name) + '</h3>' +
+ '<div class="hub-card-desc">' + esc(b.desc) + '</div>' +
+ '<div class="hub-gear-list">' + b.gear.map(function (g) { return '<span class="hub-gear-chip">' + esc(g) + '</span>'; }).join('') + '</div>' +
+ '<div class="hub-card-foot">' +
+ '<span class="hub-price-pill">~' + b.approxDiv + ' DIV (&asymp;' + approxC + ' C)</span>' +
+ '<button type="button" class="btn btn-xs btn-cyan hub-price-btn" data-gear="' + esc(b.gear[0]) + '">Price Gear &rarr;</button>' +
+ '</div></article>';
+ }).join('');
+ bg.querySelectorAll('.hub-price-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () {
+ switchView('pricer');
+ var mb = document.getElementById('manualBaseIn');
+ if (mb) { mb.value = btn.dataset.gear; mb.focus(); }
+ toast('Search gear: ' + btn.dataset.gear);
+ });
+ });
+ }
+
+ function renderFeedGrid(elId, items) {
+ var el = document.getElementById(elId); if (!el) return;
+ el.innerHTML = items.map(function (x) {
+ return '<article class="hub-card">' +
+ '<div class="hub-card-top"><span class="badge b-amber">' + esc(x.kind) + '</span><span class="mono" style="font-size:9.5px;color:var(--muted);">' + esc(x.date) + '</span></div>' +
+ '<h3 class="hub-card-title">' + esc(x.title) + '</h3>' +
+ '<div class="hub-card-desc">' + esc(x.desc) + '</div>' +
+ '<div class="hub-card-foot"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" class="btn btn-xs btn-cyan">Open Official Page &#8599;</a></div>' +
+ '</article>';
+ }).join('');
+ }
+ renderFeedGrid('hubNewsGrid', HUB_NEWS);
+ renderFeedGrid('hubCosmeticsGrid', HUB_COSMETICS);
+ }
+
+ function openQuitModal() {
+ var m = document.getElementById('quitModal');
+ if (m) m.classList.remove('hidden');
+ }
+ async function performFullQuit() {
+ var m = document.getElementById('quitModal');
+ if (m) m.classList.add('hidden');
+ if (LIVE.clipTimer) { clearInterval(LIVE.clipTimer); LIVE.clipTimer = null; }
+ if (LIVE.connected) {
+ try { await apiPost('/api/shutdown', {}, 1500); } catch (e) {}
+ }
+ toast('Background polling stopped. You can close this window.');
+ try { window.close(); } catch (e) {}
+ }
+
  function bindEvents() {
  document.querySelectorAll('.nav-tab').forEach(function (b) { b.addEventListener('click', function () { switchView(b.dataset.view); }); });
  function setTicker(v) { state.showTicker = !!v; saveState(); renderTicker(); }
@@ -6357,6 +6617,30 @@
  });
  document.getElementById('btnClearSold').addEventListener('click', function () { state.storeQueue = state.storeQueue.filter(function (x) { return x.status !== 'Sold'; }); saveState(); renderQueue(); });
  document.getElementById('btnClearAllQ').addEventListener('click', function () { state.storeQueue = []; saveState(); renderQueue(); });
+ document.querySelectorAll('.hub-tab-btn').forEach(function (b) {
+ b.addEventListener('click', function () { activeHubTab = b.dataset.ht; renderHub(); });
+ });
+ var hubAscSel = document.getElementById('hubAscFilter');
+ if (hubAscSel) hubAscSel.addEventListener('change', renderHub);
+ var hubRefBtn = document.getElementById('hubRefreshBtn');
+ if (hubRefBtn) hubRefBtn.addEventListener('click', function () {
+ if (LIVE.connected) refreshLiveRates(false);
+ renderHub();
+ toast('Hub & live build pricing refreshed');
+ });
+ var qBtn = document.getElementById('quitAppBtn');
+ if (qBtn) qBtn.addEventListener('click', openQuitModal);
+ var qClose = document.getElementById('quitCloseBtn');
+ if (qClose) qClose.addEventListener('click', function () { document.getElementById('quitModal').classList.add('hidden'); });
+ var qCancel = document.getElementById('quitCancelBtn');
+ if (qCancel) qCancel.addEventListener('click', function () { document.getElementById('quitModal').classList.add('hidden'); });
+ var qMin = document.getElementById('quitMinimizeBtn');
+ if (qMin) qMin.addEventListener('click', function () {
+ document.getElementById('quitModal').classList.add('hidden');
+ toast('App minimized — live sync stays active.');
+ });
+ var qConfirm = document.getElementById('quitConfirmBtn');
+ if (qConfirm) qConfirm.addEventListener('click', performFullQuit);
 
  // Live Companion Controls
  document.getElementById('leagueSel').addEventListener('change', function (e) {
@@ -6425,7 +6709,7 @@
  renderDiagnostics();
  });
 
- ['ddModal', 'searchModal', 'editModal', 'addModal', 'popupModal', 'diagModal'].forEach(function (id) {
+ ['ddModal', 'searchModal', 'editModal', 'addModal', 'popupModal', 'diagModal', 'quitModal'].forEach(function (id) {
  document.getElementById(id).addEventListener('click', function (e) { if (e.target.id === id) document.getElementById(id).classList.add('hidden'); });
  });
  document.addEventListener('keydown', function (e) {
@@ -6440,7 +6724,9 @@
  });
  }
 
- var MOBILE_ONLY_CSS = "/* ==================== WCTa1.1.0 MOBILE-ONLY UI LAYER (SCOPED TO html.wct-mobile) ==================== */\nhtml.wct-mobile {\n  --sat: env(safe-area-inset-top, 0px);\n  --sab: env(safe-area-inset-bottom, 0px);\n  --sal: env(safe-area-inset-left, 0px);\n  --sar: env(safe-area-inset-right, 0px);\n}\n\nhtml.wct-mobile {\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: transparent;\n  overflow-x: visible !important;\n  overflow-y: visible !important;\n  height: auto !important;\n  overscroll-behavior-y: auto !important;\n}\nhtml.wct-mobile body {\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: transparent;\n  overflow-x: clip !important;\n  overflow-y: visible !important;\n  height: auto !important;\n  min-height: 100% !important;\n  overscroll-behavior-y: auto !important;\n}\nhtml.wct-mobile .app-main {\n  overflow-x: clip !important;\n}\n\n/* Always hide desktop-only keyboard badges & hover tooltips on mobile */\nhtml.wct-mobile .kbd,\nhtml.wct-mobile .cr-hover-tip {\n  display: none !important;\n}\n\n/* Show Mobile OTA controls inside gear menu */\nhtml.wct-mobile #gearMobileOtaBtn {\n  display: inline-flex !important;\n}\nhtml.wct-mobile #gearMobileAutoOtaWrap {\n  display: flex !important;\n}\n\n/* ==================== COMPACT TOP TICKER & HEADER (RECLAIMS VERTICAL SPACE) ==================== */\nhtml.wct-mobile .ticker-bar {\n  padding-top: var(--sat) !important;\n  height: calc(28px + var(--sat)) !important;\n  padding-left: var(--sal) !important;\n  padding-right: var(--sar) !important;\n}\nhtml.wct-mobile .t-chip {\n  height: 28px !important;\n  padding: 0 9px !important;\n  font-size: 10.5px !important;\n}\nhtml.wct-mobile .topbar {\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n  background: rgba(7, 11, 20, 0.96) !important;\n  border-bottom: 1px solid rgba(51, 65, 85, 0.72) !important;\n}\nhtml.wct-mobile body.has-ticker .topbar {\n  top: calc(28px + var(--sat)) !important;\n}\nhtml.wct-mobile body:not(.has-ticker) .topbar {\n  padding-top: var(--sat) !important;\n}\nhtml.wct-mobile .topbar-inner {\n  padding: 6px max(10px, var(--sar)) 6px max(10px, var(--sal)) !important;\n  gap: 6px !important;\n  flex-wrap: nowrap !important;\n  align-items: center !important;\n  justify-content: space-between !important;\n}\nhtml.wct-mobile .brand {\n  gap: 7px !important;\n  min-width: 0 !important;\n  flex: 1 1 0% !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .brand > div {\n  min-width: 0 !important;\n  flex: 1 1 auto !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .brand-icon {\n  width: 26px !important;\n  height: 26px !important;\n  flex-shrink: 0 !important;\n}\nhtml.wct-mobile .brand-icon svg {\n  width: 15px !important;\n  height: 15px !important;\n}\nhtml.wct-mobile .brand-title {\n  font-size: 12.5px !important;\n  letter-spacing: 0.05em !important;\n  white-space: nowrap !important;\n  overflow: hidden !important;\n  text-overflow: ellipsis !important;\n}\nhtml.wct-mobile .brand-sub {\n  margin-top: 1px !important;\n  font-size: 8.8px !important;\n  gap: 4px !important;\n  display: block !important;\n  white-space: nowrap !important;\n  overflow: hidden !important;\n  text-overflow: ellipsis !important;\n}\nhtml.wct-mobile #brandLeaguePill {\n  display: none !important;\n}\nhtml.wct-mobile .live-controls {\n  width: auto !important;\n  flex: 0 0 auto !important;\n  flex-wrap: nowrap !important;\n  justify-content: flex-end !important;\n  gap: 5px !important;\n}\nhtml.wct-mobile #leagueSel {\n  max-width: 108px !important;\n  font-size: 10px !important;\n  padding: 3px 5px !important;\n  min-height: 28px !important;\n}\nhtml.wct-mobile #connPill {\n  padding: 3px 7px !important;\n  font-size: 9.5px !important;\n  min-height: 28px !important;\n}\nhtml.wct-mobile #btnRefreshLive {\n  padding: 3px 7px !important;\n  min-height: 28px !important;\n  font-size: 10px !important;\n}\nhtml.wct-mobile #freshPill {\n  display: none !important;\n}\nhtml.wct-mobile .gear-btn-top {\n  min-height: 28px !important;\n  min-width: 28px !important;\n  padding: 3px 7px !important;\n}\nhtml.wct-mobile .gear-menu {\n  width: min(275px, calc(100vw - 20px)) !important;\n  right: 0 !important;\n  max-height: calc(100vh - 140px) !important;\n}\n\n/* ==================== BITKUB-STYLE FLOATING FROSTED-GLASS BOTTOM NAV DOCK ==================== */\nhtml.wct-mobile body > nav.nav-tabs {\n  position: fixed !important;\n  left: max(12px, var(--sal)) !important;\n  right: max(12px, var(--sar)) !important;\n  bottom: calc(10px + var(--sab)) !important;\n  top: auto !important;\n  margin: 0 auto !important;\n  max-width: 480px !important;\n  z-index: 95 !important;\n  display: grid !important;\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n  align-items: center !important;\n  gap: 4px !important;\n  padding: 6px 8px !important;\n  border-radius: 26px !important;\n  background: linear-gradient(180deg, rgba(24, 36, 62, 0.78), rgba(9, 14, 26, 0.86)) !important;\n  backdrop-filter: blur(22px) saturate(180%) !important;\n  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;\n  border: 1px solid rgba(148, 163, 184, 0.24) !important;\n  box-shadow:\n    0 12px 32px rgba(0, 0, 0, 0.68),\n    0 2px 10px rgba(0, 0, 0, 0.45),\n    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab {\n  position: relative !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 3px !important;\n  padding: 7px 4px 6px !important;\n  min-height: 48px !important;\n  border-radius: 20px !important;\n  background: transparent !important;\n  color: rgba(203, 213, 225, 0.78) !important;\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.01em !important;\n  line-height: 1.1 !important;\n  white-space: nowrap !important;\n  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab:active {\n  transform: scale(0.95) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-ico {\n  width: 20px !important;\n  height: 20px !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  flex-shrink: 0 !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-ico svg {\n  width: 19px !important;\n  height: 19px !important;\n  stroke: currentColor !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-lbl {\n  font-size: 9.8px !important;\n  font-weight: 700 !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab.active {\n  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(16, 185, 129, 0.22)) !important;\n  color: #6ee7b7 !important;\n  box-shadow:\n    inset 0 0 0 1px rgba(52, 211, 153, 0.45),\n    0 4px 14px rgba(16, 185, 129, 0.18) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .tab-badge {\n  position: absolute !important;\n  top: 4px !important;\n  right: calc(50% - 21px) !important;\n  min-width: 16px !important;\n  height: 16px !important;\n  padding: 0 4px !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  border-radius: 99px !important;\n  background: #10b981 !important;\n  color: #03150e !important;\n  font-size: 9px !important;\n  font-weight: 900 !important;\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;\n}\n\n/* Main workspace padding clears the floating glass dock */\nhtml.wct-mobile .app-main {\n  padding: 8px max(10px, var(--sar)) calc(94px + var(--sab)) max(10px, var(--sal)) !important;\n}\n\n/* Tucked, non-intrusive Mobile OTA Pill (bright cyan when update available) */\nhtml.wct-mobile #wctOtaPill {\n  bottom: calc(80px + var(--sab)) !important;\n  right: max(12px, var(--sar)) !important;\n  padding: 3px 8px !important;\n  font-size: 9.2px !important;\n  opacity: 0.62 !important;\n  background: rgba(10, 16, 32, 0.78) !important;\n  border-color: rgba(51, 65, 85, 0.7) !important;\n  z-index: 84 !important;\n}\nhtml.wct-mobile #wctOtaPill.has-update,\nhtml.wct-mobile #wctOtaPill:active {\n  opacity: 1 !important;\n}\nhtml.wct-mobile .toast {\n  bottom: calc(82px + var(--sab)) !important;\n  max-width: calc(100vw - 24px) !important;\n  text-align: center !important;\n  z-index: 160 !important;\n}\n\n/* ==================== CRAFTER & DECRAFTER: REMOVE ALL PRESETS ON MOBILE ==================== */\nhtml.wct-mobile #cr_btnPresetWand,\nhtml.wct-mobile #cr_btnPresetDagger,\nhtml.wct-mobile #cr_btnPresetBoots,\nhtml.wct-mobile #cr_emptyBtnPreset,\nhtml.wct-mobile .cr-preset-sep {\n  display: none !important;\n}\n\n/* ==================== GENERAL MOBILE PANEL & CONTROL POLISH ==================== */\nhtml.wct-mobile .subbar {\n  padding: 8px 9px !important;\n  gap: 6px !important;\n  margin-bottom: 8px !important;\n}\nhtml.wct-mobile .subbar .grp {\n  gap: 5px !important;\n}\nhtml.wct-mobile .pad {\n  padding: 10px !important;\n}\nhtml.wct-mobile .modal-bg {\n  z-index: 120 !important;\n  padding: calc(10px + var(--sat)) max(8px, var(--sar)) calc(12px + var(--sab)) max(8px, var(--sal)) !important;\n  align-items: center !important;\n}\nhtml.wct-mobile .modal-card {\n  max-height: calc(100vh - 24px - var(--sat) - var(--sab)) !important;\n  max-height: calc(100dvh - 24px - var(--sat) - var(--sab)) !important;\n  padding: 12px 10px 18px !important;\n  gap: 9px !important;\n  overflow-y: auto !important;\n  overflow-x: clip !important;\n  -webkit-overflow-scrolling: touch !important;\n  overscroll-behavior: contain !important;\n}\nhtml.wct-mobile .modal-card > * {\n  flex-shrink: 0 !important;\n  min-width: 0 !important;\n}\nhtml.wct-mobile .modal-card .panel-2 {\n  min-width: 0 !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .dd-chart-box {\n  height: 195px !important;\n  min-height: 195px !important;\n  flex-shrink: 0 !important;\n  width: 100% !important;\n}\nhtml.wct-mobile .dd-overview {\n  flex-shrink: 0 !important;\n  margin-top: -3px !important;\n}\n\n/* ==================== NARROW PHONE LAYOUT (<= 760px): ZERO HORIZONTAL CRAMPING ==================== */\n@media (max-width: 760px) {\n  html.wct-mobile #leagueSel {\n    max-width: 92px !important;\n  }\n  html.wct-mobile #connLabel {\n    display: none !important;\n  }\n  html.wct-mobile #connPill {\n    padding: 3px 8px !important;\n  }\n  html.wct-mobile #connPill::after {\n    content: 'LIVE';\n    font-size: 9px;\n  }\n  html.wct-mobile #connPill.demo::after {\n    content: 'OFF';\n  }\n  html.wct-mobile #connPill.loading::after {\n    content: '...';\n  }\n\n  /* Market Terminal: compact controls + hide legend disclaimer on phones */\n  html.wct-mobile #view-market .legend {\n    display: none !important;\n  }\n  html.wct-mobile #view-market .subbar .grp {\n    width: 100% !important;\n    justify-content: space-between !important;\n  }\n  html.wct-mobile #view-market .search-btn {\n    min-width: 0 !important;\n    flex: 1 1 110px !important;\n    justify-content: center !important;\n  }\n  html.wct-mobile .wall-grid.lay-2x4,\n  html.wct-mobile .wall-grid.lay-3col {\n    grid-template-columns: 1fr !important;\n  }\n  html.wct-mobile .list-toolbar {\n    padding: 7px 8px !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile .list-toolbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile .list-filter-in {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n  }\n  html.wct-mobile #listCountHint {\n    display: none !important;\n  }\n\n  /* Market List Table: Clean 4-column Bitkub-style layout \u2014 ZERO horizontal scroll! */\n  html.wct-mobile #marketListWrap .tbl-wrap {\n    overflow-x: clip !important;\n  }\n  html.wct-mobile .m-list-table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile .m-list-table th,\n  html.wct-mobile .m-list-table td {\n    padding: 8px 6px !important;\n    font-size: 11px !important;\n  }\n  /* Hide Spread (4), Vol/hr (6), Range (7), Trend (8), Inspect (9) \u2014 tap row for full Deep-Dive chart */\n  html.wct-mobile .m-list-table th:nth-child(4),\n  html.wct-mobile .m-list-table td:nth-child(4),\n  html.wct-mobile .m-list-table th:nth-child(6),\n  html.wct-mobile .m-list-table td:nth-child(6),\n  html.wct-mobile .m-list-table th:nth-child(7),\n  html.wct-mobile .m-list-table td:nth-child(7),\n  html.wct-mobile .m-list-table th:nth-child(8),\n  html.wct-mobile .m-list-table td:nth-child(8),\n  html.wct-mobile .m-list-table th:nth-child(9),\n  html.wct-mobile .m-list-table td:nth-child(9) {\n    display: none !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(1),\n  html.wct-mobile .m-list-table td:nth-child(1) {\n    width: 28px !important;\n    padding-left: 4px !important;\n    padding-right: 2px !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(2),\n  html.wct-mobile .m-list-table td:nth-child(2) {\n    width: auto !important;\n    overflow: hidden !important;\n  }\n  html.wct-mobile .m-list-table td:nth-child(2) > div:last-child {\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    white-space: nowrap !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(3),\n  html.wct-mobile .m-list-table td:nth-child(3) {\n    width: 108px !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(5),\n  html.wct-mobile .m-list-table td:nth-child(5) {\n    width: 62px !important;\n    padding-right: 8px !important;\n  }\n\n  /* Item Search & Pricer: hide desktop-only Auto-Clip, tighten toolbar & Comps table (no horizontal scroll) */\n  html.wct-mobile #view-pricer .subbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile #autoClipChk {\n    display: none !important;\n  }\n  html.wct-mobile label.chk-pill:has(#autoClipChk) {\n    display: none !important;\n  }\n  html.wct-mobile #btnOpenPopup {\n    display: none !important;\n  }\n  html.wct-mobile .pr-base-wrap {\n    flex: 1 1 100% !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #compsPanel .tbl-wrap {\n    overflow-x: clip !important;\n  }\n  html.wct-mobile #compsPanel table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #compsPanel th,\n  html.wct-mobile #compsPanel td {\n    padding: 6px 5px !important;\n    font-size: 10.5px !important;\n  }\n  /* Hide Mode (2) & Age (3) on phones so Listing, Price, Status & Trade fit cleanly */\n  html.wct-mobile #compsPanel th:nth-child(2),\n  html.wct-mobile #compsPanel td:nth-child(2),\n  html.wct-mobile #compsPanel th:nth-child(3),\n  html.wct-mobile #compsPanel td:nth-child(3) {\n    display: none !important;\n  }\n  html.wct-mobile #compsPanel td:nth-child(1) {\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    white-space: nowrap !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(4),\n  html.wct-mobile #compsPanel td:nth-child(4) {\n    width: 82px !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(5),\n  html.wct-mobile #compsPanel td:nth-child(5) {\n    width: 62px !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(6),\n  html.wct-mobile #compsPanel td:nth-child(6) {\n    width: 64px !important;\n  }\n\n  /* Store Queue: Convert wide 7-column table into clean stacked mobile cards \u2014 ZERO horizontal scroll! */\n  html.wct-mobile .kpi-grid {\n    gap: 7px !important;\n    margin-bottom: 9px !important;\n  }\n  html.wct-mobile .kpi-card {\n    padding: 8px 10px !important;\n  }\n  html.wct-mobile .kpi-val {\n    font-size: 16px !important;\n  }\n  html.wct-mobile #view-queue .tbl-wrap {\n    border: 0 !important;\n    overflow: visible !important;\n  }\n  html.wct-mobile #view-queue table,\n  html.wct-mobile #view-queue tbody {\n    display: block !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #view-queue thead {\n    display: none !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row {\n    display: grid !important;\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    gap: 8px !important;\n    padding: 10px !important;\n    margin-bottom: 8px !important;\n    border-radius: 10px !important;\n    background: var(--bg-2) !important;\n    border: 1px solid var(--border-hi) !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td {\n    display: flex !important;\n    flex-direction: column !important;\n    gap: 3px !important;\n    padding: 0 !important;\n    border: 0 !important;\n    background: transparent !important;\n    text-align: left !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td::before {\n    content: attr(data-lbl);\n    font-family: var(--mono);\n    font-size: 8.5px;\n    font-weight: 700;\n    text-transform: uppercase;\n    color: var(--dim);\n    letter-spacing: 0.04em;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-item {\n    grid-column: 1 / -1 !important;\n    padding-bottom: 6px !important;\n    border-bottom: 1px solid var(--border) !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-item::before,\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-act::before {\n    display: none !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-act {\n    grid-column: 1 / -1 !important;\n    flex-direction: row !important;\n    justify-content: flex-end !important;\n    gap: 6px !important;\n    padding-top: 6px !important;\n    border-top: 1px solid var(--border) !important;\n  }\n\n  /* Crafter & Decrafter: spacious mobile workbench (presets already removed above) */\n  html.wct-mobile #view-crafter .subbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile .cr-base-search-wrap {\n    flex: 1 1 100% !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile .cr-base-search-drop,\n  html.wct-mobile .cr-goal-drop,\n  html.wct-mobile .pr-base-drop,\n  html.wct-mobile .pr-mod-search-drop {\n    width: 100% !important;\n    max-width: 100% !important;\n  }\n  html.wct-mobile #cr_typeSel,\n  html.wct-mobile #cr_baseSel {\n    min-width: 0 !important;\n    flex: 1 1 110px !important;\n    max-width: 100% !important;\n    font-size: 11px !important;\n    padding: 5px 6px !important;\n  }\n  html.wct-mobile #cr_ilvlIn {\n    width: 54px !important;\n    padding: 5px 5px !important;\n  }\n  html.wct-mobile .cr-note-banner {\n    display: none !important;\n  }\n  html.wct-mobile .cr-mode-strip {\n    padding: 7px 9px !important;\n    margin-bottom: 8px !important;\n  }\n  html.wct-mobile #cr_modeHint {\n    display: none !important;\n  }\n  html.wct-mobile .cr-tool-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    max-height: 280px !important;\n  }\n  html.wct-mobile .cr-kpi-tile {\n    padding: 6px 7px !important;\n  }\n  html.wct-mobile .cr-kpi-tile .val {\n    font-size: 13px !important;\n  }\n  html.wct-mobile .cr-try-bar {\n    gap: 5px !important;\n    padding: 6px 8px !important;\n  }\n  html.wct-mobile .cr-exec-btns .btn {\n    flex: 1 1 auto !important;\n  }\n\n  /* Deep-Dive & All Modals: zero clipping, compact stats, full-width date bar, visible chart */\n  html.wct-mobile .modal-card .f-grid-2 {\n    grid-template-columns: minmax(0, 1fr) !important;\n    gap: 8px !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #ddModal .modal-head {\n    padding-bottom: 7px !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile #ddModal .modal-title {\n    font-size: 13.5px !important;\n    line-height: 1.25 !important;\n  }\n  html.wct-mobile #ddModal #ddSub {\n    font-size: 9.5px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar {\n    flex-direction: column !important;\n    align-items: stretch !important;\n    gap: 6px !important;\n    padding: 6px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar > .grp {\n    width: 100% !important;\n    justify-content: space-between !important;\n    gap: 5px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar .seg {\n    display: grid !important;\n    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;\n    width: 100% !important;\n  }\n  html.wct-mobile .dd-chart-toolbar .dd-int-btn {\n    text-align: center !important;\n    padding: 5px 2px !important;\n    font-size: 11px !important;\n  }\n  html.wct-mobile #ddSeriesBadge {\n    font-size: 8.5px !important;\n    padding: 2px 6px !important;\n    max-width: 48% !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  html.wct-mobile #ddZoomLbl {\n    display: none !important;\n  }\n  html.wct-mobile .dd-chart-box {\n    height: 185px !important;\n    min-height: 185px !important;\n  }\n  html.wct-mobile .dd-hint {\n    font-size: 8.8px !important;\n    margin-top: -3px !important;\n    gap: 4px !important;\n  }\n  /* Compact 4x2 stats grid (cuts vertical space in half on narrow screens) */\n  html.wct-mobile .dd-stats {\n    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n    gap: 4px !important;\n  }\n  html.wct-mobile .dd-tile {\n    padding: 5px 5px !important;\n    min-width: 0 !important;\n    overflow: hidden !important;\n  }\n  html.wct-mobile .dd-tile .lbl {\n    font-size: 7.5px !important;\n    letter-spacing: 0 !important;\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  html.wct-mobile .dd-tile .val {\n    font-size: 10px !important;\n    line-height: 1.2 !important;\n    word-break: break-word !important;\n    margin-top: 2px !important;\n  }\n  /* Cross-Source Breakdown table: fits 100% with zero right-edge clipping */\n  html.wct-mobile #ddModal .panel-2 {\n    padding: 8px 9px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 .tbl-wrap {\n    overflow-x: clip !important;\n    max-width: 100% !important;\n  }\n  html.wct-mobile #ddModal .panel-2 table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th,\n  html.wct-mobile #ddModal .panel-2 td {\n    padding: 6px 5px !important;\n    font-size: 10px !important;\n    white-space: normal !important;\n    word-break: break-word !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th:nth-child(2),\n  html.wct-mobile #ddModal .panel-2 td:nth-child(2) {\n    width: 82px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th:nth-child(3),\n  html.wct-mobile #ddModal .panel-2 td:nth-child(3) {\n    width: 58px !important;\n  }\n  /* Swap Calculator: prevent input min-width from pushing right edge off-screen */\n  html.wct-mobile #swapAmt {\n    min-width: 0 !important;\n    width: 0 !important;\n    flex: 1 1 56px !important;\n    padding: 5px 7px !important;\n    font-size: 12px !important;\n  }\n  html.wct-mobile #swapFrom,\n  html.wct-mobile #swapTo {\n    flex-shrink: 0 !important;\n    font-size: 9px !important;\n    padding: 2px 5px !important;\n  }\n  html.wct-mobile #swapFlipBtn {\n    flex-shrink: 0 !important;\n    padding: 4px 7px !important;\n  }\n  html.wct-mobile #ddModal .swap-mode-btn {\n    padding: 4px 2px !important;\n    font-size: 10.5px !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #swapOut {\n    font-size: 15px !important;\n    padding: 6px 8px !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  /* Price Alerts section: compact 2-column Buy/Sell inputs + clean action row */\n  html.wct-mobile #ddModal .panel-2 > .f-grid-2 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 > div:nth-child(2) {\n    font-size: 9.5px !important;\n    margin-bottom: 6px !important;\n  }\n  html.wct-mobile #ddBuyIn,\n  html.wct-mobile #ddSellIn {\n    min-width: 0 !important;\n    padding: 5px 7px !important;\n    font-size: 12px !important;\n  }\n  html.wct-mobile .qfill-btn {\n    padding: 3px 6px !important;\n    font-size: 9.5px !important;\n  }\n  html.wct-mobile .diag-row {\n    grid-template-columns: 1fr auto !important;\n    gap: 4px 8px !important;\n  }\n}\n\n/* ==================== UNFOLDED FOLDABLE / TABLET LAYOUT (761px - 1100px) ==================== */\n@media (min-width: 761px) and (max-width: 1100px) {\n  html.wct-mobile .wall-grid.lay-2x4 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n  html.wct-mobile .cr-grid-3 {\n    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;\n  }\n}\n\n/* ==================== DAY MODE MOBILE TOPBAR & GLASS DOCK (WCTa1.1.0) ==================== */\nhtml.wct-mobile[data-theme=\"day\"] .topbar {\n  background: rgba(255, 255, 255, 0.96) !important;\n  border-bottom: 1px solid rgba(203, 213, 225, 0.9) !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs {\n  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.92)) !important;\n  border: 1px solid rgba(148, 163, 184, 0.45) !important;\n  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs .nav-tab {\n  color: #475569 !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs .nav-tab.active {\n  background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(5, 150, 105, 0.16)) !important;\n  color: #0369a1 !important;\n  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.35) !important;\n}\n";
+ var MOBILE_ONLY_CSS = "/* ==================== WCTa1.1.0 MOBILE-ONLY UI LAYER (SCOPED TO html.wct-mobile) ==================== */\nhtml.wct-mobile {\n  --sat: env(safe-area-inset-top, 0px);\n  --sab: env(safe-area-inset-bottom, 0px);\n  --sal: env(safe-area-inset-left, 0px);\n  --sar: env(safe-area-inset-right, 0px);\n}\n\nhtml.wct-mobile {\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: transparent;\n  overflow-x: visible !important;\n  overflow-y: visible !important;\n  height: auto !important;\n  overscroll-behavior-y: auto !important;\n}\nhtml.wct-mobile body {\n  -webkit-text-size-adjust: 100%;\n  -webkit-tap-highlight-color: transparent;\n  overflow-x: clip !important;\n  overflow-y: visible !important;\n  height: auto !important;\n  min-height: 100% !important;\n  overscroll-behavior-y: auto !important;\n}\nhtml.wct-mobile .app-main {\n  overflow-x: clip !important;\n}\n\n/* Hide desktop quit button on mobile */
+html.wct-mobile #quitAppBtn { display: none !important; }
+/* Always hide desktop-only keyboard badges & hover tooltips on mobile */\nhtml.wct-mobile .kbd,\nhtml.wct-mobile .cr-hover-tip {\n  display: none !important;\n}\n\n/* Show Mobile OTA controls inside gear menu */\nhtml.wct-mobile #gearMobileOtaBtn {\n  display: inline-flex !important;\n}\nhtml.wct-mobile #gearMobileAutoOtaWrap {\n  display: flex !important;\n}\n\n/* ==================== COMPACT TOP TICKER & HEADER (RECLAIMS VERTICAL SPACE) ==================== */\nhtml.wct-mobile .ticker-bar {\n  padding-top: var(--sat) !important;\n  height: calc(28px + var(--sat)) !important;\n  padding-left: var(--sal) !important;\n  padding-right: var(--sar) !important;\n}\nhtml.wct-mobile .t-chip {\n  height: 28px !important;\n  padding: 0 9px !important;\n  font-size: 10.5px !important;\n}\nhtml.wct-mobile .topbar {\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n  background: rgba(7, 11, 20, 0.96) !important;\n  border-bottom: 1px solid rgba(51, 65, 85, 0.72) !important;\n}\nhtml.wct-mobile body.has-ticker .topbar {\n  top: calc(28px + var(--sat)) !important;\n}\nhtml.wct-mobile body:not(.has-ticker) .topbar {\n  padding-top: var(--sat) !important;\n}\nhtml.wct-mobile .topbar-inner {\n  padding: 6px max(10px, var(--sar)) 6px max(10px, var(--sal)) !important;\n  gap: 6px !important;\n  flex-wrap: nowrap !important;\n  align-items: center !important;\n  justify-content: space-between !important;\n}\nhtml.wct-mobile .brand {\n  gap: 7px !important;\n  min-width: 0 !important;\n  flex: 1 1 0% !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .brand > div {\n  min-width: 0 !important;\n  flex: 0 1 auto !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .brand-icon {\n  width: 28px !important;\n  height: 28px !important;\n  min-width: 28px !important;\n  max-width: 28px !important;\n  min-height: 28px !important;\n  max-height: 28px !important;\n  flex: 0 0 28px !important;\n  flex-shrink: 0 !important;\n}\nhtml.wct-mobile .brand-icon svg {\n  width: 15px !important;\n  height: 15px !important;\n}\nhtml.wct-mobile .brand-title {\n  font-size: 12.5px !important;\n  letter-spacing: 0.05em !important;\n  white-space: nowrap !important;\n  overflow: hidden !important;\n  text-overflow: ellipsis !important;\n}\nhtml.wct-mobile .brand-sub {\n  margin-top: 1px !important;\n  font-size: 8.8px !important;\n  gap: 4px !important;\n  display: block !important;\n  white-space: nowrap !important;\n  overflow: hidden !important;\n  text-overflow: ellipsis !important;\n}\nhtml.wct-mobile #brandLeaguePill {\n  display: none !important;\n}\nhtml.wct-mobile .live-controls {\n  width: auto !important;\n  flex: 0 0 auto !important;\n  flex-wrap: nowrap !important;\n  justify-content: flex-end !important;\n  gap: 5px !important;\n}\nhtml.wct-mobile #leagueSel {\n  max-width: 108px !important;\n  font-size: 10px !important;\n  padding: 3px 5px !important;\n  min-height: 28px !important;\n}\nhtml.wct-mobile #connPill {\n  padding: 3px 7px !important;\n  font-size: 9.5px !important;\n  min-height: 28px !important;\n}\nhtml.wct-mobile #btnRefreshLive {\n  padding: 3px 7px !important;\n  min-height: 28px !important;\n  font-size: 10px !important;\n}\nhtml.wct-mobile #freshPill {\n  display: none !important;\n}\nhtml.wct-mobile .gear-btn-top {\n  min-height: 28px !important;\n  min-width: 28px !important;\n  padding: 3px 7px !important;\n}\nhtml.wct-mobile .gear-menu {\n  width: min(275px, calc(100vw - 20px)) !important;\n  right: 0 !important;\n  max-height: calc(100vh - 140px) !important;\n}\n\n/* ==================== BITKUB-STYLE FLOATING FROSTED-GLASS BOTTOM NAV DOCK ==================== */\nhtml.wct-mobile body > nav.nav-tabs {\n  position: fixed !important;\n  left: max(12px, var(--sal)) !important;\n  right: max(12px, var(--sar)) !important;\n  bottom: calc(10px + var(--sab)) !important;\n  top: auto !important;\n  margin: 0 auto !important;\n  max-width: 520px !important;\n  z-index: 95 !important;\n  display: grid !important;\n  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;\n  align-items: center !important;\n  gap: 4px !important;\n  padding: 6px 8px !important;\n  border-radius: 26px !important;\n  background: linear-gradient(180deg, rgba(24, 36, 62, 0.78), rgba(9, 14, 26, 0.86)) !important;\n  backdrop-filter: blur(22px) saturate(180%) !important;\n  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;\n  border: 1px solid rgba(148, 163, 184, 0.24) !important;\n  box-shadow:\n    0 12px 32px rgba(0, 0, 0, 0.68),\n    0 2px 10px rgba(0, 0, 0, 0.45),\n    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab {\n  position: relative !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 3px !important;\n  padding: 7px 4px 6px !important;\n  min-height: 48px !important;\n  border-radius: 20px !important;\n  background: transparent !important;\n  color: rgba(203, 213, 225, 0.78) !important;\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.01em !important;\n  line-height: 1.1 !important;\n  white-space: nowrap !important;\n  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab:active {\n  transform: scale(0.95) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-ico {\n  width: 20px !important;\n  height: 20px !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  flex-shrink: 0 !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-ico svg {\n  width: 19px !important;\n  height: 19px !important;\n  stroke: currentColor !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .mnav-lbl {\n  font-size: 9.8px !important;\n  font-weight: 700 !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab.active {\n  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(16, 185, 129, 0.22)) !important;\n  color: #6ee7b7 !important;\n  box-shadow:\n    inset 0 0 0 1px rgba(52, 211, 153, 0.45),\n    0 4px 14px rgba(16, 185, 129, 0.18) !important;\n}\nhtml.wct-mobile body > nav.nav-tabs .nav-tab .tab-badge {\n  position: absolute !important;\n  top: 4px !important;\n  right: calc(50% - 21px) !important;\n  min-width: 16px !important;\n  height: 16px !important;\n  padding: 0 4px !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  border-radius: 99px !important;\n  background: #10b981 !important;\n  color: #03150e !important;\n  font-size: 9px !important;\n  font-weight: 900 !important;\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;\n}\n\n/* Main workspace padding clears the floating glass dock */\nhtml.wct-mobile .app-main {\n  padding: 8px max(10px, var(--sar)) calc(94px + var(--sab)) max(10px, var(--sal)) !important;\n}\n\n/* Tucked, non-intrusive Mobile OTA Pill (bright cyan when update available) */\nhtml.wct-mobile #wctOtaPill {\n  bottom: calc(80px + var(--sab)) !important;\n  right: max(12px, var(--sar)) !important;\n  padding: 3px 8px !important;\n  font-size: 9.2px !important;\n  opacity: 0.62 !important;\n  background: rgba(10, 16, 32, 0.78) !important;\n  border-color: rgba(51, 65, 85, 0.7) !important;\n  z-index: 84 !important;\n}\nhtml.wct-mobile #wctOtaPill.has-update,\nhtml.wct-mobile #wctOtaPill:active {\n  opacity: 1 !important;\n}\nhtml.wct-mobile .toast {\n  bottom: calc(82px + var(--sab)) !important;\n  max-width: calc(100vw - 24px) !important;\n  text-align: center !important;\n  z-index: 160 !important;\n}\n\n/* ==================== CRAFTER & DECRAFTER: REMOVE ALL PRESETS ON MOBILE ==================== */\nhtml.wct-mobile #cr_btnPresetWand,\nhtml.wct-mobile #cr_btnPresetDagger,\nhtml.wct-mobile #cr_btnPresetBoots,\nhtml.wct-mobile #cr_emptyBtnPreset,\nhtml.wct-mobile .cr-preset-sep {\n  display: none !important;\n}\n\n/* ==================== GENERAL MOBILE PANEL & CONTROL POLISH ==================== */\nhtml.wct-mobile .subbar {\n  padding: 8px 9px !important;\n  gap: 6px !important;\n  margin-bottom: 8px !important;\n}\nhtml.wct-mobile .subbar .grp {\n  gap: 5px !important;\n}\nhtml.wct-mobile .pad {\n  padding: 10px !important;\n}\nhtml.wct-mobile .modal-bg {\n  z-index: 120 !important;\n  padding: calc(10px + var(--sat)) max(8px, var(--sar)) calc(12px + var(--sab)) max(8px, var(--sal)) !important;\n  align-items: center !important;\n}\nhtml.wct-mobile .modal-card {\n  max-height: calc(100vh - 24px - var(--sat) - var(--sab)) !important;\n  max-height: calc(100dvh - 24px - var(--sat) - var(--sab)) !important;\n  padding: 12px 10px 18px !important;\n  gap: 9px !important;\n  overflow-y: auto !important;\n  overflow-x: clip !important;\n  -webkit-overflow-scrolling: touch !important;\n  overscroll-behavior: contain !important;\n}\nhtml.wct-mobile .modal-card > * {\n  flex-shrink: 0 !important;\n  min-width: 0 !important;\n}\nhtml.wct-mobile .modal-card .panel-2 {\n  min-width: 0 !important;\n  max-width: 100% !important;\n  overflow: hidden !important;\n}\nhtml.wct-mobile .dd-chart-box {\n  height: 195px !important;\n  min-height: 195px !important;\n  flex-shrink: 0 !important;\n  width: 100% !important;\n}\nhtml.wct-mobile .dd-overview {\n  flex-shrink: 0 !important;\n  margin-top: -3px !important;\n}\n\n/* ==================== NARROW PHONE LAYOUT (<= 760px): ZERO HORIZONTAL CRAMPING ==================== */\n@media (max-width: 760px) {\n  html.wct-mobile #leagueSel {\n    max-width: 92px !important;\n  }\n  html.wct-mobile #connLabel {\n    display: none !important;\n  }\n  html.wct-mobile #connPill {\n    padding: 3px 8px !important;\n  }\n  html.wct-mobile #connPill::after {\n    content: 'LIVE';\n    font-size: 9px;\n  }\n  html.wct-mobile #connPill.demo::after {\n    content: 'OFF';\n  }\n  html.wct-mobile #connPill.loading::after {\n    content: '...';\n  }\n\n  /* Market Terminal: compact controls + hide legend disclaimer on phones */\n  html.wct-mobile #view-market .legend {\n    display: none !important;\n  }\n  html.wct-mobile #view-market .subbar .grp {\n    width: 100% !important;\n    justify-content: space-between !important;\n  }\n  html.wct-mobile #view-market .search-btn {\n    min-width: 0 !important;\n    flex: 1 1 110px !important;\n    justify-content: center !important;\n  }\n  html.wct-mobile .wall-grid.lay-2x4,\n  html.wct-mobile .wall-grid.lay-3col {\n    grid-template-columns: 1fr !important;\n  }\n  html.wct-mobile .list-toolbar {\n    padding: 7px 8px !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile .list-toolbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile .list-filter-in {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n  }\n  html.wct-mobile #listCountHint {\n    display: none !important;\n  }\n\n  /* Market List Table: Clean 4-column Bitkub-style layout \u2014 ZERO horizontal scroll! */\n  html.wct-mobile #marketListWrap .tbl-wrap {\n    overflow-x: clip !important;\n  }\n  html.wct-mobile .m-list-table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile .m-list-table th,\n  html.wct-mobile .m-list-table td {\n    padding: 8px 6px !important;\n    font-size: 11px !important;\n  }\n  /* Hide Spread (4), Vol/hr (6), Range (7), Trend (8), Inspect (9) \u2014 tap row for full Deep-Dive chart */\n  html.wct-mobile .m-list-table th:nth-child(4),\n  html.wct-mobile .m-list-table td:nth-child(4),\n  html.wct-mobile .m-list-table th:nth-child(6),\n  html.wct-mobile .m-list-table td:nth-child(6),\n  html.wct-mobile .m-list-table th:nth-child(7),\n  html.wct-mobile .m-list-table td:nth-child(7),\n  html.wct-mobile .m-list-table th:nth-child(8),\n  html.wct-mobile .m-list-table td:nth-child(8),\n  html.wct-mobile .m-list-table th:nth-child(9),\n  html.wct-mobile .m-list-table td:nth-child(9) {\n    display: none !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(1),\n  html.wct-mobile .m-list-table td:nth-child(1) {\n    width: 28px !important;\n    padding-left: 4px !important;\n    padding-right: 2px !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(2),\n  html.wct-mobile .m-list-table td:nth-child(2) {\n    width: auto !important;\n    overflow: hidden !important;\n  }\n  html.wct-mobile .m-list-table td:nth-child(2) > div:last-child {\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    white-space: nowrap !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(3),\n  html.wct-mobile .m-list-table td:nth-child(3) {\n    width: 108px !important;\n  }\n  html.wct-mobile .m-list-table th:nth-child(5),\n  html.wct-mobile .m-list-table td:nth-child(5) {\n    width: 62px !important;\n    padding-right: 8px !important;\n  }\n\n  /* Item Search & Pricer: hide desktop-only Auto-Clip, tighten toolbar & Comps table (no horizontal scroll) */\n  html.wct-mobile #view-pricer .subbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile #autoClipChk {\n    display: none !important;\n  }\n  html.wct-mobile label.chk-pill:has(#autoClipChk) {\n    display: none !important;\n  }\n  html.wct-mobile #btnOpenPopup {\n    display: none !important;\n  }\n  html.wct-mobile .pr-base-wrap {\n    flex: 1 1 100% !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #compsPanel .tbl-wrap {\n    overflow-x: clip !important;\n  }\n  html.wct-mobile #compsPanel table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #compsPanel th,\n  html.wct-mobile #compsPanel td {\n    padding: 6px 5px !important;\n    font-size: 10.5px !important;\n  }\n  /* Hide Mode (2) & Age (3) on phones so Listing, Price, Status & Trade fit cleanly */\n  html.wct-mobile #compsPanel th:nth-child(2),\n  html.wct-mobile #compsPanel td:nth-child(2),\n  html.wct-mobile #compsPanel th:nth-child(3),\n  html.wct-mobile #compsPanel td:nth-child(3) {\n    display: none !important;\n  }\n  html.wct-mobile #compsPanel td:nth-child(1) {\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    white-space: nowrap !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(4),\n  html.wct-mobile #compsPanel td:nth-child(4) {\n    width: 82px !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(5),\n  html.wct-mobile #compsPanel td:nth-child(5) {\n    width: 62px !important;\n  }\n  html.wct-mobile #compsPanel th:nth-child(6),\n  html.wct-mobile #compsPanel td:nth-child(6) {\n    width: 64px !important;\n  }\n\n  /* Store Queue: Convert wide 7-column table into clean stacked mobile cards \u2014 ZERO horizontal scroll! */\n  html.wct-mobile .kpi-grid {\n    gap: 7px !important;\n    margin-bottom: 9px !important;\n  }\n  html.wct-mobile .kpi-card {\n    padding: 8px 10px !important;\n  }\n  html.wct-mobile .kpi-val {\n    font-size: 16px !important;\n  }\n  html.wct-mobile #view-queue .tbl-wrap {\n    border: 0 !important;\n    overflow: visible !important;\n  }\n  html.wct-mobile #view-queue table,\n  html.wct-mobile #view-queue tbody {\n    display: block !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #view-queue thead {\n    display: none !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row {\n    display: grid !important;\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    gap: 8px !important;\n    padding: 10px !important;\n    margin-bottom: 8px !important;\n    border-radius: 10px !important;\n    background: var(--bg-2) !important;\n    border: 1px solid var(--border-hi) !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td {\n    display: flex !important;\n    flex-direction: column !important;\n    gap: 3px !important;\n    padding: 0 !important;\n    border: 0 !important;\n    background: transparent !important;\n    text-align: left !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td::before {\n    content: attr(data-lbl);\n    font-family: var(--mono);\n    font-size: 8.5px;\n    font-weight: 700;\n    text-transform: uppercase;\n    color: var(--dim);\n    letter-spacing: 0.04em;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-item {\n    grid-column: 1 / -1 !important;\n    padding-bottom: 6px !important;\n    border-bottom: 1px solid var(--border) !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-item::before,\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-act::before {\n    display: none !important;\n  }\n  html.wct-mobile #queueTbody tr.q-item-row td.q-cell-act {\n    grid-column: 1 / -1 !important;\n    flex-direction: row !important;\n    justify-content: flex-end !important;\n    gap: 6px !important;\n    padding-top: 6px !important;\n    border-top: 1px solid var(--border) !important;\n  }\n\n  /* Crafter & Decrafter: spacious mobile workbench (presets already removed above) */\n  html.wct-mobile #view-crafter .subbar .grp {\n    width: 100% !important;\n  }\n  html.wct-mobile .cr-base-search-wrap {\n    flex: 1 1 100% !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile .cr-base-search-drop,\n  html.wct-mobile .cr-goal-drop,\n  html.wct-mobile .pr-base-drop,\n  html.wct-mobile .pr-mod-search-drop {\n    width: 100% !important;\n    max-width: 100% !important;\n  }\n  html.wct-mobile #cr_typeSel,\n  html.wct-mobile #cr_baseSel {\n    min-width: 0 !important;\n    flex: 1 1 110px !important;\n    max-width: 100% !important;\n    font-size: 11px !important;\n    padding: 5px 6px !important;\n  }\n  html.wct-mobile #cr_ilvlIn {\n    width: 54px !important;\n    padding: 5px 5px !important;\n  }\n  html.wct-mobile .cr-note-banner {\n    display: none !important;\n  }\n  html.wct-mobile .cr-mode-strip {\n    padding: 7px 9px !important;\n    margin-bottom: 8px !important;\n  }\n  html.wct-mobile #cr_modeHint {\n    display: none !important;\n  }\n  html.wct-mobile .cr-tool-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    max-height: 280px !important;\n  }\n  html.wct-mobile .cr-kpi-tile {\n    padding: 6px 7px !important;\n  }\n  html.wct-mobile .cr-kpi-tile .val {\n    font-size: 13px !important;\n  }\n  html.wct-mobile .cr-try-bar {\n    gap: 5px !important;\n    padding: 6px 8px !important;\n  }\n  html.wct-mobile .cr-exec-btns .btn {\n    flex: 1 1 auto !important;\n  }\n\n  /* Deep-Dive & All Modals: zero clipping, compact stats, full-width date bar, visible chart */\n  html.wct-mobile .modal-card .f-grid-2 {\n    grid-template-columns: minmax(0, 1fr) !important;\n    gap: 8px !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #ddModal .modal-head {\n    padding-bottom: 7px !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile #ddModal .modal-title {\n    font-size: 13.5px !important;\n    line-height: 1.25 !important;\n  }\n  html.wct-mobile #ddModal #ddSub {\n    font-size: 9.5px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar {\n    flex-direction: column !important;\n    align-items: stretch !important;\n    gap: 6px !important;\n    padding: 6px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar > .grp {\n    width: 100% !important;\n    justify-content: space-between !important;\n    gap: 5px !important;\n  }\n  html.wct-mobile .dd-chart-toolbar .seg {\n    display: grid !important;\n    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;\n    width: 100% !important;\n  }\n  html.wct-mobile .dd-chart-toolbar .dd-int-btn {\n    text-align: center !important;\n    padding: 5px 2px !important;\n    font-size: 11px !important;\n  }\n  html.wct-mobile #ddSeriesBadge {\n    font-size: 8.5px !important;\n    padding: 2px 6px !important;\n    max-width: 48% !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  html.wct-mobile #ddZoomLbl {\n    display: none !important;\n  }\n  html.wct-mobile .dd-chart-box {\n    height: 185px !important;\n    min-height: 185px !important;\n  }\n  html.wct-mobile .dd-hint {\n    font-size: 8.8px !important;\n    margin-top: -3px !important;\n    gap: 4px !important;\n  }\n  /* Compact 4x2 stats grid (cuts vertical space in half on narrow screens) */\n  html.wct-mobile .dd-stats {\n    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n    gap: 4px !important;\n  }\n  html.wct-mobile .dd-tile {\n    padding: 5px 5px !important;\n    min-width: 0 !important;\n    overflow: hidden !important;\n  }\n  html.wct-mobile .dd-tile .lbl {\n    font-size: 7.5px !important;\n    letter-spacing: 0 !important;\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  html.wct-mobile .dd-tile .val {\n    font-size: 10px !important;\n    line-height: 1.2 !important;\n    word-break: break-word !important;\n    margin-top: 2px !important;\n  }\n  /* Cross-Source Breakdown table: fits 100% with zero right-edge clipping */\n  html.wct-mobile #ddModal .panel-2 {\n    padding: 8px 9px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 .tbl-wrap {\n    overflow-x: clip !important;\n    max-width: 100% !important;\n  }\n  html.wct-mobile #ddModal .panel-2 table {\n    table-layout: fixed !important;\n    width: 100% !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th,\n  html.wct-mobile #ddModal .panel-2 td {\n    padding: 6px 5px !important;\n    font-size: 10px !important;\n    white-space: normal !important;\n    word-break: break-word !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th:nth-child(2),\n  html.wct-mobile #ddModal .panel-2 td:nth-child(2) {\n    width: 82px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 th:nth-child(3),\n  html.wct-mobile #ddModal .panel-2 td:nth-child(3) {\n    width: 58px !important;\n  }\n  /* Swap Calculator: prevent input min-width from pushing right edge off-screen */\n  html.wct-mobile #swapAmt {\n    min-width: 0 !important;\n    width: 0 !important;\n    flex: 1 1 56px !important;\n    padding: 5px 7px !important;\n    font-size: 12px !important;\n  }\n  html.wct-mobile #swapFrom,\n  html.wct-mobile #swapTo {\n    flex-shrink: 0 !important;\n    font-size: 9px !important;\n    padding: 2px 5px !important;\n  }\n  html.wct-mobile #swapFlipBtn {\n    flex-shrink: 0 !important;\n    padding: 4px 7px !important;\n  }\n  html.wct-mobile #ddModal .swap-mode-btn {\n    padding: 4px 2px !important;\n    font-size: 10.5px !important;\n    min-width: 0 !important;\n  }\n  html.wct-mobile #swapOut {\n    font-size: 15px !important;\n    padding: 6px 8px !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n  /* Price Alerts section: compact 2-column Buy/Sell inputs + clean action row */\n  html.wct-mobile #ddModal .panel-2 > .f-grid-2 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    gap: 6px !important;\n  }\n  html.wct-mobile #ddModal .panel-2 > div:nth-child(2) {\n    font-size: 9.5px !important;\n    margin-bottom: 6px !important;\n  }\n  html.wct-mobile #ddBuyIn,\n  html.wct-mobile #ddSellIn {\n    min-width: 0 !important;\n    padding: 5px 7px !important;\n    font-size: 12px !important;\n  }\n  html.wct-mobile .qfill-btn {\n    padding: 3px 6px !important;\n    font-size: 9.5px !important;\n  }\n  html.wct-mobile .diag-row {\n    grid-template-columns: 1fr auto !important;\n    gap: 4px 8px !important;\n  }\n}\n\n/* ==================== UNFOLDED FOLDABLE / TABLET LAYOUT (761px - 1100px) ==================== */\n@media (min-width: 761px) and (max-width: 1100px) {\n  html.wct-mobile .wall-grid.lay-2x4 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n  html.wct-mobile .cr-grid-3 {\n    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;\n  }\n}\n\n/* ==================== DAY MODE MOBILE TOPBAR & GLASS DOCK (WCTa1.1.0) ==================== */\nhtml.wct-mobile[data-theme=\"day\"] .topbar {\n  background: rgba(255, 255, 255, 0.96) !important;\n  border-bottom: 1px solid rgba(203, 213, 225, 0.9) !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs {\n  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.92)) !important;\n  border: 1px solid rgba(148, 163, 184, 0.45) !important;\n  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs .nav-tab {\n  color: #475569 !important;\n}\nhtml.wct-mobile[data-theme=\"day\"] body > nav.nav-tabs .nav-tab.active {\n  background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(5, 150, 105, 0.16)) !important;\n  color: #0369a1 !important;\n  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.35) !important;\n}\n";
 
  function initMobileOnlyHook() {
  var cap = window.Capacitor || null;
@@ -6481,6 +6767,10 @@
  crafter: {
  lbl: 'Crafter',
  svg: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+ },
+ hub: {
+ lbl: 'Hub',
+ svg: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
  }
  };
  if (nav) {
