@@ -1,7 +1,7 @@
 {
-  "version": "7.9.5",
-  "displayVersion": "WCTa1.0.10",
+  "version": "7.9.6",
+  "displayVersion": "WCTa1.0.11",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "c78da4c9477f911a11d9ce7f96724ade19e2f3a68e047a19d0d0a51249dbecab",
-  "notes": "WCTa1.0.10 \u2014 Fixed missing currency icons on Android (Mirror, Lock, Annul, Fracturing, etc.): mapNinjaExchange now reads top-level data.items in addition to data.core.items so all poe.ninja currency icons load directly."
+  "sha256": "0ffe078e2e1312ad30c1855f983436af44c37a4542febd9857f3abb84610bed9",
+  "notes": "WCTa1.0.11 \u2014 Deep-Dive Modal mobile overhaul (PC & macOS untouched): fixed invisible 0px chart collapse, raised modal z-index above glass bottom dock so Clear/Save Alerts are never blocked, full-width 5-button interval bar, compact 4x2 stats grid, zero right-edge clipping in Cross-Source Breakdown & Swap Calculator, and touch gesture hints."
 }
