@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.0 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.1 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1189,19 +1189,52 @@
  :root[data-theme="day"] .cur-grade.g-2 { background: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
  :root[data-theme="day"] .cur-grade.g-3 { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
 
- /* ==================== WCTa1.1.0: WINDOWS & MACOS GLASS MENU (DESKTOP ONLY) ==================== */
+ /* ==================== WCTa1.1.1: WINDOWS & MACOS FLOATING BOTTOM GLASS DOCK (DESKTOP ONLY) ==================== */
  html:not(.wct-mobile) .topbar {
  background: rgba(15, 23, 42, 0.72);
  backdrop-filter: blur(18px) saturate(165%);
  -webkit-backdrop-filter: blur(18px) saturate(165%);
  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
  }
- html:not(.wct-mobile) .nav-tabs {
- background: rgba(7, 11, 20, 0.58);
- backdrop-filter: blur(14px) saturate(155%);
- -webkit-backdrop-filter: blur(14px) saturate(155%);
- border-color: rgba(148, 163, 184, 0.22);
- box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+ html:not(.wct-mobile) .app-main {
+ padding-bottom: 96px;
+ }
+ html:not(.wct-mobile) body > nav.nav-tabs,
+ html:not(.wct-mobile) nav.nav-tabs {
+ position: fixed;
+ left: 50%;
+ bottom: 16px;
+ transform: translateX(-50%);
+ z-index: 95;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 6px 8px;
+ border-radius: 26px;
+ background: linear-gradient(180deg, rgba(24, 36, 62, 0.76), rgba(9, 14, 26, 0.86));
+ backdrop-filter: blur(22px) saturate(180%);
+ -webkit-backdrop-filter: blur(22px) saturate(180%);
+ border: 1px solid rgba(148, 163, 184, 0.26);
+ box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+ }
+ html:not(.wct-mobile) nav.nav-tabs .nav-tab {
+ padding: 8px 16px;
+ border-radius: 20px;
+ font-size: 12.5px;
+ color: rgba(203, 213, 225, 0.86);
+ transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+ }
+ html:not(.wct-mobile) nav.nav-tabs .nav-tab:hover {
+ background: rgba(34, 211, 238, 0.12);
+ color: #ffffff;
+ }
+ html:not(.wct-mobile) nav.nav-tabs .nav-tab.active {
+ background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(16, 185, 129, 0.26));
+ color: #6ee7b7;
+ box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.48), 0 4px 14px rgba(16, 185, 129, 0.2);
+ }
+ html:not(.wct-mobile) .toast {
+ bottom: 82px;
  }
  html:not(.wct-mobile) .gear-menu {
  background: linear-gradient(180deg, rgba(18, 28, 50, 0.82), rgba(9, 14, 26, 0.88));
@@ -1214,9 +1247,18 @@
  background: rgba(255, 255, 255, 0.74);
  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
  }
- html:not(.wct-mobile)[data-theme="day"] .nav-tabs {
- background: rgba(241, 245, 249, 0.72);
- border-color: rgba(148, 163, 184, 0.4);
+ html:not(.wct-mobile)[data-theme="day"] nav.nav-tabs {
+ background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(241, 245, 249, 0.92));
+ border-color: rgba(148, 163, 184, 0.45);
+ box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+ }
+ html:not(.wct-mobile)[data-theme="day"] nav.nav-tabs .nav-tab {
+ color: #475569;
+ }
+ html:not(.wct-mobile)[data-theme="day"] nav.nav-tabs .nav-tab.active {
+ background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(5, 150, 105, 0.18));
+ color: #0369a1;
+ box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.4);
  }
  html:not(.wct-mobile)[data-theme="day"] .gear-menu {
  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.92));
@@ -1256,7 +1298,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.0 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.1 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -1349,6 +1391,27 @@
  <span class="mono" style="font-size:9.5px;color:var(--muted);">Quiet: 23:00&ndash;07:00</span>
  <button type="button" id="notifTestBtn" class="btn btn-xs btn-cyan">Test Alert</button>
  </div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border);">
+ <span class="lbl-xs">Android Widget Data</span>
+ <div class="seg" style="width:100%;">
+ <button type="button" class="seg-btn wmode-btn active" data-wm="chart" style="flex:1;">Chart</button>
+ <button type="button" class="seg-btn wmode-btn" data-wm="list" style="flex:1;">List</button>
+ <button type="button" class="seg-btn wmode-btn" data-wm="item" style="flex:1;">Item</button>
+ </div>
+ <div id="wCfgChartWrap" style="display:flex;gap:5px;align-items:center;">
+ <span class="mono" style="font-size:9.5px;color:var(--muted);">Pair:</span>
+ <select id="wChartCurrSel" class="select mono" style="flex:1;padding:3px 6px;font-size:11px;"></select>
+ </div>
+ <div id="wCfgListWrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;">
+ <input id="wListTickersIn" type="text" class="input mono" placeholder="DIV, C, MIRROR, LOCK" style="width:100%;padding:3px 6px;font-size:10.5px;" />
+ </div>
+ <div id="wCfgItemWrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;">
+ <input id="wItemNameIn" type="text" class="input" placeholder="Item / Base (e.g. Withered Wand)" style="width:100%;padding:3px 6px;font-size:10.5px;" />
+ <input id="wItemModsIn" type="text" class="input" placeholder="Modifiers (comma separated)" style="width:100%;padding:3px 6px;font-size:10.5px;" />
+ <button type="button" id="wPinPricerBtn" class="btn btn-xs btn-emerald">Pin Active Pricer Item</button>
+ </div>
+ <button type="button" id="wSyncNowBtn" class="btn btn-xs btn-cyan">Sync Widget Now</button>
  </div>
  <div style="display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border);">
  <button type="button" id="gearEditBtn" class="btn btn-sm">Edit Rates</button>
@@ -2564,6 +2627,7 @@
  listSort: { col: 'vol', dir: 'desc' },
  theme: 'auto',
  notifications: { enabled: false, cooldownMin: 30, swingPct: 10, quietStart: 23, quietEnd: 7 },
+ widgetConfig: { mode: 'chart', chartCurr: 'DIV', listTickers: 'DIV, C, MIRROR, LOCK', itemName: 'Withered Wand', itemMods: '+3 Chaos Spell Skills, 38% more Spell Damage', itemPrice: '33 C' },
  layout: '2x4',
  spreadThr: 12,
  alerts: {
@@ -2749,22 +2813,78 @@
  }
  });
  }
+ function syncWidgetConfigUi() {
+ var wc = state.widgetConfig || (state.widgetConfig = { mode: 'chart', chartCurr: 'DIV', listTickers: 'DIV, C, MIRROR, LOCK', itemName: 'Withered Wand', itemMods: '+3 Chaos Spell Skills', itemPrice: '33 C' });
+ document.querySelectorAll('.wmode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.wm === wc.mode); });
+ var cWrap = document.getElementById('wCfgChartWrap');
+ var lWrap = document.getElementById('wCfgListWrap');
+ var iWrap = document.getElementById('wCfgItemWrap');
+ if (cWrap) cWrap.classList.toggle('hidden', wc.mode !== 'chart');
+ if (lWrap) lWrap.classList.toggle('hidden', wc.mode !== 'list');
+ if (iWrap) iWrap.classList.toggle('hidden', wc.mode !== 'item');
+ var sel = document.getElementById('wChartCurrSel');
+ if (sel) {
+ sel.innerHTML = state.currencies.slice(0, 30).map(function (c) {
+ return '<option value="' + esc(c.id) + '">' + esc(c.ticker) + ' — ' + esc(c.name) + '</option>';
+ }).join('');
+ sel.value = wc.chartCurr || 'DIV';
+ }
+ var lt = document.getElementById('wListTickersIn'); if (lt) lt.value = wc.listTickers || 'DIV, C, MIRROR, LOCK';
+ var iname = document.getElementById('wItemNameIn'); if (iname) iname.value = wc.itemName || '';
+ var imods = document.getElementById('wItemModsIn'); if (imods) imods.value = wc.itemMods || '';
+ }
+
  function pushWidgetSnapshot() {
  if (!window.WCT_MOBILE || typeof window.WCT_MOBILE.syncWidgetSnapshot !== 'function') return;
+ var wc = state.widgetConfig || { mode: 'chart', chartCurr: 'DIV', listTickers: 'DIV, C, MIRROR, LOCK', itemName: '', itemMods: '', itemPrice: '' };
  var base = getCurr(state.quoteBaseId) || getCurr('EX');
  if (!base) return;
- var ids = (state.watchlists[state.watchlist] || ['DIV', 'C', 'MIRROR', 'LOCK']).slice(0, 4);
- var rows = ids.map(getCurr).filter(Boolean).map(function (c) {
+ var mode = wc.mode || 'chart';
+ var updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+ // 1. Chart payload
+ var cc = getCurr(wc.chartCurr || 'DIV') || getCurr('DIV') || state.currencies[0];
+ var cSt = computeStats(cc, base, state.flip);
+ var cHero = heroValue(cSt);
+ var cUnit = state.flip ? cc.ticker : base.ticker;
+ var cPair = state.flip ? (base.ticker + '/' + cc.ticker) : (cc.ticker + '/' + base.ticker);
+ var rawPts = convertSparkToQuote(cc, base, state.flip) || buildCurve(cc.id + '|' + base.id + '|' + state.flip, cSt, cHero, 24);
+ var chartObj = {
+ pair: cPair,
+ price: fmt(cHero) + ' ' + cUnit,
+ d7: fmtD7(cc.d7),
+ isUp: (cc.d7 || 0) >= 0,
+ points: rawPts.slice(-24).map(function (v) { return Number(v.toPrecision(5)); })
+ };
+
+ // 2. Custom List payload
+ var wanted = String(wc.listTickers || '').split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean);
+ var listCards = wanted.length
+ ? wanted.map(function (tk) { return getCurr(tk) || state.currencies.find(function (x) { return x.ticker.toUpperCase() === tk; }); }).filter(Boolean)
+ : (state.watchlists[state.watchlist] || ['DIV', 'C', 'MIRROR', 'LOCK']).slice(0, 4).map(getCurr).filter(Boolean);
+ var rows = listCards.slice(0, 5).map(function (c) {
  var st = computeStats(c, base, state.flip);
  var hero = heroValue(st);
  var unit = state.flip ? c.ticker : base.ticker;
  var pair = state.flip ? (base.ticker + '/' + c.ticker) : (c.ticker + '/' + base.ticker);
  return { pair: pair, price: fmt(hero) + ' ' + unit, d7: fmtD7(c.d7) };
  });
+
+ // 3. Item & Modifiers payload
+ var modLines = String(wc.itemMods || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4);
+ var itemObj = {
+ name: wc.itemName || 'No Item Pinned',
+ price: wc.itemPrice || '',
+ mods: modLines
+ };
+
  window.WCT_MOBILE.syncWidgetSnapshot({
+ mode: mode,
  league: state.league || PRIMARY_LEAGUE,
- updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
- rows: rows
+ updatedAt: updatedAt,
+ chart: chartObj,
+ rows: rows,
+ item: itemObj
  });
  }
 
@@ -6062,6 +6182,46 @@
  sendAppNotification('Wraeclast Terminal Alert', '1 DIV = ' + Math.round(fx.divInEx) + ' EX · Test notification working!', 999);
  toast('Sent test notification');
  });
+ document.querySelectorAll('.wmode-btn').forEach(function (b) {
+ b.addEventListener('click', function () {
+ if (!state.widgetConfig) state.widgetConfig = { mode: 'chart', chartCurr: 'DIV', listTickers: 'DIV, C, MIRROR, LOCK', itemName: '', itemMods: '', itemPrice: '' };
+ state.widgetConfig.mode = b.dataset.wm;
+ saveState(); syncWidgetConfigUi(); pushWidgetSnapshot();
+ });
+ });
+ var wcs = document.getElementById('wChartCurrSel');
+ if (wcs) wcs.addEventListener('change', function (e) {
+ state.widgetConfig.chartCurr = e.target.value; saveState(); pushWidgetSnapshot();
+ });
+ var wlt = document.getElementById('wListTickersIn');
+ if (wlt) wlt.addEventListener('change', function (e) {
+ state.widgetConfig.listTickers = e.target.value; saveState(); pushWidgetSnapshot();
+ });
+ var win = document.getElementById('wItemNameIn');
+ if (win) win.addEventListener('change', function (e) {
+ state.widgetConfig.itemName = e.target.value; saveState(); pushWidgetSnapshot();
+ });
+ var wim = document.getElementById('wItemModsIn');
+ if (wim) wim.addEventListener('change', function (e) {
+ state.widgetConfig.itemMods = e.target.value; saveState(); pushWidgetSnapshot();
+ });
+ var wpin = document.getElementById('wPinPricerBtn');
+ if (wpin) wpin.addEventListener('click', function () {
+ var it = state.pricer.parsed;
+ if (!it || isPricerCleanEmpty(it)) { toast('Load or build an item in Item Search first'); return; }
+ var mods = it.mods.filter(function (m) { return m.checked; }).slice(0, 4).map(function (m) { return m.text; });
+ state.widgetConfig.mode = 'item';
+ state.widgetConfig.itemName = (it.name && it.name !== it.baseType) ? (it.name + ' (' + it.baseType + ')') : (it.baseType || 'Pinned Item');
+ state.widgetConfig.itemMods = mods.join(', ');
+ state.widgetConfig.itemPrice = lastCalc ? ('Fair ' + fmtPrice(lastCalc.p50, lastCalc.unit)) : '';
+ saveState(); syncWidgetConfigUi(); pushWidgetSnapshot();
+ toast('Pinned ' + state.widgetConfig.itemName + ' to Android Widget');
+ });
+ var wsync = document.getElementById('wSyncNowBtn');
+ if (wsync) wsync.addEventListener('click', function () {
+ pushWidgetSnapshot();
+ toast('Synced widget snapshot (' + (state.widgetConfig ? state.widgetConfig.mode : 'chart') + ')');
+ });
  document.getElementById('gearEditBtn').addEventListener('click', function () { gMenu.classList.add('hidden'); openEditModal(); });
  document.getElementById('gearAddBtn').addEventListener('click', function () { gMenu.classList.add('hidden'); document.getElementById('addModal').classList.remove('hidden'); });
 
@@ -6435,6 +6595,11 @@
  loadState();
  applyTheme();
  syncNotifUi();
+ syncWidgetConfigUi();
+ (function () {
+ var navDesk = document.querySelector('nav.nav-tabs');
+ if (navDesk && navDesk.parentNode !== document.body) document.body.appendChild(navDesk);
+ })();
  applyPlatformShortcutLabels();
  bindEvents();
  updateFreshPill();
