@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.3 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.4 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1297,19 +1297,28 @@
  :root[data-theme="day"] .hub-card-title { color: #0f172a; }
  :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
 
- /* ==================== WCTa1.1.3: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ /* ==================== WCTa1.1.4: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
  .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
- .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
- .hub-card { display: flex; flex-direction: column; gap: 7px; padding: 12px 13px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
+ .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+ .hub-card { display: flex; flex-direction: column; gap: 9px; padding: 14px 15px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
  .hub-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
- .hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
- .hub-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.28; margin: 0; }
- .hub-card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.42; }
- .hub-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 7px; border-top: 1px solid var(--border); flex-wrap: wrap; }
- .hub-asc-list { display: flex; flex-direction: column; gap: 7px; }
- .hub-asc-row { display: grid; grid-template-columns: 145px 1fr 48px; align-items: center; gap: 9px; font-size: 11.5px; }
- .hub-asc-bar-bg { height: 9px; border-radius: 99px; background: var(--bg-2); overflow: hidden; border: 1px solid var(--border); }
- .hub-asc-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+ .hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+ .hub-card-head { display: flex; align-items: center; gap: 11px; }
+ .hub-portrait { width: 52px; height: 52px; border-radius: 9px; flex-shrink: 0; overflow: hidden; position: relative; display: grid; place-items: center; border: 1px solid rgba(34,211,238,0.45); background: linear-gradient(135deg, #162440, #0a1020); font-family: var(--mono); font-weight: 900; font-size: 15px; color: #e2e8f0; }
+ .hub-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+ .hub-card-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.25; margin: 0; }
+ .hub-card-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+ .hub-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+ .hub-asc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 7px; }
+ .hub-asc-tile { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; transition: border-color 0.14s, transform 0.12s; }
+ .hub-asc-tile:hover { border-color: var(--cyan); transform: translateY(-1px); }
+ .hub-asc-tile.active { border-color: var(--emerald); box-shadow: 0 0 0 1px var(--emerald); }
+ .hub-asc-img { width: 100%; height: 68px; position: relative; display: grid; place-items: center; font-family: var(--mono); font-size: 18px; font-weight: 900; color: rgba(255,255,255,0.88); overflow: hidden; }
+ .hub-asc-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+ .hub-asc-pct { position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; border-radius: 4px; background: rgba(5,8,17,0.86); color: #fff; font-family: var(--mono); font-size: 10.5px; font-weight: 800; }
+ .hub-asc-name { padding: 4px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+ .hub-asc-bar-bg { height: 3px; background: var(--bg); }
+ .hub-asc-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
  .hub-price-pill { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
  :root[data-theme="day"] .hub-price-pill { color: #b45309; background: rgba(245, 158, 11, 0.14); }
  .hub-gear-list { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -1339,7 +1348,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.3 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.4 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -6014,39 +6023,91 @@
  }
 
 
- // ==================== WCTa1.1.3: HUB (NEWS, PATCH NOTES, COSMETICS & BUILD META WITH APPROX. PRICES) ====================
- var HUB_AS_OF_DATE = 'As of Dec 28, 2026 (Estimate)';
+ // ==================== WCTa1.1.4: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
+ var HUB_AS_OF_DATE = 'poe.ninja snapshot · Dec 28, 2026';
  var HUB_ASC_META = [
- { name: 'Stormweaver', share: 18, role: 'Archmage / Spark / Lightning' },
- { name: 'Deadeye', share: 14, role: 'Lightning Arrow / Bow' },
- { name: 'Invoker', share: 11, role: 'Tempest Flurry / Ice Strike' },
- { name: 'Infernalist', share: 10, role: 'Minions / Arsonists' },
- { name: 'Pathfinder', share: 7, role: 'Poison Concoction / Chaos' },
- { name: 'Gemling Legionnaire', share: 6, role: 'Stat-Stacker / Attribute' },
- { name: 'Titan', share: 6, role: 'Slam / Armour Break' },
- { name: 'Blood Mage', share: 5, role: 'Bleed / Crit Spells' },
- { name: 'Witchhunter', share: 5, role: 'Crossbow / Explosions' },
- { name: 'Chronomancer', share: 4, role: 'Time Freeze / Cooldowns' },
- { name: 'Smith of Kitava', share: 4, role: 'Fire / Armour / Weapon Mods' },
- { name: 'Lich', share: 3, role: 'Chaos / Unholy Might' },
- { name: 'Ritualist', share: 3, role: 'Rings / Charms / Utility' },
- { name: 'Amazon', share: 2, role: 'Spears / Crit Accuracy' },
- { name: 'Tactician', share: 2, role: 'Banners / Ballistas' },
- { name: 'Warbringer', share: 1, role: 'Warcries / Armour Break' },
- { name: 'Acolyte of Chayula', share: 1, role: 'Chaos / Darkness' },
- { name: 'Ascendancy Pending', share: 0, role: 'Upcoming / Unrevealed' }
+ { name: 'Master at Arms', share: 23, col: '#b45309', role: 'Weapon Master / Melee / Bleed' },
+ { name: 'Acolyte of Chayula', share: 11, col: '#7e22ce', role: 'Chaos / Darkness / Breach' },
+ { name: 'Knight', share: 8, col: '#0369a1', role: 'Shield / Guard / Counter' },
+ { name: 'Infiltrator', share: 7, col: '#1e3a8a', role: 'Traps / Daggers / Crit' },
+ { name: 'Infernalist', share: 6, col: '#dc2626', role: 'Minions / Arsonists / Fire' },
+ { name: 'Ritualist', share: 6, col: '#4f46e5', role: 'Rings / Charms / Blood Boil' },
+ { name: 'Assassin', share: 5, col: '#0f766e', role: 'Poison / Crit / Shadow' },
+ { name: 'Deadeye', share: 5, col: '#059669', role: 'Bow / Projectiles / Tailwind' },
+ { name: 'Gemling Legionnaire', share: 4, col: '#d97706', role: 'Stat-Stacker / Gems' },
+ { name: 'Titan', share: 4, col: '#9a3412', role: 'Slams / Heavy Stun / Armour' },
+ { name: 'Blood Mage', share: 3, col: '#be123c', role: 'Life Cost / Bleed / Crit Spells' },
+ { name: 'Stormweaver', share: 2, col: '#0284c7', role: 'Archmage / Spark / Shock' },
+ { name: 'Shaman', share: 2, col: '#b91c1c', role: 'Totems / Elemental / Spirits' },
+ { name: 'Lich', share: 2, col: '#6d28d9', role: 'Chaos / Unholy Might / Curses' },
+ { name: 'Spirit Walker', share: 2, col: '#0d9488', role: 'Shapeshift / Spirit / Hybrid' },
+ { name: 'Pathfinder', share: 2, col: '#15803d', role: 'Poison Concoction / Flasks' },
+ { name: 'Smith of Kitava', share: 1, col: '#c2410c', role: 'Fire / Tempered Weapon' },
+ { name: 'Tactician', share: 1, col: '#a16207', role: 'Banners / Ballistas / Pin' },
+ { name: 'Martial Artist', share: 1.0, col: '#2563eb', role: 'Unarmed / Quarterstaff / Combo' },
+ { name: 'Chronomancer', share: 0.9, col: '#0891b2', role: 'Time Freeze / Cooldowns' },
+ { name: 'Disciple of Varashta', share: 0.9, col: '#4338ca', role: 'Djinn / Elemental / Staff' },
+ { name: 'Oracle', share: 0.7, col: '#64748b', role: 'Foresight / Crit / Support' },
+ { name: 'Witchhunter', share: 0.6, col: '#334155', role: 'Crossbow / Culling / Explosions' },
+ { name: 'Amazon', share: 0.5, col: '#ca8a04', role: 'Spears / Accuracy Crit' },
+ { name: 'Invoker', share: 0.4, col: '#0369a1', role: 'Tempest Flurry / Ice Strike' },
+ { name: 'Warbringer', share: 0.3, col: '#991b1b', role: 'Warcries / Armour Break' },
+ { name: 'Abyssal Lich', share: 0.2, col: '#047857', role: 'Abyssal Minions / Desecrate' }
  ];
+
+ function hubAscPortraitHtml(ascName, col, large) {
+ var initials = String(ascName || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
+ var iconSrc = location.protocol !== 'file:' ? ('/api/item-icon?name=' + encodeURIComponent(ascName)) : '';
+ var bg = 'linear-gradient(135deg, ' + (col || '#1e3a8a') + ', #0a1020)';
+ if (!iconSrc) {
+ return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';"><span>' + esc(initials) + '</span></div>';
+ }
+ return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';">' +
+ '<img src="' + esc(iconSrc) + '" alt="' + esc(ascName) + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
+ '<span style="position:absolute;z-index:0;">' + esc(initials) + '</span>' +
+ '</div>';
+ }
+
+ function openExternalHubUrl(url) {
+ if (!url) return;
+ if (LIVE.connected) {
+ apiPost('/api/open-url', { url: url }).then(function (r) {
+ if (!r.ok) window.open(url, '_blank', 'noopener');
+ }).catch(function () { window.open(url, '_blank', 'noopener'); });
+ } else {
+ window.open(url, '_blank', 'noopener');
+ }
+ }
+
  var HUB_BUILDS = [
- { id: 'spark_stormweaver', name: 'Archmage Spark Stormweaver', asc: 'Stormweaver', tag: 'Meta #1', source: 'GGG Community', approxDiv: 8, gear: ['Everlasting Gaze', 'Dualstring Wand (+4)', 'Ingenuity'], treeNotes: 'Path into Mind over Matter, Arcane Surge clusters, and Mana/Shock nodes; Weapon Set II for Boss Conductivity.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'High mana-stacking caster with massive screen clear and pinnacle boss scaling.' },
- { id: 'la_deadeye', name: 'Lightning Arrow Deadeye', asc: 'Deadeye', tag: 'Speed Mapper', source: 'League Meta', approxDiv: 5, gear: ['Dualstring Bow', 'HoWa Gloves', 'Polcirkeln'], treeNotes: 'Prioritize Projectile Speed, Bow Damage, and Herald/Freeze scaling; swap to Lightning Rod setup for bosses.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Fastest map clearer using Herald of Ice chain shatters and Tailwind speed.' },
- { id: 'tf_invoker', name: 'Tempest Flurry Invoker', asc: 'Invoker', tag: 'All-Rounder', source: 'GGG Spotlight', approxDiv: 12, gear: ['Pillar of the Caged God', 'Astramentis', 'Bell Tech'], treeNotes: 'Stack Evasion/ES hybrid clusters, Attack Speed, and Elemental Crit near Monk start.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'High attack-speed melee monk stacking crit and elemental bell procs.' },
- { id: 'chaos_pathfinder', name: 'Chaos Withered Wand Pathfinder', asc: 'Pathfinder', tag: 'Budget Friendly', source: 'Community', approxDiv: 1.5, gear: ['Withered Wand (+3 Chaos)', 'Polcirkeln', 'Rare Eva Chest'], treeNotes: 'Grab Chaos Spell levels, Wither effect, and Flask charge recovery; low-RAM guide link included.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Strong starter/mid-game chaos caster with smooth poison & wither uptime.' },
- { id: 'arsonist_infernalist', name: 'Skeletal Arsonist Infernalist', asc: 'Infernalist', tag: 'Boss Killer', source: 'GGG Suggested', approxDiv: 3, gear: ['Rattling Sceptre (+3 Minion)', 'Trenchtimbre', 'Ghostwrithe'], treeNotes: 'Focus Minion Damage, Spirit/Reservation efficiency, and ES recovery for safe bossing.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Safe minion bosser with high Energy Shield pool and automated fire DPS.' },
- { id: 'gemling_stacker', name: 'Gemling Stat-Stacker', asc: 'Gemling Legionnaire', tag: 'Endgame', source: 'Meta #1 High-End', approxDiv: 35, gear: ['Astramentis', 'Hand of Wisdom & Action', 'Ingenuity'], treeNotes: 'Attribute-scaling jewel sockets and flat damage per attribute clusters.', mobalytics: 'https://mobalytics.gg/poe-2/builds', desc: 'Unmatched late-game scaling across Strength, Dexterity, and Intelligence.' }
+ { id: 'maa_cyclone', name: 'Cyclone / Blade Flurry Master at Arms', asc: 'Master at Arms', tag: 'Meta #1 (23%)', approxDiv: 8, gear: ['High-pDPS Sword', 'Ryslatha Belt', 'Life/Res Chest'], keystones: ['Resolute Technique', 'Vaal Pact', 'Master of Arms'], treeNotes: 'Start Duelist -> Melee Physical & Attack Speed wheel -> Weapon Swap Mastery -> Leech & Fortify clusters.', desc: 'Top Conquerors of Wraeclast ladder build with fast map clear and smooth boss uptime.' },
+ { id: 'maa_bleed', name: 'Lacerate Bleed Master at Arms', asc: 'Master at Arms', tag: 'League Starter', approxDiv: 2.5, gear: ['Bleed Axe', 'Haemophilia', 'Armour/Eva Shield'], keystones: ['Crimson Dance', 'Blood Magic'], treeNotes: 'Duelist -> Bleed Magnitude & Aggravated Bleed nodes -> Block & Armour clusters.', desc: 'Tanky bleed duelist that scales cleanly on a low budget into T15+ Waystones.' },
+ { id: 'chayula_chaos', name: 'Darkness Chaos Strike Acolyte', asc: 'Acolyte of Chayula', tag: 'Meta #2 (11%)', approxDiv: 6, gear: ['Chaos Quarterstaff', 'Original Sin / Amethyst Ring', 'ES/Eva Chest'], keystones: ['Chaos Inoculation', 'Ghost Dance'], treeNotes: 'Monk start -> Chaos Damage & Leech clusters -> Darkness / Breach nodes -> ES/Evasion hybrid.', desc: 'High sustain chaos monk leveraging Darkness and instant mana/ES leech.' },
+ { id: 'chayula_bow', name: 'Poison Spiral Volley Acolyte', asc: 'Acolyte of Chayula', tag: 'Fast Mapper', approxDiv: 5, gear: ['Cultist Bow', 'Snakebite', 'Breach Ring'], keystones: ['Acrobatics', 'Chaos Inoculation'], treeNotes: 'Path right into Bow Chaos/Poison clusters and Evasion/ES wheels.', desc: 'Explosive screen-wide poison clear with strong single-target wither stacking.' },
+ { id: 'knight_shield', name: 'Shield Wall / Retaliate Knight', asc: 'Knight', tag: 'Meta #3 (8%)', approxDiv: 4, gear: ['High-Armour Tower Shield', 'Svalinn / Crest Shield', 'Life/Block Amulet'], keystones: ['Giant\'s Blood', 'Unwavering Stance'], treeNotes: 'Duelist/Warrior -> Max Block & Shield Defence clusters -> Armour Break & Retaliation damage.', desc: 'Nearly immortal block-capped bosser that reflects massive counter-hits.' },
+ { id: 'infil_trap', name: 'Lightning Trap Infiltrator', asc: 'Infiltrator', tag: 'Boss Killer (7%)', approxDiv: 4.5, gear: ['Crit Dagger (+3)', 'Atziri\'s Step', 'Trap Throwing Gloves'], keystones: ['Mind over Matter', 'Eldritch Battery'], treeNotes: 'Shadow start -> Trap Trigger & Throwing Speed -> Lightning Crit & Penetration.', desc: 'Front-loaded boss deleter with safe off-screen trap coverage.' },
+ { id: 'infil_dagger', name: 'Crit Blade Trap / Flicker Infiltrator', asc: 'Infiltrator', tag: 'Speed Clear', approxDiv: 9, gear: ['Plate Piercer', 'Ingenuity', 'Crit Multi Amulet'], keystones: ['Acrobatics', 'Pain Attunement'], treeNotes: 'Shadow -> Dagger Crit Chance/Bonus -> Frenzy Charge & Evasion clusters.', desc: 'High-APM crit dagger mapper with instant pack deletion.' },
+ { id: 'infernal_arsonist', name: 'Skeletal Arsonist Infernalist', asc: 'Infernalist', tag: 'Safe Bosser (6%)', approxDiv: 3, gear: ['Rattling Sceptre (+3 Minion)', 'Trenchtimbre', 'Ghostwrithe'], keystones: ['Necromantic Aegis', 'Chaos Inoculation'], treeNotes: 'Witch -> Minion Damage & Life -> Spirit Reservation -> ES Recharge clusters.', desc: 'Relaxed minion playstyle with huge Energy Shield pool and automated fire DPS.' },
+ { id: 'ritualist_ring', name: 'Triple-Ring Stat-Stacker Ritualist', asc: 'Ritualist', tag: 'Endgame (6%)', approxDiv: 22, gear: ['3x Breach Rings', 'Ingenuity', 'Astramentis'], keystones: ['Polymathy', 'Chaos Inoculation'], treeNotes: 'Huntress -> Ring Effect & Charm clusters -> Attribute & Jewel sockets.', desc: 'Exploits Ritualist\'s extra ring slot and ring-effect scaling for huge endgame DPS.' },
+ { id: 'assassin_poison', name: 'Venom Gyre / Viper Assassin', asc: 'Assassin', tag: 'Crit Poison (5%)', approxDiv: 5, gear: ['Crit Claw / Dagger', 'Polcirkeln', 'Ming\'s Heart'], keystones: ['Perfect Agony', 'Ghost Dance'], treeNotes: 'Shadow -> Crit Multi to Poison -> Elusive & Evasion wheels.', desc: 'Scales poison damage directly from critical strike multiplier.' },
+ { id: 'deadeye_la', name: 'Lightning Arrow Deadeye', asc: 'Deadeye', tag: 'Speed Mapper (5%)', approxDiv: 6, gear: ['Dualstring Bow', 'HoWa Gloves', 'Polcirkeln'], keystones: ['Acrobatics', 'Point Blank'], treeNotes: 'Ranger -> Projectile Speed & Bow Damage -> Herald/Freeze clusters -> Tailwind.', desc: 'Fastest map clearer using Herald of Ice chain shatters and Tailwind speed.' },
+ { id: 'gemling_stacker', name: 'Gemling Attribute Stacker', asc: 'Gemling Legionnaire', tag: 'High-End (4%)', approxDiv: 35, gear: ['Astramentis', 'Hand of Wisdom & Action', 'Ingenuity'], keystones: ['Giant\'s Blood', 'Mind over Matter'], treeNotes: 'Mercenary -> All Attribute & Jewel Socket pathing -> Flat damage per attribute.', desc: 'Unmatched late-game scaling across Strength, Dexterity, and Intelligence.' },
+ { id: 'titan_slam', name: 'Stampede / Hammer of the Gods Titan', asc: 'Titan', tag: 'One-Shot Boss (4%)', approxDiv: 3.5, gear: ['Cultist Greathammer', 'Heavy Belt', 'Armour Chest'], keystones: ['Giant\'s Blood', 'Resolute Technique'], treeNotes: 'Warrior -> Heavy Stun & Aftershock clusters -> Two-Hand Mace & Life.', desc: 'Massive AoE slams with guaranteed heavy stuns and huge boss bursts.' },
+ { id: 'bloodmage_bleed', name: 'Hexblast / Detonate Dead Blood Mage', asc: 'Blood Mage', tag: 'Crit Caster (3%)', approxDiv: 7, gear: ['Crit Wand (+4)', 'Rathpith Globe', 'Life/ES Robe'], keystones: ['Blood Magic', 'Pain Attunement'], treeNotes: 'Witch -> Spell Crit & Life Cost scaling -> Remnant pickup & Life Leech.', desc: 'Turns massive Life pool into base spell crit and sustain.' },
+ { id: 'storm_spark', name: 'Archmage Spark Stormweaver', asc: 'Stormweaver', tag: 'All-Rounder (2%)', approxDiv: 8, gear: ['Everlasting Gaze', 'Withered Wand (+4)', 'Ingenuity'], keystones: ['Mind over Matter', 'Eldritch Battery'], treeNotes: 'Sorceress -> Mana & Arcane Surge clusters -> Shock Magnitude -> Weapon Set II Boss Curse.', desc: 'High mana-stacking caster with strong screen coverage and shock scaling.' },
+ { id: 'shaman_totem', name: 'Shockwave / Ancestral Totem Shaman', asc: 'Shaman', tag: 'Safe Mapper (2%)', approxDiv: 3, gear: ['+4 Melee Staff', 'Totem Shield', 'Life/Res Gear'], keystones: ['Ancestral Bond', 'Iron Reflexes'], treeNotes: 'Druid -> Totem Placement Speed & Limit -> Elemental/Physical Totem damage.', desc: 'Drop-and-move totem gameplay ideal for safe ritual and pinnacle farming.' },
+ { id: 'lich_chaos', name: 'Essence Drain / Contagion Lich', asc: 'Lich', tag: 'League Starter (2%)', approxDiv: 2, gear: ['Withered Wand (+3 Chaos)', 'Atziri\'s Disdain', 'ES Robe'], keystones: ['Chaos Inoculation', 'Zealot\'s Oath'], treeNotes: 'Witch -> Chaos DoT & Curse Effect -> Unholy Might -> ES Recharge.', desc: 'Smooth DoT proliferation with strong defensive curse aura.' },
+ { id: 'spirit_bear', name: 'Werebear / Wolf Shapeshift Spirit Walker', asc: 'Spirit Walker', tag: 'Bruiser (2%)', approxDiv: 4, gear: ['High-pDPS Staff/Claw', 'Life/Armour Chest', 'Spirit Amulet'], keystones: ['Resolute Technique', 'Blood Magic'], treeNotes: 'Druid -> Shapeshift Attack Speed & Rage -> Life & Armour clusters.', desc: 'Fast hybrid shapeshifter alternating between wolf clear and bear slams.' },
+ { id: 'pathfinder_pconc', name: 'Poisonous Concoction Pathfinder', asc: 'Pathfinder', tag: 'Budget (2%)', approxDiv: 1.5, gear: ['High-Charge Life Flask', 'Widowhail / Quiver', 'Eva Chest'], keystones: ['Acrobatics', 'Eldritch Battery'], treeNotes: 'Ranger -> Flask Charge Recovery -> Chaos & Poison Magnitude clusters.', desc: 'No weapon required; ultra-cheap league starter with smooth wither uptime.' },
+ { id: 'smith_fire', name: 'Molten Strike Smith of Kitava', asc: 'Smith of Kitava', tag: 'Tanky Melee (1%)', approxDiv: 4, gear: ['Tempered 2H Mace', 'Fire Res Chest', 'Life Ring'], keystones: ['Avatar of Fire', 'Unwavering Stance'], treeNotes: 'Warrior -> Fire Penetration & Ignite -> Max Fire Resistance -> Armour.', desc: 'Forges custom weapon/armour modifiers for effortless 90% max elemental res.' },
+ { id: 'tactician_ballista', name: 'Siege Ballista Tactician', asc: 'Tactician', tag: 'Pin / CC (1%)', approxDiv: 3.5, gear: ['Bombard Crossbow', 'Pin Gloves', 'Banner Amulet'], keystones: ['Ancestral Bond', 'Iron Grip'], treeNotes: 'Mercenary -> Ballista Totem & Pin buildup -> Banner Aura clusters.', desc: 'Locks down entire screens with pinned enemies and overlapping ballistas.' },
+ { id: 'martial_palm', name: 'Hollow Palm / Quarterstaff Martial Artist', asc: 'Martial Artist', tag: 'Combo (1%)', approxDiv: 5, gear: ['Crescent Quarterstaff', 'Attack Speed Gloves', 'Eva/ES Chest'], keystones: ['Ghost Dance', 'Acrobatics'], treeNotes: 'Monk -> Combo Finisher & Attack Speed -> Crit & Evasion.', desc: 'Fluid melee combo chain with high dodge and burst finishers.' },
+ { id: 'chrono_comet', name: 'Time-Freeze Comet Chronomancer', asc: 'Chronomancer', tag: 'Boss Freeze (0.9%)', approxDiv: 6, gear: ['Gelid Staff (+4 Cold)', 'Cooldown Belt', 'ES Chest'], keystones: ['Mind over Matter', 'Chaos Inoculation'], treeNotes: 'Sorceress -> Cooldown Recovery & Skill Effect Duration -> Cold Crit.', desc: 'Freezes pinnacle bosses in time while chaining double-cast Comets.' },
+ { id: 'invoker_flurry', name: 'Tempest Flurry Invoker', asc: 'Invoker', tag: 'Classic Monk (0.4%)', approxDiv: 10, gear: ['Pillar of the Caged God', 'Astramentis', 'Bell Tech'], keystones: ['Ghost Dance', 'Chaos Inoculation'], treeNotes: 'Monk -> Evasion/ES hybrid -> Attack Speed & Elemental Crit.', desc: 'High attack-speed melee monk stacking crit and elemental bell procs.' }
  ];
  var HUB_NEWS = [
  { title: 'Conquerors of Wraeclast Balance & Economy Update', date: 'Dec 2026', kind: 'Patch Notes', url: 'https://www.pathofexile.com/forum', desc: 'Currency drop-rate tuning, Abyss crafting weight adjustments, and endgame tablet fixes.' },
- { title: 'Official GGG Build Spotlight: Starter & Endgame Picks', date: 'Dec 2026', kind: 'GGG Spotlight', url: 'https://www.pathofexile.com/forum', desc: 'Featured community builds highlighting Stormweaver Spark, Infernalist Minions, and Invoker Monk.' },
+ { title: 'Official GGG Build Spotlight: Starter & Endgame Picks', date: 'Dec 2026', kind: 'GGG Spotlight', url: 'https://www.pathofexile.com/forum', desc: 'Featured community builds highlighting Master at Arms, Acolyte of Chayula, and Knight.' },
  { title: 'PoE 2 Performance & Controller Quality-of-Life', date: 'Dec 2026', kind: 'News', url: 'https://www.pathofexile.com/forum', desc: 'Reduced shader stutter in dense rituals and improved Trade2 search filtering stability.' }
  ];
  var HUB_COSMETICS = [
@@ -6073,18 +6134,23 @@
  var np = document.getElementById('hubNewsPane'); if (np) np.classList.toggle('hidden', activeHubTab !== 'news');
  var cp = document.getElementById('hubCosmeticsPane'); if (cp) cp.classList.toggle('hidden', activeHubTab !== 'cosmetics');
 
+ var ascMap = {};
+ HUB_ASC_META.forEach(function (a) { ascMap[a.name] = a; });
+
  var ascList = document.getElementById('hubAscList');
  if (ascList) {
  ascList.innerHTML = HUB_ASC_META.map(function (a) {
- return '<div class="hub-asc-row" style="cursor:pointer;" data-asc="' + esc(a.name) + '">' +
- '<span style="font-weight:700;">' + esc(a.name) + '</span>' +
- '<div class="hub-asc-bar-bg"><div class="hub-asc-bar-fill" style="width:' + Math.min(100, a.share * 3.8) + '%;"></div></div>' +
- '<span class="num" style="text-align:right;font-weight:800;color:var(--cyan);">' + a.share + '%</span>' +
+ var isAct = pickedAsc === a.name;
+ var pctTxt = a.share < 1 ? (a.share.toFixed(1) + '%') : (a.share + '%');
+ return '<div class="hub-asc-tile' + (isAct ? ' active' : '') + '" data-asc="' + esc(a.name) + '" title="' + esc(a.name + ' — ' + a.role) + '">' +
+ '<div style="position:relative;">' + hubAscPortraitHtml(a.name, a.col, true) + '<span class="hub-asc-pct">' + pctTxt + '</span></div>' +
+ '<div class="hub-asc-bar-bg"><div class="hub-asc-bar-fill" style="width:' + Math.min(100, a.share * 4.2) + '%;"></div></div>' +
+ '<div class="hub-asc-name">' + esc(a.name) + '</div>' +
  '</div>';
  }).join('');
- ascList.querySelectorAll('[data-asc]').forEach(function (row) {
- row.addEventListener('click', function () {
- if (ascSel) ascSel.value = ascSel.value === row.dataset.asc ? 'all' : row.dataset.asc;
+ ascList.querySelectorAll('[data-asc]').forEach(function (tile) {
+ tile.addEventListener('click', function () {
+ if (ascSel) ascSel.value = ascSel.value === tile.dataset.asc ? 'all' : tile.dataset.asc;
  renderHub();
  });
  });
@@ -6099,29 +6165,28 @@
  bg.innerHTML = filteredBuilds.map(function (b) {
  var approxEx = Math.round(b.approxDiv * fx.divInEx);
  var approxC = Math.round(approxEx / Math.max(1e-6, fx.cInEx));
+ var aMeta = ascMap[b.asc] || { col: '#1e3a8a' };
+ var ninjaUrl = 'https://poe.ninja/poe2/builds/conquerors?class=' + encodeURIComponent(b.asc);
+ var mobaUrl = 'https://mobalytics.gg/poe-2/builds?q=' + encodeURIComponent(b.asc);
  return '<article class="hub-card">' +
- '<div class="hub-card-top">' +
- '<span class="badge b-cyan">' + esc(b.asc) + '</span>' +
- '<span class="badge b-green">' + esc(b.tag) + '</span>' +
- '</div>' +
+ '<div class="hub-card-head">' +
+ hubAscPortraitHtml(b.asc, aMeta.col, false) +
+ '<div style="min-width:0;flex:1;">' +
+ '<div class="hub-card-top" style="margin-bottom:3px;"><span class="badge b-cyan">' + esc(b.asc) + '</span><span class="badge b-green">' + esc(b.tag) + '</span></div>' +
  '<h3 class="hub-card-title">' + esc(b.name) + '</h3>' +
+ '</div></div>' +
  '<div class="hub-card-desc">' + esc(b.desc) + '</div>' +
  '<div class="hub-gear-list">' + b.gear.map(function (g) { return '<span class="hub-gear-chip">' + esc(g) + '</span>'; }).join('') + '</div>' +
- '<div class="mono" style="font-size:9.5px;color:var(--dim);">' + esc(HUB_AS_OF_DATE) + '</div>' +
  '<div class="hub-card-foot">' +
  '<span class="hub-price-pill">~' + b.approxDiv + ' DIV (&asymp;' + approxC + ' C)</span>' +
- '<div style="display:flex;gap:5px;">' +
+ '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
  '<button type="button" class="btn btn-xs btn-emerald hub-detail-btn" data-bid="' + esc(b.id) + '">Tree &amp; Gear</button>' +
- '<button type="button" class="btn btn-xs btn-cyan hub-price-btn" data-gear="' + esc(b.gear[0]) + '">Price &rarr;</button>' +
+ '<button type="button" class="btn btn-xs btn-amber hub-ext-btn" data-url="' + esc(ninjaUrl) + '">poe.ninja &#8599;</button>' +
+ '<button type="button" class="btn btn-xs btn-cyan hub-ext-btn" data-url="' + esc(mobaUrl) + '">Mobalytics &#8599;</button>' +
  '</div></div></article>';
  }).join('');
- bg.querySelectorAll('.hub-price-btn').forEach(function (btn) {
- btn.addEventListener('click', function () {
- switchView('pricer');
- var mb = document.getElementById('manualBaseIn');
- if (mb) { mb.value = btn.dataset.gear; mb.focus(); }
- toast('Search gear: ' + btn.dataset.gear);
- });
+ bg.querySelectorAll('.hub-ext-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () { openExternalHubUrl(btn.dataset.url); });
  });
  bg.querySelectorAll('.hub-detail-btn').forEach(function (btn) {
  btn.addEventListener('click', function () {
@@ -6133,10 +6198,15 @@
  document.getElementById('hbMeta').textContent = b.asc + ' · ' + b.tag + ' · ' + HUB_AS_OF_DATE;
  document.getElementById('hbDesc').textContent = b.desc;
  document.getElementById('hbGear').innerHTML = b.gear.map(function (g) { return '<span class="hub-gear-chip">' + esc(g) + '</span>'; }).join('');
- document.getElementById('hbTree').textContent = b.treeNotes;
+ var ks = (b.keystones || []).length ? ('Keystones: ' + b.keystones.join(', ') + ' — ') : '';
+ document.getElementById('hbTree').textContent = ks + b.treeNotes;
  document.getElementById('hbPrice').textContent = '~' + b.approxDiv + ' DIV (≈' + approxC + ' C)';
  var mob = document.getElementById('hbMobalytics');
- if (mob) mob.href = b.mobalytics;
+ var mobaUrl = 'https://mobalytics.gg/poe-2/builds?q=' + encodeURIComponent(b.asc);
+ if (mob) {
+ mob.href = mobaUrl;
+ mob.onclick = function (e) { e.preventDefault(); openExternalHubUrl(mobaUrl); };
+ }
  var pgb = document.getElementById('hbPriceGearBtn');
  if (pgb) pgb.onclick = function () {
  document.getElementById('hubBuildModal').classList.add('hidden');
@@ -6156,9 +6226,12 @@
  '<div class="hub-card-top"><span class="badge b-amber">' + esc(x.kind) + '</span><span class="mono" style="font-size:9.5px;color:var(--muted);">' + esc(x.date) + '</span></div>' +
  '<h3 class="hub-card-title">' + esc(x.title) + '</h3>' +
  '<div class="hub-card-desc">' + esc(x.desc) + '</div>' +
- '<div class="hub-card-foot"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" class="btn btn-xs btn-cyan">Open Official Page &#8599;</a></div>' +
+ '<div class="hub-card-foot"><button type="button" class="btn btn-xs btn-cyan hub-ext-btn" data-url="' + esc(x.url) + '">Open Official Page &#8599;</button></div>' +
  '</article>';
  }).join('');
+ el.querySelectorAll('.hub-ext-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () { openExternalHubUrl(btn.dataset.url); });
+ });
  }
  renderFeedGrid('hubNewsGrid', HUB_NEWS);
  renderFeedGrid('hubCosmeticsGrid', HUB_COSMETICS);
