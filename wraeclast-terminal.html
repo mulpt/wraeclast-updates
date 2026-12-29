@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.4 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.5 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1297,7 +1297,7 @@
  :root[data-theme="day"] .hub-card-title { color: #0f172a; }
  :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
 
- /* ==================== WCTa1.1.4: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ /* ==================== WCTa1.1.5: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
  .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
  .hub-card { display: flex; flex-direction: column; gap: 9px; padding: 14px 15px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
@@ -1348,7 +1348,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.4 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.5 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -6023,7 +6023,7 @@
  }
 
 
- // ==================== WCTa1.1.4: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
+ // ==================== WCTa1.1.5: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
  var HUB_AS_OF_DATE = 'poe.ninja snapshot · Dec 28, 2026';
  var HUB_ASC_META = [
  { name: 'Master at Arms', share: 23, col: '#b45309', role: 'Weapon Master / Melee / Bleed' },
@@ -6639,7 +6639,17 @@
  e.preventDefault();
  var g = DD_CHART._geom;
  var r = ddBox.getBoundingClientRect();
- var sx = (e.clientX - r.left) * ((g ? g.W : 740) / Math.max(1, r.width));
+ var svgEl = document.getElementById('ddSvg');
+ var sx;
+ if (svgEl && svgEl.createSVGPoint && svgEl.getScreenCTM) {
+ var pt = svgEl.createSVGPoint();
+ pt.x = e.clientX;
+ pt.y = e.clientY;
+ var ctm = svgEl.getScreenCTM();
+ sx = ctm ? pt.matrixTransform(ctm.inverse()).x : (e.clientX - r.left) * ((g ? g.W : 740) / Math.max(1, r.width));
+ } else {
+ sx = (e.clientX - r.left) * ((g ? g.W : 740) / Math.max(1, r.width));
+ }
  var relX = g ? Math.max(0, Math.min(1, (sx - g.pL) / Math.max(1, g.cW))) : 0.5;
  var centerFrac = DD_CHART.start + relX * (DD_CHART.end - DD_CHART.start);
  zoomDdAt(e.deltaY > 0 ? 1.25 : 0.78, centerFrac);
@@ -6674,7 +6684,17 @@
  ddTip.classList.add('hidden');
  return;
  }
- var sx = (e.clientX - r.left) * (g.W / Math.max(1, r.width));
+ var svgEl = document.getElementById('ddSvg');
+ var sx;
+ if (svgEl && svgEl.createSVGPoint && svgEl.getScreenCTM) {
+ var pt = svgEl.createSVGPoint();
+ pt.x = e.clientX;
+ pt.y = e.clientY;
+ var ctm = svgEl.getScreenCTM();
+ sx = ctm ? pt.matrixTransform(ctm.inverse()).x : (e.clientX - r.left) * (g.W / Math.max(1, r.width));
+ } else {
+ sx = (e.clientX - r.left) * (g.W / Math.max(1, r.width));
+ }
  var rel = Math.max(0, Math.min(1, (sx - g.pL) / Math.max(1, g.cW)));
  var idx = Math.round(rel * (g.sPts.length - 1));
  var val = g.sPts[idx];
@@ -6769,6 +6789,9 @@
  if (hbClose) hbClose.addEventListener('click', function () { document.getElementById('hubBuildModal').classList.add('hidden'); });
  var qBtn = document.getElementById('quitAppBtn');
  if (qBtn) qBtn.addEventListener('click', openQuitModal);
+ window.addEventListener('beforeunload', function () {
+ if (LIVE.clipTimer) { clearInterval(LIVE.clipTimer); LIVE.clipTimer = null; }
+ });
  var qClose = document.getElementById('quitCloseBtn');
  if (qClose) qClose.addEventListener('click', function () { document.getElementById('quitModal').classList.add('hidden'); });
  var qCancel = document.getElementById('quitCancelBtn');

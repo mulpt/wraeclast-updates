@@ -1,7 +1,7 @@
 {
-  "version": "7.10.4",
-  "displayVersion": "WCTa1.1.4",
+  "version": "7.10.5",
+  "displayVersion": "WCTa1.1.5",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "224c9ab460f6a24e06e960cdb0e254abd910f8403f07e5071070d95f46939bf0",
-  "notes": "WCTa1.1.4 (7.10.4) \u2014 Updated Hub Ascendancy meta to match poe.ninja Conquerors of Wraeclast snapshot (27 ascendancies with portraits), expanded to 24 larger build cards with Keystones & Passive Tree summary, and fixed Mobalytics/poe.ninja external links via /api/open-url allowlist."
+  "sha256": "054a2c6e781697fc2e6f4704640ff9e5c62dfc2d155a6ac5c6b43cf6b54f3a63",
+  "notes": "WCTa1.1.5 (7.10.5) - Fixed Deep-Dive chart hover/zoom cursor alignment via SVG getScreenCTM().inverse() and kept the quit button hidden with a beforeunload cleanup guard."
 }
