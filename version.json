@@ -1,7 +1,7 @@
 {
-  "version": "7.10.5",
-  "displayVersion": "WCTa1.1.5",
+  "version": "7.10.6",
+  "displayVersion": "WCTa1.1.6",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "054a2c6e781697fc2e6f4704640ff9e5c62dfc2d155a6ac5c6b43cf6b54f3a63",
-  "notes": "WCTa1.1.5 (7.10.5) - Fixed Deep-Dive chart hover/zoom cursor alignment via SVG getScreenCTM().inverse() and kept the quit button hidden with a beforeunload cleanup guard."
+  "sha256": "fb1ef73cc4c17b52ab24141a5ebd0db99c893f2993a63f1a6b48b773d8c5c4f3",
+  "notes": "WCTa1.1.6 (7.10.6) - Replaced broken ascendancy image lookups with styled SVG emblem portraits, removed unavailable poe.ninja build buttons, fixed Mobalytics & official page external links, and added a standalone Passive Tree page (#view-tree)."
 }

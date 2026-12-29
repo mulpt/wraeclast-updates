@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.5 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.6 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1297,7 +1297,7 @@
  :root[data-theme="day"] .hub-card-title { color: #0f172a; }
  :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
 
- /* ==================== WCTa1.1.5: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ /* ==================== WCTa1.1.6: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
  .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
  .hub-card { display: flex; flex-direction: column; gap: 9px; padding: 14px 15px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
@@ -1348,7 +1348,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.5 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.6 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -2139,6 +2139,49 @@
  <div class="panel pad">
  <h2 style="margin:0 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">New Cosmetics &amp; MTX Spotlights</h2>
  <div id="hubCosmeticsGrid" class="hub-grid"></div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ==================== TAB 6: STANDALONE PASSIVE TREE PAGE (WCTa1.1.6) ==================== -->
+ <section id="view-tree" class="hidden">
+ <div class="panel subbar">
+ <div class="grp">
+ <button type="button" id="ptBackHubBtn" class="btn btn-sm">&larr; Back to Builds</button>
+ <span id="ptAscBadge" class="badge b-cyan">Ascendancy</span>
+ <span id="ptTagBadge" class="badge b-green">Build</span>
+ </div>
+ <div class="grp">
+ <span id="ptPriceBadge" class="hub-price-pill">~0 DIV</span>
+ <button type="button" id="ptMobalyticsBtn" class="btn btn-sm btn-amber">Open on Mobalytics &#8599;</button>
+ <button type="button" id="ptPriceGearBtn" class="btn btn-sm btn-cyan">Price Gear in Pricer &rarr;</button>
+ </div>
+ </div>
+
+ <div class="panel pad" style="margin-bottom:10px;">
+ <div class="hub-card-head" style="margin-bottom:8px;">
+ <div id="ptPortraitBox" class="hub-portrait" style="width:60px;height:60px;font-size:18px;"></div>
+ <div style="min-width:0;flex:1;">
+ <h2 id="ptTitle" style="margin:0;font-size:18px;font-weight:800;color:var(--text);">Select a Build</h2>
+ <div id="ptMeta" class="mono" style="font-size:10.5px;color:var(--muted);margin-top:2px;">Passive Tree &amp; Weapon-Set Path</div>
+ </div>
+ </div>
+ <div id="ptDesc" style="font-size:12.5px;color:var(--muted);line-height:1.48;"></div>
+ </div>
+
+ <div class="f-grid-2">
+ <div class="panel pad">
+ <h3 style="margin:0 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Passive Tree Path Summary</h3>
+ <div id="ptTreePath" style="font-size:12.5px;color:var(--text);line-height:1.55;margin-bottom:10px;"></div>
+ <span class="lbl-xs">Keystones</span>
+ <div id="ptKeystones" class="hub-gear-list" style="margin-top:4px;"></div>
+ </div>
+ <div class="panel pad">
+ <h3 style="margin:0 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Key Gear &amp; Uniques</h3>
+ <div id="ptGear" class="hub-gear-list"></div>
+ <div class="note-box" style="margin-top:12px;">
+ Click <strong>Price Gear in Pricer &rarr;</strong> above to jump straight into Item Search for the build's core unique or base, or click <strong>Open on Mobalytics &#8599;</strong> for the full interactive planner.
+ </div>
  </div>
  </div>
  </section>
@@ -5130,6 +5173,8 @@
  document.getElementById('view-crafter').classList.toggle('hidden', v !== 'crafter');
  var vh = document.getElementById('view-hub');
  if (vh) vh.classList.toggle('hidden', v !== 'hub');
+ var vt = document.getElementById('view-tree');
+ if (vt) vt.classList.toggle('hidden', v !== 'tree');
  saveState();
  if (v === 'pricer') renderPriceSummary();
  if (v === 'market') renderWall();
@@ -6023,7 +6068,7 @@
  }
 
 
- // ==================== WCTa1.1.5: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
+ // ==================== WCTa1.1.6: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
  var HUB_AS_OF_DATE = 'poe.ninja snapshot · Dec 28, 2026';
  var HUB_ASC_META = [
  { name: 'Master at Arms', share: 23, col: '#b45309', role: 'Weapon Master / Melee / Bleed' },
@@ -6057,14 +6102,13 @@
 
  function hubAscPortraitHtml(ascName, col, large) {
  var initials = String(ascName || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
- var iconSrc = location.protocol !== 'file:' ? ('/api/item-icon?name=' + encodeURIComponent(ascName)) : '';
- var bg = 'linear-gradient(135deg, ' + (col || '#1e3a8a') + ', #0a1020)';
- if (!iconSrc) {
- return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';"><span>' + esc(initials) + '</span></div>';
- }
- return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';">' +
- '<img src="' + esc(iconSrc) + '" alt="' + esc(ascName) + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
- '<span style="position:absolute;z-index:0;">' + esc(initials) + '</span>' +
+ var c = col || '#1e3a8a';
+ var bg = 'radial-gradient(circle at 50% 25%, ' + c + ' 0%, #0b1224 72%, #050811 100%)';
+ var sz = large ? '38' : '28';
+ var svgRing = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 40 40" style="position:absolute;opacity:0.28;pointer-events:none;"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#fff" stroke-width="1.6"/></svg>';
+ return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';border-color:' + c + '99;">' +
+ svgRing +
+ '<span style="position:relative;z-index:1;text-shadow:0 2px 6px rgba(0,0,0,0.85);">' + esc(initials) + '</span>' +
  '</div>';
  }
 
@@ -6166,7 +6210,6 @@
  var approxEx = Math.round(b.approxDiv * fx.divInEx);
  var approxC = Math.round(approxEx / Math.max(1e-6, fx.cInEx));
  var aMeta = ascMap[b.asc] || { col: '#1e3a8a' };
- var ninjaUrl = 'https://poe.ninja/poe2/builds/conquerors?class=' + encodeURIComponent(b.asc);
  var mobaUrl = 'https://mobalytics.gg/poe-2/builds?q=' + encodeURIComponent(b.asc);
  return '<article class="hub-card">' +
  '<div class="hub-card-head">' +
@@ -6180,14 +6223,50 @@
  '<div class="hub-card-foot">' +
  '<span class="hub-price-pill">~' + b.approxDiv + ' DIV (&asymp;' + approxC + ' C)</span>' +
  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
- '<button type="button" class="btn btn-xs btn-emerald hub-detail-btn" data-bid="' + esc(b.id) + '">Tree &amp; Gear</button>' +
- '<button type="button" class="btn btn-xs btn-amber hub-ext-btn" data-url="' + esc(ninjaUrl) + '">poe.ninja &#8599;</button>' +
- '<button type="button" class="btn btn-xs btn-cyan hub-ext-btn" data-url="' + esc(mobaUrl) + '">Mobalytics &#8599;</button>' +
+ '<button type="button" class="btn btn-xs btn-emerald hub-tree-btn" data-bid="' + esc(b.id) + '">Passive Tree &rarr;</button>' +
+ '<a href="' + esc(mobaUrl) + '" target="_blank" rel="noopener" class="btn btn-xs btn-cyan hub-ext-link" data-url="' + esc(mobaUrl) + '">Mobalytics &#8599;</a>' +
  '</div></div></article>';
  }).join('');
- bg.querySelectorAll('.hub-ext-btn').forEach(function (btn) {
- btn.addEventListener('click', function () { openExternalHubUrl(btn.dataset.url); });
+ function openPassiveTreePage(bid) {
+ var b = HUB_BUILDS.find(function (x) { return x.id === bid; });
+ if (!b) return;
+ var fxNow = getFx();
+ var approxEx = Math.round(b.approxDiv * fxNow.divInEx);
+ var approxC = Math.round(approxEx / Math.max(1e-6, fxNow.cInEx));
+ var aMeta = ascMap[b.asc] || { col: '#1e3a8a' };
+ var mobaUrl = 'https://mobalytics.gg/poe-2/builds?q=' + encodeURIComponent(b.asc);
+ document.getElementById('ptAscBadge').textContent = b.asc;
+ document.getElementById('ptTagBadge').textContent = b.tag;
+ document.getElementById('ptPriceBadge').textContent = '~' + b.approxDiv + ' DIV (≈' + approxC + ' C)';
+ document.getElementById('ptTitle').textContent = b.name;
+ document.getElementById('ptMeta').textContent = b.asc + ' · ' + b.tag + ' · ' + HUB_AS_OF_DATE;
+ document.getElementById('ptDesc').textContent = b.desc;
+ document.getElementById('ptTreePath').textContent = b.treeNotes;
+ document.getElementById('ptKeystones').innerHTML = (b.keystones || []).map(function (k) { return '<span class="badge b-cyan" style="font-size:10.5px;">' + esc(k) + '</span>'; }).join('');
+ document.getElementById('ptGear').innerHTML = b.gear.map(function (g) { return '<span class="hub-gear-chip" style="font-size:10.5px;">' + esc(g) + '</span>'; }).join('');
+ var pb = document.getElementById('ptPortraitBox');
+ if (pb) pb.outerHTML = hubAscPortraitHtml(b.asc, aMeta.col, false).replace('class="hub-portrait"', 'id="ptPortraitBox" class="hub-portrait" style="width:60px;height:60px;font-size:18px;"');
+ var mb = document.getElementById('ptMobalyticsBtn');
+ if (mb) mb.onclick = function () { openExternalHubUrl(mobaUrl); };
+ var pg = document.getElementById('ptPriceGearBtn');
+ if (pg) pg.onclick = function () {
+ switchView('pricer');
+ var mIn = document.getElementById('manualBaseIn');
+ if (mIn) { mIn.value = b.gear[0]; mIn.focus(); }
+ };
+ switchView('tree');
+ }
+ bg.querySelectorAll('.hub-ext-link').forEach(function (a) {
+ a.addEventListener('click', function (e) {
+ e.preventDefault();
+ openExternalHubUrl(a.dataset.url || a.href);
  });
+ });
+ bg.querySelectorAll('.hub-tree-btn').forEach(function (btn) {
+ btn.addEventListener('click', function () { openPassiveTreePage(btn.dataset.bid); });
+ });
+ var ptBack = document.getElementById('ptBackHubBtn');
+ if (ptBack) ptBack.onclick = function () { switchView('hub'); };
  bg.querySelectorAll('.hub-detail-btn').forEach(function (btn) {
  btn.addEventListener('click', function () {
  var b = HUB_BUILDS.find(function (x) { return x.id === btn.dataset.bid; });
@@ -6226,11 +6305,14 @@
  '<div class="hub-card-top"><span class="badge b-amber">' + esc(x.kind) + '</span><span class="mono" style="font-size:9.5px;color:var(--muted);">' + esc(x.date) + '</span></div>' +
  '<h3 class="hub-card-title">' + esc(x.title) + '</h3>' +
  '<div class="hub-card-desc">' + esc(x.desc) + '</div>' +
- '<div class="hub-card-foot"><button type="button" class="btn btn-xs btn-cyan hub-ext-btn" data-url="' + esc(x.url) + '">Open Official Page &#8599;</button></div>' +
+ '<div class="hub-card-foot"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" class="btn btn-xs btn-cyan hub-ext-link" data-url="' + esc(x.url) + '">Open Official Page &#8599;</a></div>' +
  '</article>';
  }).join('');
- el.querySelectorAll('.hub-ext-btn').forEach(function (btn) {
- btn.addEventListener('click', function () { openExternalHubUrl(btn.dataset.url); });
+ el.querySelectorAll('.hub-ext-link').forEach(function (a) {
+ a.addEventListener('click', function (e) {
+ e.preventDefault();
+ openExternalHubUrl(a.dataset.url || a.href);
+ });
  });
  }
  renderFeedGrid('hubNewsGrid', HUB_NEWS);
