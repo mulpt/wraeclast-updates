@@ -1,8 +1,8 @@
 {
-  "version": "7.10.12",
-  "displayVersion": "WCTa1.1.12",
+  "version": "7.10.13",
+  "displayVersion": "WCTa1.1.13",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "4f0abc2d99391b918b996f280f3d7fc87b1520310d6fac20550c225b03f157a0",
-  "notes": "Circular gold-ring Hub ascendancy portraits using poe.ninja class webp images with error-only initials fallback",
-  "size": 704041
+  "sha256": "0e8883dd17d68d962078cc4547ae804d828d9572a9f855620cb8b804d644c3c2",
+  "notes": "Try to fix Hub ascendancy pictures (no-referrer)",
+  "size": 704070
 }
