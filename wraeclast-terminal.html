@@ -1319,6 +1319,16 @@
  .hub-asc-name { padding: 4px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
  .hub-asc-bar-bg { height: 3px; background: var(--bg); }
  .hub-asc-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+ .hub-asc-bars { display: flex; flex-direction: column; gap: 6px; }
+ .hub-asc-row { display: grid; grid-template-columns: 38px minmax(110px, 190px) minmax(0, 1fr) 54px; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; transition: border-color 0.14s, background 0.12s; }
+ .hub-asc-row:hover { border-color: var(--cyan); }
+ .hub-asc-row.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+ .hub-asc-row .hub-portrait { width: 36px; height: 36px; font-size: 11px; }
+ .hub-asc-row-name { font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .hub-asc-row-track { height: 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+ .hub-asc-row-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+ .hub-asc-row-pct { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--text); text-align: right; white-space: nowrap; }
+ @media (max-width: 560px) { .hub-asc-row { grid-template-columns: 34px minmax(88px, 1fr) minmax(56px, 1.1fr) 46px; gap: 7px; padding: 6px 8px; } .hub-asc-row .hub-portrait { width: 32px; height: 32px; font-size: 10px; } }
  .hub-price-pill { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
  :root[data-theme="day"] .hub-price-pill { color: #b45309; background: rgba(245, 158, 11, 0.14); }
  .hub-gear-list { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -2113,7 +2123,13 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  <h2 style="margin:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">PoE 2 Ascendancy Meta Breakdown</h2>
  <div style="font-size:11px;color:var(--muted);">Estimated league share &middot; Click any ascendancy to filter builds below.</div>
  </div>
+ <div class="grp">
+ <div class="seg" role="group" aria-label="Ascendancy Breakdown View">
+ <button type="button" class="seg-btn hub-asc-view-btn active" data-av="boxes">Boxes</button>
+ <button type="button" class="seg-btn hub-asc-view-btn" data-av="bars">Bars</button>
+ </div>
  <span id="hubLeaguePill" class="badge b-slate">Conquerors of Wraeclast</span>
+ </div>
  </div>
  <div id="hubAscList" class="hub-asc-list"></div>
  </div>
@@ -6260,8 +6276,36 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  var ascMap = {};
  HUB_ASC_META.forEach(function (a) { ascMap[a.name] = a; });
 
+ var HUB_ASC_VIEW_KEY = 'wct_hub_asc_view';
+ var ascView = 'boxes';
+ try { if (localStorage.getItem(HUB_ASC_VIEW_KEY) === 'bars') ascView = 'bars'; } catch (e) {}
+ document.querySelectorAll('.hub-asc-view-btn').forEach(function (btn) {
+ btn.classList.toggle('active', btn.dataset.av === ascView);
+ btn.onclick = function () {
+ ascView = btn.dataset.av === 'bars' ? 'bars' : 'boxes';
+ try { localStorage.setItem(HUB_ASC_VIEW_KEY, ascView); } catch (e) {}
+ renderHub();
+ };
+ });
  var ascList = document.getElementById('hubAscList');
  if (ascList) {
+ if (ascView === 'bars') {
+ ascList.className = 'hub-asc-bars';
+ var sortedAsc = HUB_ASC_META.slice().sort(function (a, b) { return b.share - a.share; });
+ var maxShare = sortedAsc.length ? Math.max(1, sortedAsc[0].share) : 1;
+ ascList.innerHTML = sortedAsc.map(function (a) {
+ var isAct = pickedAsc === a.name;
+ var pctTxt = a.share < 1 ? (a.share.toFixed(1) + '%') : (a.share + '%');
+ var wPct = Math.max(2, Math.min(100, (a.share / maxShare) * 100));
+ return '<div class="hub-asc-row' + (isAct ? ' active' : '') + '" data-asc="' + esc(a.name) + '" title="' + esc(a.name + ' — ' + a.role) + '">' +
+ hubAscPortraitHtml(a.name, a.col, false) +
+ '<div class="hub-asc-row-name">' + esc(a.name) + '</div>' +
+ '<div class="hub-asc-row-track"><div class="hub-asc-row-fill" style="width:' + wPct.toFixed(1) + '%;"></div></div>' +
+ '<div class="hub-asc-row-pct">' + pctTxt + '</div>' +
+ '</div>';
+ }).join('');
+ } else {
+ ascList.className = 'hub-asc-list';
  ascList.innerHTML = HUB_ASC_META.map(function (a) {
  var isAct = pickedAsc === a.name;
  var pctTxt = a.share < 1 ? (a.share.toFixed(1) + '%') : (a.share + '%');
@@ -6271,6 +6315,7 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  '<div class="hub-asc-name">' + esc(a.name) + '</div>' +
  '</div>';
  }).join('');
+ }
  ascList.querySelectorAll('[data-asc]').forEach(function (tile) {
  tile.addEventListener('click', function () {
  if (ascSel) ascSel.value = ascSel.value === tile.dataset.asc ? 'all' : tile.dataset.asc;

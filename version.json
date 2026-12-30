@@ -2,7 +2,7 @@
   "version": "7.10.14",
   "displayVersion": "WCTa1.1.14",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "009cb9d61c8cd00afc12681b44d109629fef2b088e4fc8d68db04150c0b44431",
-  "notes": "Hub ascendancy pictures load through the desktop app (needs new desktop build)",
-  "size": 704157
+  "sha256": "abf65747716394428a86f30f409a880da1dd763770cab68da7d0ff88dddc3c67",
+  "notes": "Hub ascendancy pictures load through the desktop app (needs new desktop build); added Boxes/Bars toggle persisted in localStorage",
+  "size": 707226
 }
