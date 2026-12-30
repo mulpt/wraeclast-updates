@@ -3370,14 +3370,7 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  return '';
  }
 
- var KNOWN_CURRENCY_WIKI_ICONS = {
- 'DIV': 'https://www.poe2wiki.net/images/thumb/8/8e/Divine_Orb_inventory_icon.png/48px-Divine_Orb_inventory_icon.png',
- 'C': 'https://www.poe2wiki.net/images/thumb/8/82/Chaos_Orb_inventory_icon.png/48px-Chaos_Orb_inventory_icon.png',
- 'EX': 'https://www.poe2wiki.net/images/thumb/9/9e/Exalted_Orb_inventory_icon.png/48px-Exalted_Orb_inventory_icon.png',
- 'MIRROR': 'https://www.poe2wiki.net/images/thumb/3/3e/Mirror_of_Kalandra_inventory_icon.png/48px-Mirror_of_Kalandra_inventory_icon.png',
- 'ANNUL': 'https://www.poe2wiki.net/images/thumb/2/2b/Orb_of_Annulment_inventory_icon.png/48px-Orb_of_Annulment_inventory_icon.png',
- 'VAAL': 'https://www.poe2wiki.net/images/thumb/6/6b/Vaal_Orb_inventory_icon.png/48px-Vaal_Orb_inventory_icon.png'
- };
+ var KNOWN_CURRENCY_WIKI_ICONS = {};
  Object.keys(KNOWN_CURRENCY_WIKI_ICONS).forEach(function (k) {
  if (!ICON_URLS[k.toLowerCase()]) ICON_URLS[k.toLowerCase()] = KNOWN_CURRENCY_WIKI_ICONS[k];
  var nm = SHORT_TO_ITEM_NAME[k];
@@ -3397,6 +3390,12 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
 
  window._wtIcoErr = function (img) {
  if (!img) return;
+ var nm = img.getAttribute('data-name');
+ if (nm && !img.getAttribute('data-retried') && location.protocol !== 'file:') {
+ img.setAttribute('data-retried', '1');
+ img.src = '/api/item-icon?name=' + encodeURIComponent(nm);
+ return;
+ }
  img.style.display = 'none';
  if (img.nextElementSibling) img.nextElementSibling.style.display = 'inline-grid';
  };
@@ -3412,7 +3411,7 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  var fbSpan = '<span class="cur-ico-fb' + sz + '" style="background:' + bg + ';display:none;">' + esc(lbl) + '</span>';
  var imgPart = !url
  ? '<span class="cur-ico-fb' + sz + ex + '" style="background:' + bg + ';">' + esc(lbl) + '</span>'
- : '<img class="cur-ico' + sz + ex + '" src="' + esc(url) + '" alt="" loading="lazy" onerror="window._wtIcoErr(this)" />' + fbSpan;
+ : '<img class="cur-ico' + sz + ex + '" src="' + esc(url) + '" data-name="' + esc(meta.baseName || meta.lookupName || SHORT_TO_ITEM_NAME[String(slugOrTicker || '').toUpperCase()] || itemName || '') + '" alt="" loading="lazy" onerror="window._wtIcoErr(this)" />' + fbSpan;
  return '<span class="cur-ico-wrap">' + imgPart + gradeHtml + '</span>';
  }
 

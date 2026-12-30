@@ -1,7 +1,7 @@
 {
-  "version": "7.10.8",
-  "displayVersion": "WCTa1.1.8",
+  "version": "7.10.9",
+  "displayVersion": "WCTa1.1.9",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
   "sha256": "63d75a360c4cd2e59eb0c94e09b6255424acd61054775bbfbed81daee4d271af",
-  "notes": "WCTa1.1.8 (7.10.8) - Wired Quit & Stop Data and Minimize App popup buttons to Tauri quit_app / minimize_app commands."
+  "notes": "Fixed currency icons"
 }
