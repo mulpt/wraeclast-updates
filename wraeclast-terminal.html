@@ -1304,17 +1304,17 @@
  .hub-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
  .hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
  .hub-card-head { display: flex; align-items: center; gap: 11px; }
- .hub-portrait { width: 52px; height: 52px; border-radius: 9px; flex-shrink: 0; overflow: hidden; position: relative; display: grid; place-items: center; border: 1px solid rgba(34,211,238,0.45); background: linear-gradient(135deg, #162440, #0a1020); font-family: var(--mono); font-weight: 900; font-size: 15px; color: #e2e8f0; }
- .hub-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+ .hub-portrait { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; overflow: hidden; position: relative; display: grid; place-items: center; border: 2px solid #e2b857; box-shadow: 0 0 0 1px rgba(226, 184, 87, 0.25); background: radial-gradient(circle at 50% 45%, #162440 0%, #0a1020 75%, #050811 100%); font-family: var(--mono); font-weight: 900; font-size: 14px; color: #f5d88a; }
+ .hub-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 50%; display: block; }
  .hub-card-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.25; margin: 0; }
  .hub-card-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
  .hub-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
  .hub-asc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 7px; }
- .hub-asc-tile { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; transition: border-color 0.14s, transform 0.12s; }
+ .hub-asc-tile { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; transition: border-color 0.14s, transform 0.12s; padding-top: 8px; }
  .hub-asc-tile:hover { border-color: var(--cyan); transform: translateY(-1px); }
  .hub-asc-tile.active { border-color: var(--emerald); box-shadow: 0 0 0 1px var(--emerald); }
- .hub-asc-img { width: 100%; height: 68px; position: relative; display: grid; place-items: center; font-family: var(--mono); font-size: 18px; font-weight: 900; color: rgba(255,255,255,0.88); overflow: hidden; }
- .hub-asc-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+ .hub-asc-img { width: 68px; height: 68px; margin: 0 auto 6px; border-radius: 50%; position: relative; display: grid; place-items: center; font-family: var(--mono); font-size: 16px; font-weight: 900; color: #f5d88a; border: 2px solid #e2b857; box-shadow: 0 0 0 1px rgba(226, 184, 87, 0.25); background: radial-gradient(circle at 50% 45%, #162440 0%, #0a1020 75%, #050811 100%); overflow: hidden; }
+ .hub-asc-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 50%; display: block; }
  .hub-asc-pct { position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; border-radius: 4px; background: rgba(5,8,17,0.86); color: #fff; font-family: var(--mono); font-size: 10.5px; font-weight: 800; }
  .hub-asc-name { padding: 4px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
  .hub-asc-bar-bg { height: 3px; background: var(--bg); }
@@ -6145,51 +6145,49 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  { name: 'Abyssal Lich', share: 0.2, col: '#047857', role: 'Abyssal Minions / Desecrate' }
  ];
 
- var ASC_PORTRAIT_FILES = {
- 'Master at Arms': 'Duelist_avatar.png',
- 'Acolyte of Chayula': 'Monk_avatar.png',
- 'Knight': 'Duelist_avatar.png',
- 'Infiltrator': 'Shadow_avatar.png',
- 'Infernalist': 'Witch_avatar.png',
- 'Ritualist': 'Huntress_avatar.png',
- 'Assassin': 'Shadow_avatar.png',
- 'Deadeye': 'Ranger_avatar.png',
- 'Gemling Legionnaire': 'Mercenary_avatar.png',
- 'Titan': 'Warrior_avatar.png',
- 'Blood Mage': 'Witch_avatar.png',
- 'Stormweaver': 'Sorceress_avatar.png',
- 'Shaman': 'Druid_avatar.png',
- 'Lich': 'Witch_avatar.png',
- 'Spirit Walker': 'Druid_avatar.png',
- 'Pathfinder': 'Ranger_avatar.png',
- 'Smith of Kitava': 'Warrior_avatar.png',
- 'Tactician': 'Mercenary_avatar.png',
- 'Martial Artist': 'Monk_avatar.png',
- 'Chronomancer': 'Sorceress_avatar.png',
- 'Disciple of Varashta': 'Sorceress_avatar.png',
- 'Oracle': 'Druid_avatar.png',
- 'Witchhunter': 'Mercenary_avatar.png',
- 'Amazon': 'Huntress_avatar.png',
- 'Invoker': 'Monk_avatar.png',
- 'Warbringer': 'Warrior_avatar.png',
- 'Abyssal Lich': 'Witch_avatar.png'
+ var NINJA_ASC_SLUGS = {
+ 'Master at Arms': 'master-at-arms',
+ 'Acolyte of Chayula': 'acolyte-of-chayula',
+ 'Knight': 'knight',
+ 'Infiltrator': 'infiltrator',
+ 'Infernalist': 'infernalist',
+ 'Ritualist': 'ritualist',
+ 'Assassin': 'assassin',
+ 'Deadeye': 'deadeye',
+ 'Gemling Legionnaire': 'gemling-legionnaire',
+ 'Titan': 'titan',
+ 'Blood Mage': 'blood-mage',
+ 'Stormweaver': 'stormweaver',
+ 'Shaman': 'shaman',
+ 'Lich': 'lich',
+ 'Spirit Walker': 'spirit-walker',
+ 'Pathfinder': 'pathfinder',
+ 'Smith of Kitava': 'smith-of-kitava',
+ 'Tactician': 'tactician',
+ 'Martial Artist': 'martial-artist',
+ 'Chronomancer': 'chronomancer',
+ 'Disciple of Varashta': 'disciple-of-varashta',
+ 'Oracle': 'oracle',
+ 'Witchhunter': 'witchhunter',
+ 'Amazon': 'amazon',
+ 'Invoker': 'invoker',
+ 'Warbringer': 'warbringer',
+ 'Abyssal Lich': 'abyssal-lich'
+ };
+ window._wtAscImgErr = function (img) {
+ if (!img) return;
+ img.style.display = 'none';
+ if (img.nextElementSibling) img.nextElementSibling.style.display = 'grid';
  };
  function hubAscPortraitHtml(ascName, col, large) {
  var initials = String(ascName || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
- var c = col || '#1e3a8a';
- var bg = 'radial-gradient(circle at 50% 25%, ' + c + ' 0%, #0b1224 72%, #050811 100%)';
- var file = ASC_PORTRAIT_FILES[ascName] || '';
- var wikiUrl = file ? ('https://www.poe2wiki.net/wiki/Special:FilePath/' + encodeURIComponent(file)) : '';
- var apiUrl = (location.protocol !== 'file:') ? ('/api/item-icon?name=' + encodeURIComponent(ascName)) : '';
- var primarySrc = wikiUrl || apiUrl;
- var fallbackSrc = (wikiUrl && apiUrl) ? apiUrl : '';
+ var slug = NINJA_ASC_SLUGS[ascName] || '';
+ var imgUrl = slug ? ('https://assets.poe.ninja/poe2/classes/' + encodeURIComponent(slug) + '.webp') : '';
  var cls = large ? 'hub-asc-img' : 'hub-portrait';
- var onErr = fallbackSrc
- ? ("if(this.dataset.fb){this.style.display='none';}else{this.dataset.fb='1';this.src='" + esc(fallbackSrc) + "';}")
- : "this.style.display='none';";
- return '<div class="' + cls + '" style="background:' + bg + ';border-color:' + c + '99;">' +
- (primarySrc ? ('<img src="' + esc(primarySrc) + '" alt="' + esc(ascName) + '" loading="lazy" style="position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="' + onErr + '" />') : '') +
- '<span style="position:absolute;z-index:1;opacity:0.65;text-shadow:0 2px 6px rgba(0,0,0,0.85);">' + esc(initials) + '</span>' +
+ var fbStyle = 'display:' + (imgUrl ? 'none' : 'grid') + ';place-items:center;width:100%;height:100%;';
+ return '<div class="' + cls + '">' +
+ (imgUrl ? ('<img src="' + esc(imgUrl) + '" alt="' + esc(ascName) + '" loading="lazy" onerror="window._wtAscImgErr(this)" />') : '') +
+ '<span style="' + fbStyle + '">' + esc(initials) + '</span>' +
  '</div>';
  }
  function openExternalHubUrl(url) {
