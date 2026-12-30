@@ -1,6 +1,6 @@
 {
-  "version": "7.10.9",
-  "displayVersion": "WCTa1.1.9",
+  "version": "7.10.10",
+  "displayVersion": "WCTa1.1.10",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
   "sha256": "e30e546e23e14d9bd7d6200263b799c74832ddde841cf82fbd3537f8adbe1bed",
   "notes": "Fixed currency icons; dynamic 2x4 card chart sizing & resize redraw",
