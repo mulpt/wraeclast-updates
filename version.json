@@ -1,8 +1,8 @@
 {
-  "version": "7.10.10",
-  "displayVersion": "WCTa1.1.10",
+  "version": "7.10.11",
+  "displayVersion": "WCTa1.1.11",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "e30e546e23e14d9bd7d6200263b799c74832ddde841cf82fbd3537f8adbe1bed",
-  "notes": "Fixed currency icons; dynamic 2x4 card chart sizing & resize redraw",
+  "sha256": "8a84b8c046591235eb88c04c6aaea1bdc99d95a9ee9cd2c7a432ce515cc14607",
+  "notes": "Increased small-card chart left padding pL from 48 to 64 so large y-axis labels are not clipped",
   "size": 704344
 }
