@@ -4605,7 +4605,18 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
 
  function drawChart(svgEl, pts, st, hero, isUp, alert, big, opts) {
  opts = opts || {};
- var W = big ? 740 : 320, H = big ? 250 : 148, pL = big ? 58 : 48, pR = big ? 68 : 58, pT = 14, pB = big ? 26 : 20;
+ var W = 740, H = 250;
+ if (big) {
+ W = 740; H = 250;
+ } else {
+ var boxEl = svgEl && svgEl.parentElement ? svgEl.parentElement : svgEl;
+ var rect = boxEl && boxEl.getBoundingClientRect ? boxEl.getBoundingClientRect() : null;
+ var rw = rect && rect.width ? rect.width : (boxEl && boxEl.clientWidth ? boxEl.clientWidth : 0);
+ var rh = rect && rect.height ? rect.height : (boxEl && boxEl.clientHeight ? boxEl.clientHeight : 0);
+ W = Math.max(180, Math.round(rw || 320));
+ H = Math.max(90, Math.round(rh || 148));
+ }
+ var pL = big ? 58 : 48, pR = big ? 68 : 58, pT = 14, pB = big ? 26 : 20;
  var cW = W - pL - pR, cH = H - pT - pB;
  if (!pts || !pts.length) pts = [hero];
  if (pts.length === 1) pts = [pts[0], pts[0]];
@@ -7036,6 +7047,13 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  if (qBtn) qBtn.addEventListener('click', openQuitModal);
  window.addEventListener('beforeunload', function () {
  if (LIVE.clipTimer) { clearInterval(LIVE.clipTimer); LIVE.clipTimer = null; }
+ });
+ var _wtResizeTimer = null;
+ window.addEventListener('resize', function () {
+ clearTimeout(_wtResizeTimer);
+ _wtResizeTimer = setTimeout(function () {
+ if (state.view === 'market' && state.marketView === 'boxes') renderWall();
+ }, 120);
  });
  var qClose = document.getElementById('quitCloseBtn');
  if (qClose) qClose.addEventListener('click', function () { document.getElementById('quitModal').classList.add('hidden'); });
