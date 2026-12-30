@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Wraeclast Terminal WCTa1.1.6 — PoE 2 Market, Item Pricer &amp; Crafter</title>
+ <title>Wraeclast Terminal WCTa1.1.7 — PoE 2 Market, Item Pricer &amp; Crafter</title>
  <style>
  :root {
  --bg: #070b14;
@@ -1297,7 +1297,7 @@
  :root[data-theme="day"] .hub-card-title { color: #0f172a; }
  :root[data-theme="day"] .hub-asc-bar-bg { background: #e2e8f0; }
 
- /* ==================== WCTa1.1.6: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
+ /* ==================== WCTa1.1.7: HUB TAB (NEWS, PATCH NOTES, COSMETICS & BUILD META) ==================== */
  .hub-subnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
  .hub-card { display: flex; flex-direction: column; gap: 9px; padding: 14px 15px; border-radius: var(--r); background: var(--surf); border: 1px solid var(--border); transition: border-color 0.14s, transform 0.12s; }
@@ -1323,6 +1323,10 @@
  :root[data-theme="day"] .hub-price-pill { color: #b45309; background: rgba(245, 158, 11, 0.14); }
  .hub-gear-list { display: flex; flex-wrap: wrap; gap: 4px; }
  .hub-gear-chip { font-family: var(--mono); font-size: 9.5px; padding: 2px 6px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--border-hi); color: var(--text); }
+ 
+html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
+#wctOtaPill { bottom: 78px !important; right: 18px !important; }
+
  </style>
 </head>
 <body class="has-ticker">
@@ -1348,7 +1352,7 @@
  </div>
  <div>
  <h1 class="brand-title">Wraeclast Terminal</h1>
- <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.6 &middot; Desktop</span></div>
+ <div class="brand-sub"><span id="brandLeaguePill" class="league-pill">Conquerors of Wraeclast</span><span>PoE 2 &middot; WCTa1.1.7 &middot; Desktop</span></div>
  </div>
  </div>
 
@@ -2143,18 +2147,25 @@
  </div>
  </section>
 
- <!-- ==================== TAB 6: STANDALONE PASSIVE TREE PAGE (WCTa1.1.6) ==================== -->
+ <!-- ==================== TAB 6: MAXROLL-STYLE PASSIVE TREE PLANNER (WCTa1.1.7) ==================== -->
  <section id="view-tree" class="hidden">
  <div class="panel subbar">
  <div class="grp">
  <button type="button" id="ptBackHubBtn" class="btn btn-sm">&larr; Back to Builds</button>
  <span id="ptAscBadge" class="badge b-cyan">Ascendancy</span>
  <span id="ptTagBadge" class="badge b-green">Build</span>
+ <div class="seg" role="group" aria-label="Weapon Set">
+ <button type="button" class="seg-btn pt-set-btn active" data-set="1">Weapon Set I</button>
+ <button type="button" class="seg-btn pt-set-btn" data-set="2">Weapon Set II</button>
+ </div>
  </div>
  <div class="grp">
+ <span id="ptAllocatedBadge" class="badge b-amber num">0 / 123 pts</span>
  <span id="ptPriceBadge" class="hub-price-pill">~0 DIV</span>
- <button type="button" id="ptMobalyticsBtn" class="btn btn-sm btn-amber">Open on Mobalytics &#8599;</button>
- <button type="button" id="ptPriceGearBtn" class="btn btn-sm btn-cyan">Price Gear in Pricer &rarr;</button>
+ <button type="button" id="ptResetTreeBtn" class="btn btn-xs btn-rose">Reset Nodes</button>
+ <button type="button" id="ptMaxrollBtn" class="btn btn-sm btn-amber">Maxroll Planner &#8599;</button>
+ <button type="button" id="ptMobalyticsBtn" class="btn btn-sm btn-cyan">Mobalytics &#8599;</button>
+ <button type="button" id="ptPriceGearBtn" class="btn btn-sm btn-emerald">Price Gear &rarr;</button>
  </div>
  </div>
 
@@ -2163,13 +2174,27 @@
  <div id="ptPortraitBox" class="hub-portrait" style="width:60px;height:60px;font-size:18px;"></div>
  <div style="min-width:0;flex:1;">
  <h2 id="ptTitle" style="margin:0;font-size:18px;font-weight:800;color:var(--text);">Select a Build</h2>
- <div id="ptMeta" class="mono" style="font-size:10.5px;color:var(--muted);margin-top:2px;">Passive Tree &amp; Weapon-Set Path</div>
+ <div id="ptMeta" class="mono" style="font-size:10.5px;color:var(--muted);margin-top:2px;">Maxroll-style Interactive Tree &amp; Pathing</div>
  </div>
  </div>
  <div id="ptDesc" style="font-size:12.5px;color:var(--muted);line-height:1.48;"></div>
  </div>
 
- <div class="f-grid-2">
+ <div class="workbench" style="grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);">
+ <div class="panel pad">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+ <div>
+ <h3 style="margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Interactive Passive Web (Click Nodes to Toggle)</h3>
+ <div class="mono" style="font-size:10px;color:var(--muted);">Green = Allocated · Cyan = Keystone · Amber = Ascendancy Notable</div>
+ </div>
+ <input id="ptNodeFilterIn" type="text" class="input" placeholder="Search nodes / keystones..." style="width:190px;padding:4px 8px;font-size:11px;" />
+ </div>
+ <div style="position:relative;height:390px;border-radius:8px;background:radial-gradient(circle at 50% 50%, rgba(34,211,238,0.08), var(--bg) 75%);border:1px solid var(--border);overflow:hidden;">
+ <svg id="ptCanvasSvg" viewBox="0 0 800 390" style="width:100%;height:100%;display:block;"></svg>
+ </div>
+ </div>
+
+ <div class="col-stack">
  <div class="panel pad">
  <h3 style="margin:0 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Passive Tree Path Summary</h3>
  <div id="ptTreePath" style="font-size:12.5px;color:var(--text);line-height:1.55;margin-bottom:10px;"></div>
@@ -2179,13 +2204,10 @@
  <div class="panel pad">
  <h3 style="margin:0 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">Key Gear &amp; Uniques</h3>
  <div id="ptGear" class="hub-gear-list"></div>
- <div class="note-box" style="margin-top:12px;">
- Click <strong>Price Gear in Pricer &rarr;</strong> above to jump straight into Item Search for the build's core unique or base, or click <strong>Open on Mobalytics &#8599;</strong> for the full interactive planner.
  </div>
  </div>
  </div>
  </section>
-
  </main>
 
  <!-- COMPACT POPUP PREVIEW MODAL (EE2-STYLE) -->
@@ -3348,6 +3370,19 @@
  return '';
  }
 
+ var KNOWN_CURRENCY_WIKI_ICONS = {
+ 'DIV': 'https://www.poe2wiki.net/images/thumb/8/8e/Divine_Orb_inventory_icon.png/48px-Divine_Orb_inventory_icon.png',
+ 'C': 'https://www.poe2wiki.net/images/thumb/8/82/Chaos_Orb_inventory_icon.png/48px-Chaos_Orb_inventory_icon.png',
+ 'EX': 'https://www.poe2wiki.net/images/thumb/9/9e/Exalted_Orb_inventory_icon.png/48px-Exalted_Orb_inventory_icon.png',
+ 'MIRROR': 'https://www.poe2wiki.net/images/thumb/3/3e/Mirror_of_Kalandra_inventory_icon.png/48px-Mirror_of_Kalandra_inventory_icon.png',
+ 'ANNUL': 'https://www.poe2wiki.net/images/thumb/2/2b/Orb_of_Annulment_inventory_icon.png/48px-Orb_of_Annulment_inventory_icon.png',
+ 'VAAL': 'https://www.poe2wiki.net/images/thumb/6/6b/Vaal_Orb_inventory_icon.png/48px-Vaal_Orb_inventory_icon.png'
+ };
+ Object.keys(KNOWN_CURRENCY_WIKI_ICONS).forEach(function (k) {
+ if (!ICON_URLS[k.toLowerCase()]) ICON_URLS[k.toLowerCase()] = KNOWN_CURRENCY_WIKI_ICONS[k];
+ var nm = SHORT_TO_ITEM_NAME[k];
+ if (nm && !ICON_URLS[nm.toLowerCase()]) ICON_URLS[nm.toLowerCase()] = KNOWN_CURRENCY_WIKI_ICONS[k];
+ });
  function fallbackColorFor(label) {
  var u = String(label || '').toUpperCase();
  if (ICON_COLOR_MAP[u]) return ICON_COLOR_MAP[u];
@@ -6068,7 +6103,7 @@
  }
 
 
- // ==================== WCTa1.1.6: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
+ // ==================== WCTa1.1.7: HUB (POE.NINJA CONQUERORS SNAPSHOT, PORTRAITS, 24+ BUILDS & WORKING LINKS) ====================
  var HUB_AS_OF_DATE = 'poe.ninja snapshot · Dec 28, 2026';
  var HUB_ASC_META = [
  { name: 'Master at Arms', share: 23, col: '#b45309', role: 'Weapon Master / Melee / Bleed' },
@@ -6100,18 +6135,53 @@
  { name: 'Abyssal Lich', share: 0.2, col: '#047857', role: 'Abyssal Minions / Desecrate' }
  ];
 
+ var ASC_PORTRAIT_FILES = {
+ 'Master at Arms': 'Duelist_avatar.png',
+ 'Acolyte of Chayula': 'Monk_avatar.png',
+ 'Knight': 'Duelist_avatar.png',
+ 'Infiltrator': 'Shadow_avatar.png',
+ 'Infernalist': 'Witch_avatar.png',
+ 'Ritualist': 'Huntress_avatar.png',
+ 'Assassin': 'Shadow_avatar.png',
+ 'Deadeye': 'Ranger_avatar.png',
+ 'Gemling Legionnaire': 'Mercenary_avatar.png',
+ 'Titan': 'Warrior_avatar.png',
+ 'Blood Mage': 'Witch_avatar.png',
+ 'Stormweaver': 'Sorceress_avatar.png',
+ 'Shaman': 'Druid_avatar.png',
+ 'Lich': 'Witch_avatar.png',
+ 'Spirit Walker': 'Druid_avatar.png',
+ 'Pathfinder': 'Ranger_avatar.png',
+ 'Smith of Kitava': 'Warrior_avatar.png',
+ 'Tactician': 'Mercenary_avatar.png',
+ 'Martial Artist': 'Monk_avatar.png',
+ 'Chronomancer': 'Sorceress_avatar.png',
+ 'Disciple of Varashta': 'Sorceress_avatar.png',
+ 'Oracle': 'Druid_avatar.png',
+ 'Witchhunter': 'Mercenary_avatar.png',
+ 'Amazon': 'Huntress_avatar.png',
+ 'Invoker': 'Monk_avatar.png',
+ 'Warbringer': 'Warrior_avatar.png',
+ 'Abyssal Lich': 'Witch_avatar.png'
+ };
  function hubAscPortraitHtml(ascName, col, large) {
  var initials = String(ascName || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
  var c = col || '#1e3a8a';
  var bg = 'radial-gradient(circle at 50% 25%, ' + c + ' 0%, #0b1224 72%, #050811 100%)';
- var sz = large ? '38' : '28';
- var svgRing = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 40 40" style="position:absolute;opacity:0.28;pointer-events:none;"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#fff" stroke-width="1.6"/></svg>';
- return '<div class="' + (large ? 'hub-asc-img' : 'hub-portrait') + '" style="background:' + bg + ';border-color:' + c + '99;">' +
- svgRing +
- '<span style="position:relative;z-index:1;text-shadow:0 2px 6px rgba(0,0,0,0.85);">' + esc(initials) + '</span>' +
+ var file = ASC_PORTRAIT_FILES[ascName] || '';
+ var wikiUrl = file ? ('https://www.poe2wiki.net/wiki/Special:FilePath/' + encodeURIComponent(file)) : '';
+ var apiUrl = (location.protocol !== 'file:') ? ('/api/item-icon?name=' + encodeURIComponent(ascName)) : '';
+ var primarySrc = wikiUrl || apiUrl;
+ var fallbackSrc = (wikiUrl && apiUrl) ? apiUrl : '';
+ var cls = large ? 'hub-asc-img' : 'hub-portrait';
+ var onErr = fallbackSrc
+ ? ("if(this.dataset.fb){this.style.display='none';}else{this.dataset.fb='1';this.src='" + esc(fallbackSrc) + "';}")
+ : "this.style.display='none';";
+ return '<div class="' + cls + '" style="background:' + bg + ';border-color:' + c + '99;">' +
+ (primarySrc ? ('<img src="' + esc(primarySrc) + '" alt="' + esc(ascName) + '" loading="lazy" style="position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="' + onErr + '" />') : '') +
+ '<span style="position:absolute;z-index:1;opacity:0.65;text-shadow:0 2px 6px rgba(0,0,0,0.85);">' + esc(initials) + '</span>' +
  '</div>';
  }
-
  function openExternalHubUrl(url) {
  if (!url) return;
  if (LIVE.connected) {
@@ -6254,6 +6324,88 @@
  var mIn = document.getElementById('manualBaseIn');
  if (mIn) { mIn.value = b.gear[0]; mIn.focus(); }
  };
+ var activeSet = 1;
+ var allocMap = {};
+ function buildTreeNodes(buildObj) {
+ var cx = 400, cy = 195;
+ var kList = (buildObj.keystones && buildObj.keystones.length) ? buildObj.keystones : ['Keystone I', 'Keystone II'];
+ var nodes = [
+ { id: 'start', label: buildObj.asc, kind: 'start', x: cx, y: cy, r: 22 }
+ ];
+ var ring1 = 6;
+ for (var i = 0; i < ring1; i++) {
+ var a1 = (i / ring1) * Math.PI * 2 - Math.PI / 2;
+ nodes.push({ id: 'm_' + i, label: 'Minor ' + (i + 1), kind: 'minor', x: cx + Math.cos(a1) * 86, y: cy + Math.sin(a1) * 68, r: 10 });
+ }
+ for (var j = 0; j < kList.length; j++) {
+ var a2 = (j / Math.max(1, kList.length)) * Math.PI * 2 - Math.PI / 3;
+ nodes.push({ id: 'k_' + j, label: kList[j], kind: 'keystone', x: cx + Math.cos(a2) * 185, y: cy + Math.sin(a2) * 126, r: 18 });
+ }
+ var gList = (buildObj.gear && buildObj.gear.length) ? buildObj.gear : ['Core Gear'];
+ for (var g = 0; g < gList.length; g++) {
+ var a3 = ((g + 0.5) / Math.max(1, gList.length)) * Math.PI * 2 + Math.PI / 6;
+ nodes.push({ id: 'n_' + g, label: gList[g], kind: 'notable', x: cx + Math.cos(a3) * 285, y: cy + Math.sin(a3) * 145, r: 13 });
+ }
+ return nodes;
+ }
+ function renderTreeCanvas() {
+ var svg = document.getElementById('ptCanvasSvg');
+ if (!svg) return;
+ var q = (document.getElementById('ptNodeFilterIn') ? document.getElementById('ptNodeFilterIn').value : '').trim().toLowerCase();
+ var nodes = buildTreeNodes(b);
+ var key = b.id + ':' + activeSet;
+ if (!allocMap[key]) {
+ allocMap[key] = { start: true, m_0: true, m_1: true, k_0: true };
+ }
+ var sel = allocMap[key];
+ var lines = '';
+ for (var i = 1; i < nodes.length; i++) {
+ var nd = nodes[i];
+ var parent = (nd.kind === 'notable' && nodes.length > 7) ? nodes[1 + (i % 6)] : nodes[0];
+ var lit = !!(sel[nd.id] && sel[parent.id]);
+ lines += '<line x1="' + parent.x.toFixed(1) + '" y1="' + parent.y.toFixed(1) + '" x2="' + nd.x.toFixed(1) + '" y2="' + nd.y.toFixed(1) + '" stroke="' + (lit ? '#10b981' : 'rgba(148,163,184,0.28)') + '" stroke-width="' + (lit ? '3' : '1.5') + '"/>';
+ }
+ var circles = nodes.map(function (nd) {
+ var on = !!sel[nd.id];
+ var match = !q || nd.label.toLowerCase().indexOf(q) !== -1;
+ var fill = on ? (nd.kind === 'keystone' ? '#0891b2' : '#059669') : (nd.kind === 'keystone' ? '#162440' : '#0f172a');
+ var stroke = on ? '#6ee7b7' : (nd.kind === 'keystone' ? '#22d3ee' : '#64748b');
+ var op = match ? '1' : '0.28';
+ return '<g class="pt-node" data-nid="' + esc(nd.id) + '" style="cursor:pointer;opacity:' + op + ';">' +
+ '<circle cx="' + nd.x.toFixed(1) + '" cy="' + nd.y.toFixed(1) + '" r="' + nd.r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2"/>' +
+ '<text x="' + nd.x.toFixed(1) + '" y="' + (nd.y + nd.r + 13).toFixed(1) + '" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9.5" font-weight="700">' + esc(nd.label.slice(0, 22)) + '</text>' +
+ '</g>';
+ }).join('');
+ svg.innerHTML = lines + circles;
+ var cnt = Object.keys(sel).filter(function (k) { return sel[k]; }).length;
+ var ab = document.getElementById('ptAllocatedBadge');
+ if (ab) ab.textContent = (cnt * 2) + ' / 123 pts (Set ' + activeSet + ')';
+ svg.querySelectorAll('.pt-node').forEach(function (gEl) {
+ gEl.addEventListener('click', function () {
+ var nid = gEl.dataset.nid;
+ if (nid === 'start') return;
+ sel[nid] = !sel[nid];
+ renderTreeCanvas();
+ });
+ });
+ }
+ document.querySelectorAll('.pt-set-btn').forEach(function (btn) {
+ btn.onclick = function () {
+ activeSet = Number(btn.dataset.set) || 1;
+ document.querySelectorAll('.pt-set-btn').forEach(function (x) { x.classList.toggle('active', Number(x.dataset.set) === activeSet); });
+ renderTreeCanvas();
+ };
+ });
+ var ptFilter = document.getElementById('ptNodeFilterIn');
+ if (ptFilter) ptFilter.oninput = renderTreeCanvas;
+ var ptReset = document.getElementById('ptResetTreeBtn');
+ if (ptReset) ptReset.onclick = function () {
+ allocMap[b.id + ':' + activeSet] = { start: true };
+ renderTreeCanvas();
+ };
+ var ptMax = document.getElementById('ptMaxrollBtn');
+ if (ptMax) ptMax.onclick = function () { openExternalHubUrl('https://maxroll.gg/poe2/passive-tree'); };
+ renderTreeCanvas();
  switchView('tree');
  }
  bg.querySelectorAll('.hub-ext-link').forEach(function (a) {

@@ -1,7 +1,7 @@
 {
-  "version": "7.10.6",
-  "displayVersion": "WCTa1.1.6",
+  "version": "7.10.7",
+  "displayVersion": "WCTa1.1.7",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "fb1ef73cc4c17b52ab24141a5ebd0db99c893f2993a63f1a6b48b773d8c5c4f3",
-  "notes": "WCTa1.1.6 (7.10.6) - Replaced broken ascendancy image lookups with styled SVG emblem portraits, removed unavailable poe.ninja build buttons, fixed Mobalytics & official page external links, and added a standalone Passive Tree page (#view-tree)."
+  "sha256": "1379da90b5572f42a4d4acc1ca6dae3e5900603077d7c276dd267f8b7b949eba",
+  "notes": "WCTa1.1.7 (7.10.7) - Moved OTA pill above bottom Chart buttons, added wiki/API currency icon fallbacks, wired ascendancy portraits to wiki/API images, and added a Maxroll-inspired interactive Passive Tree planner (#view-tree)."
 }
