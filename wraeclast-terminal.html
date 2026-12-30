@@ -6183,6 +6183,7 @@ html:not(.wct-mobile) .app-main { padding-bottom: 112px; }
  var initials = String(ascName || '?').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
  var slug = NINJA_ASC_SLUGS[ascName] || '';
  var imgUrl = slug ? ('https://assets.poe.ninja/poe2/classes/' + encodeURIComponent(slug) + '.webp') : '';
+ if (slug && location.hostname === '127.0.0.1') imgUrl = '/api/asc-icon?slug=' + slug;
  var cls = large ? 'hub-asc-img' : 'hub-portrait';
  var fbStyle = 'display:' + (imgUrl ? 'none' : 'grid') + ';place-items:center;width:100%;height:100%;';
  return '<div class="' + cls + '">' +

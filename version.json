@@ -1,8 +1,8 @@
 {
-  "version": "7.10.13",
-  "displayVersion": "WCTa1.1.13",
+  "version": "7.10.14",
+  "displayVersion": "WCTa1.1.14",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
-  "sha256": "0e8883dd17d68d962078cc4547ae804d828d9572a9f855620cb8b804d644c3c2",
-  "notes": "Try to fix Hub ascendancy pictures (no-referrer)",
-  "size": 704070
+  "sha256": "009cb9d61c8cd00afc12681b44d109629fef2b088e4fc8d68db04150c0b44431",
+  "notes": "Hub ascendancy pictures load through the desktop app (needs new desktop build)",
+  "size": 704157
 }
