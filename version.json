@@ -1,8 +1,8 @@
 {
-  "version": "7.10.14",
-  "displayVersion": "WCTa1.1.14",
+  "version": "7.10.15",
+  "displayVersion": "WCTa1.1.15",
   "url": "https://raw.githubusercontent.com/mulpt/wraeclast-updates/main/wraeclast-terminal.html",
   "sha256": "abf65747716394428a86f30f409a880da1dd763770cab68da7d0ff88dddc3c67",
-  "notes": "Hub ascendancy pictures load through the desktop app (needs new desktop build); added Boxes/Bars toggle persisted in localStorage",
+  "notes": "Hub: Boxes / Bars view",
   "size": 707226
 }
